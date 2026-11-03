@@ -1,26 +1,26 @@
 // Progressive same-origin navigation. Each request still reaches the server so
 // its page-level auth checks, redirects and cache policy remain authoritative.
-import { updateConfig } from './dom.js?v=20261104-googlefix1';
-import { cleanupFX } from './boot.js?v=20261104-googlefix1';
-import { installNavigator, navigate } from './navigate.js?v=20261104-googlefix1';
-import { initMotion, syncMotion, transitionPage, captureDashboardPill, slideDashboardPill } from './motion.js?v=20261104-googlefix1';
+import { updateConfig } from './dom.js?v=20261104-googlefix2';
+import { cleanupFX } from './boot.js?v=20261104-googlefix2';
+import { installNavigator, navigate } from './navigate.js?v=20261104-googlefix2';
+import { initMotion, syncMotion, transitionPage, captureDashboardPill, slideDashboardPill } from './motion.js?v=20261104-googlefix2';
 
 const modules = {
-  home: () => import('../pages/home.js?v=20261104-googlefix1'),
-  explore: () => import('../pages/explore.js?v=20261104-googlefix1'),
-  asset: () => import('../pages/asset.js?v=20261104-googlefix1'),
-  login: () => import('../pages/login.js?v=20261104-googlefix1'),
-  signup: () => import('../pages/signup.js?v=20261104-googlefix1'),
-  'verify-email': () => import('../pages/verify-email.js?v=20261104-googlefix1'),
-  'forgot-password': () => import('../pages/forgot-password.js?v=20261104-googlefix1'),
-  'reset-password': () => import('../pages/reset-password.js?v=20261104-googlefix1'),
-  checkout: () => import('../pages/checkout.js?v=20261104-googlefix1'),
-  success: () => import('../pages/success.js?v=20261104-googlefix1'),
-  member: () => import('../pages/member.js?v=20261104-googlefix1'),
-  admin: () => import('../pages/admin.js?v=20261104-googlefix1'),
-  static: () => import('../pages/static.js?v=20261104-googlefix1'),
-  'dev-mailbox': () => import('../pages/dev-mailbox.js?v=20261104-googlefix1'),
-  'dev-states': () => import('../pages/dev-states.js?v=20261104-googlefix1'),
+  home: () => import('../pages/home.js?v=20261104-googlefix2'),
+  explore: () => import('../pages/explore.js?v=20261104-googlefix2'),
+  asset: () => import('../pages/asset.js?v=20261104-googlefix2'),
+  login: () => import('../pages/login.js?v=20261104-googlefix2'),
+  signup: () => import('../pages/signup.js?v=20261104-googlefix2'),
+  'verify-email': () => import('../pages/verify-email.js?v=20261104-googlefix2'),
+  'forgot-password': () => import('../pages/forgot-password.js?v=20261104-googlefix2'),
+  'reset-password': () => import('../pages/reset-password.js?v=20261104-googlefix2'),
+  checkout: () => import('../pages/checkout.js?v=20261104-googlefix2'),
+  success: () => import('../pages/success.js?v=20261104-googlefix2'),
+  member: () => import('../pages/member.js?v=20261104-googlefix2'),
+  admin: () => import('../pages/admin.js?v=20261104-googlefix2'),
+  static: () => import('../pages/static.js?v=20261104-googlefix2'),
+  'dev-mailbox': () => import('../pages/dev-mailbox.js?v=20261104-googlefix2'),
+  'dev-states': () => import('../pages/dev-states.js?v=20261104-googlefix2'),
 };
 
 let current = null;

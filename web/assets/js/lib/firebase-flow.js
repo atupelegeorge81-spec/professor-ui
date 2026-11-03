@@ -1,5 +1,5 @@
-import { configure } from './firebase-auth.js?v=20261104-googlefix1';
-import { cfg, safeNext } from './dom.js?v=20261104-googlefix1';
+import { configure } from './firebase-auth.js?v=20261104-googlefix2';
+import { cfg, safeNext } from './dom.js?v=20261104-googlefix2';
 
 const GOOGLE_PENDING = 'pui_firebase_google_pending';
 let sdk;
@@ -58,11 +58,16 @@ export async function signInGoogle(next, api) {
   provider.setCustomParameters({ prompt: 'select_account' });
   sessionStorage.setItem('pui_firebase_next', safeNext(next));
   sessionStorage.setItem(GOOGLE_PENDING, '1');
-  // Popup auth can hang forever when COOP blocks Firebase's window.closed
-  // polling. A full-page redirect does not need a cross-origin WindowProxy,
-  // so use the same reliable flow on desktop and mobile.
-  await f.signInWithRedirect(f.auth, provider);
-  return { redirect: true };
+  // With a cross-origin Firebase authDomain, redirect results depend on
+  // third-party storage that current Chrome/Safari versions may block. Popup
+  // returns the UserCredential directly and is Firebase's recommended option
+  // for apps hosted outside Firebase. Keep this call synchronous in the click
+  // handler so mobile browsers do not block the Google window.
+  const credential = await f.signInWithPopup(f.auth, provider);
+  const out = await exchange(credential.user, api, { intent: 'google' });
+  sessionStorage.removeItem('pui_firebase_next');
+  sessionStorage.removeItem(GOOGLE_PENDING);
+  return out;
 }
 
 export async function completeGoogleRedirect(api) {
@@ -132,6 +137,8 @@ export function firebaseError(error) {
     'auth/too-many-requests': 'Too many tries. Wait a few minutes and try again.',
     'auth/popup-closed-by-user': 'Google sign-in was cancelled.',
     'auth/cancelled-popup-request': 'Google sign-in was cancelled.',
+    'auth/popup-blocked': 'Your browser blocked the Google window. Allow pop-ups for this site and try again.',
+    'auth/operation-not-supported-in-this-environment': 'This browser cannot open Google sign-in. Please try Chrome or Safari.',
     'auth/unauthorized-domain': 'This website domain is not authorized in Firebase Authentication yet.',
     'auth/network-request-failed': 'Could not reach Firebase. Check your connection and try again.',
     'auth/no-current-user': 'Open this page in the browser where you signed up, or log in again.',

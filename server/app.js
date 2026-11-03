@@ -58,7 +58,10 @@ function createApp(overrides = {}) {
 
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+    // Firebase popup auth needs a live opener reference on login/signup.
+    // Keep the stricter policy everywhere else; no COEP/cross-origin isolation
+    // features are used on these two public auth pages.
+    res.setHeader('Cross-Origin-Opener-Policy', ['/login', '/signup'].includes(ctx.pathname) ? 'unsafe-none' : 'same-origin-allow-popups');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     if (config.secure && config.production) res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     if (!/^\/(p)\//.test(ctx.pathname)) { res.setHeader('Content-Security-Policy', CSP); res.setHeader('X-Frame-Options', 'DENY'); }

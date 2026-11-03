@@ -121,21 +121,25 @@ describe('Firebase Authentication with real JWT verification', () => {
       const login = await c.get('/login');
       assert.match(login.headers.get('content-security-policy'), /identitytoolkit\.googleapis\.com/);
       assert.match(login.headers.get('content-security-policy'), /professorui\.firebaseapp\.com/);
-      assert.equal(login.headers.get('cross-origin-opener-policy'), 'same-origin-allow-popups');
+      assert.equal(login.headers.get('cross-origin-opener-policy'), 'unsafe-none');
+      const signup = await c.get('/signup');
+      assert.equal(signup.headers.get('cross-origin-opener-policy'), 'unsafe-none');
+      const home = await c.get('/');
+      assert.equal(home.headers.get('cross-origin-opener-policy'), 'same-origin-allow-popups');
     } finally { await app.close(); }
   });
 });
 
 describe('Google browser flow regression', () => {
-  it('uses redirect instead of COOP-sensitive popup and recovers explicit pending attempts', () => {
+  it('uses direct popup credentials instead of storage-dependent redirect and recovers legacy pending attempts', () => {
     const fs = require('node:fs');
     const path = require('node:path');
     const flow = fs.readFileSync(path.join(__dirname, '..', 'web/assets/js/lib/firebase-flow.js'), 'utf8');
     const start = flow.indexOf('export async function signInGoogle');
     const end = flow.indexOf('export async function completeGoogleRedirect');
     const signIn = flow.slice(start, end);
-    assert.match(signIn, /signInWithRedirect/);
-    assert.doesNotMatch(signIn, /signInWithPopup/);
+    assert.match(signIn, /signInWithPopup/);
+    assert.doesNotMatch(signIn, /signInWithRedirect/);
     assert.match(signIn, /GOOGLE_PENDING/);
     assert.match(flow, /getRedirectResult/);
     assert.match(flow, /providerId === 'google\.com'/);
