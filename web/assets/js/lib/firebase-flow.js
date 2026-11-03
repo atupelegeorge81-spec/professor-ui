@@ -1,6 +1,7 @@
-import { configure, mobileGoogleFlow } from './firebase-auth.js?v=20261103-mobilefix1';
-import { cfg, safeNext } from './dom.js?v=20261103-mobilefix1';
+import { configure } from './firebase-auth.js?v=20261104-googlefix1';
+import { cfg, safeNext } from './dom.js?v=20261104-googlefix1';
 
+const GOOGLE_PENDING = 'pui_firebase_google_pending';
 let sdk;
 function firebase() {
   if (!cfg.firebase || !cfg.firebase.enabled) throw new Error('Firebase Authentication is not configured.');
@@ -56,31 +57,31 @@ export async function signInGoogle(next, api) {
   const provider = new f.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
   sessionStorage.setItem('pui_firebase_next', safeNext(next));
-  if (mobileGoogleFlow()) {
-    await f.signInWithRedirect(f.auth, provider);
-    return { redirect: true };
-  }
-  let credential;
-  try { credential = await f.signInWithPopup(f.auth, provider); }
-  catch (error) {
-    if (['auth/popup-blocked', 'auth/cancelled-popup-request', 'auth/operation-not-supported-in-this-environment'].includes(error.code)) {
-      await f.signInWithRedirect(f.auth, provider);
-      return { redirect: true };
-    }
-    throw error;
-  }
-  return exchange(credential.user, api, { intent: 'google' });
+  sessionStorage.setItem(GOOGLE_PENDING, '1');
+  // Popup auth can hang forever when COOP blocks Firebase's window.closed
+  // polling. A full-page redirect does not need a cross-origin WindowProxy,
+  // so use the same reliable flow on desktop and mobile.
+  await f.signInWithRedirect(f.auth, provider);
+  return { redirect: true };
 }
 
 export async function completeGoogleRedirect(api) {
   if (!firebaseEnabled()) return null;
   const f = firebase();
-  const credential = await f.getRedirectResult(f.auth);
+  let credential = await f.getRedirectResult(f.auth);
+  if ((!credential || !credential.user) && sessionStorage.getItem(GOOGLE_PENDING) === '1') {
+    // Some browsers persist the Firebase user but lose the redirect result.
+    // Recover only an explicit Google attempt, never an unrelated auth state.
+    if (f.auth.authStateReady) await f.auth.authStateReady();
+    const user = f.auth.currentUser;
+    if (user && user.providerData.some((item) => item.providerId === 'google.com')) credential = { user };
+  }
   if (!credential || !credential.user) return null;
   const stored = sessionStorage.getItem('pui_firebase_next');
-  sessionStorage.removeItem('pui_firebase_next');
   const next = safeNext(stored);
   const out = await exchange(credential.user, api, { intent: 'google' });
+  sessionStorage.removeItem('pui_firebase_next');
+  sessionStorage.removeItem(GOOGLE_PENDING);
   return { ...out, next };
 }
 

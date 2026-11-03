@@ -23,7 +23,7 @@ The web API key is public browser configuration, not an admin credential. No Fir
 ## How authentication works
 
 - The browser uses the local Firebase Auth bundle for email/password and Google.
-- Desktop Google Sign-In uses a popup; mobile and popup-blocked browsers use redirect.
+- Google Sign-In uses a full-page redirect on desktop and mobile. This avoids COOP popup hangs where Firebase can authenticate but the app never receives the credential. An explicit pending-attempt marker also lets the app recover a persisted Google user if the browser loses the redirect result.
 - The browser sends a short-lived Firebase ID token to `POST /api/auth/firebase` over the same origin with the existing CSRF protection.
 - The backend verifies RS256 signature, expiry, audience and issuer against Google's Firebase certificates before creating a Professor UI session.
 - Migration `003_firebase_auth` adds a unique nullable `firebase_uid` to the existing users table. It runs automatically at application startup.

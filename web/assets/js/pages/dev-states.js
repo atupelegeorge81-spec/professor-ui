@@ -1,6 +1,6 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261103-mobilefix1';
-import { $ as page$, $$ as page$$ } from '../lib/dom.js?v=20261103-mobilefix1';
-import { emptyState, errorState, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261103-mobilefix1';
+import { boot as pageBoot } from '../lib/boot.js?v=20261104-googlefix1';
+import { $ as page$, $$ as page$$ } from '../lib/dom.js?v=20261104-googlefix1';
+import { emptyState, errorState, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261104-googlefix1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

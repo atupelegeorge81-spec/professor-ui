@@ -125,3 +125,19 @@ describe('Firebase Authentication with real JWT verification', () => {
     } finally { await app.close(); }
   });
 });
+
+describe('Google browser flow regression', () => {
+  it('uses redirect instead of COOP-sensitive popup and recovers explicit pending attempts', () => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const flow = fs.readFileSync(path.join(__dirname, '..', 'web/assets/js/lib/firebase-flow.js'), 'utf8');
+    const start = flow.indexOf('export async function signInGoogle');
+    const end = flow.indexOf('export async function completeGoogleRedirect');
+    const signIn = flow.slice(start, end);
+    assert.match(signIn, /signInWithRedirect/);
+    assert.doesNotMatch(signIn, /signInWithPopup/);
+    assert.match(signIn, /GOOGLE_PENDING/);
+    assert.match(flow, /getRedirectResult/);
+    assert.match(flow, /providerId === 'google\.com'/);
+  });
+});
