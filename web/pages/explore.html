@@ -1,0 +1,31 @@
+---
+title: Explore the library
+desc: Browse portfolios, websites, dashboards and UI components with live previews. Free and paid source code for developers.
+script: explore
+nav: explore
+---
+<section class="page-head">
+  <div class="container">
+    <h1 class="h-page">Explore the library</h1>
+    <p class="lead">Search working projects, open the live preview, and download the source when you are ready.</p>
+    <form class="searchbar" id="search-form" role="search" style="margin-top:28px;max-width:720px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <label class="sr" for="q">Search the library</label>
+      <input id="q" type="search" placeholder="Search by name, tag or technology" autocomplete="off">
+      <button class="btn btn-primary btn-sm" type="submit">Search</button>
+    </form>
+  </div>
+</section>
+<section class="container list-wrap">
+  <div class="filters">
+    <div class="chips" id="cat-chips" role="group" aria-label="Category"></div>
+    <div class="row row-wrap filters-right">
+      <div class="tabs" id="price-tabs" role="group" aria-label="Price"><button data-price="" aria-selected="true">All</button><button data-price="free">Free</button><button data-price="paid">Paid</button></div>
+      <label class="sr" for="sort">Sort by</label>
+      <select class="select sort" id="sort"><option value="newest">Newest</option><option value="popular">Most popular</option><option value="rating">Top rated</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="title">Name</option></select>
+    </div>
+  </div>
+  <div class="result-line"><span id="result-count" class="muted" aria-live="polite"></span><span id="active-tag"></span></div>
+  <div class="grid grid-4" id="results" aria-busy="false"></div>
+  <nav class="pagination" id="pager" aria-label="Pages"></nav>
+</section>

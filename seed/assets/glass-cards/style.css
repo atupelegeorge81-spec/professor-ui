@@ -1,0 +1,19 @@
+:root{--bg:#0a0a14}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;background:var(--bg);font:16px/1.5 Inter,system-ui,sans-serif;color:#fff;overflow:hidden;padding:24px}
+.scene{position:fixed;inset:0;filter:blur(60px)}
+.scene i{position:absolute;border-radius:50%;animation:drift 14s ease-in-out infinite}
+.scene i:nth-child(1){width:44vw;height:44vw;background:#7c5cff;left:6vw;top:-6vw}
+.scene i:nth-child(2){width:36vw;height:36vw;background:#ff5fa8;right:4vw;bottom:-8vw;animation-delay:-6s}
+.scene i:nth-child(3){width:28vw;height:28vw;background:#27d3ff;left:40vw;top:20vh;animation-delay:-10s;opacity:.7}
+@keyframes drift{50%{transform:translate(5vw,-4vw) scale(1.15)}}
+main{position:relative;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:22px;width:min(980px,100%);perspective:900px}
+.glass{--mx:50%;--my:50%;position:relative;padding:28px;border-radius:30px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 24px 60px rgba(0,0,0,.35);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);transition:transform .2s ease-out;min-height:260px;display:flex;flex-direction:column;overflow:hidden}
+.glass::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,255,255,.22),transparent 60%);opacity:0;transition:opacity .25s;pointer-events:none}
+.glass:hover::after{opacity:1}
+.big{min-height:300px;background:rgba(255,255,255,.13)}
+.ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.16);font-size:22px;margin-bottom:auto}
+h3{font-size:22px;margin:30px 0 6px;font-weight:650}p{color:rgba(255,255,255,.78);font-size:16px}
+a{margin-top:20px;align-self:flex-start;background:#fff;color:#14112b;font-weight:650;padding:10px 20px;border-radius:99px;font-size:15px}
+.stat{margin-top:18px;background:rgba(0,0,0,.25);border-radius:18px;padding:12px 18px}.stat b{font-size:30px}.stat small{display:block;color:rgba(255,255,255,.7);font-size:14px}
+@media(max-width:800px){main{grid-template-columns:1fr}body{overflow:auto}}

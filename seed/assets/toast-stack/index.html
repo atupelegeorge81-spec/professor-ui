@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast Stack</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Toast notifications</h1>
+  <p>Click a button. Hover a toast to pause it.</p>
+  <div class="row"><button data-t="success">Success</button><button data-t="error">Error</button><button data-t="info">Info</button><button data-t="loading">Loading</button></div>
+</main>
+<div class="stack" id="stack" role="region" aria-live="polite" aria-label="Notifications"></div>
+<script src="script.js"></script>
+</body>
+</html>

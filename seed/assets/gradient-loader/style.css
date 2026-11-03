@@ -1,0 +1,18 @@
+:root{--bg:#060b16;--card:#0d1628;--a:#4f8cff;--b:#8a6bff;--c:#2ee6ff}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;background:radial-gradient(800px 420px at 50% 0,#12306a,transparent),var(--bg);padding:24px;color:#cfdcff;font:15px/1.4 Inter,system-ui,sans-serif}
+main{display:grid;grid-template-columns:repeat(3,200px);gap:18px}
+.cell{background:var(--card);border-radius:28px;height:170px;display:grid;place-items:center;align-content:center;gap:22px;transition:transform .25s}.cell:hover{transform:translateY(-4px)}
+.cell>span{color:#8196c6}
+.ring{width:54px;height:54px;border-radius:50%;background:conic-gradient(from 0deg,transparent 10%,var(--a),var(--b));-webkit-mask:radial-gradient(circle 20px,transparent 98%,#000);mask:radial-gradient(circle 20px,transparent 98%,#000);animation:spin 1s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.dots{display:flex;gap:9px}.dots i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));animation:bounce .9s ease-in-out infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{50%{transform:translateY(-14px)}}
+.bars{display:flex;gap:6px;align-items:center;height:48px}.bars i{width:7px;height:100%;border-radius:99px;background:linear-gradient(var(--c),var(--a));animation:eq .9s ease-in-out infinite}
+.bars i:nth-child(2){animation-delay:.1s}.bars i:nth-child(3){animation-delay:.2s}.bars i:nth-child(4){animation-delay:.3s}.bars i:nth-child(5){animation-delay:.4s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.orbit{width:56px;height:56px;border-radius:50%;box-shadow:inset 0 0 0 2px #1d2c52;position:relative;animation:spin 1.6s linear infinite}.orbit i{position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}
+.pulse{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(120,120,255,.6)}100%{box-shadow:0 0 0 34px rgba(120,120,255,0)}}
+.prog{width:120px;height:10px;border-radius:99px;background:#16233f;overflow:hidden}.prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--a),var(--c));transition:width .5s}
+@media(max-width:700px){main{grid-template-columns:repeat(2,1fr)}}

@@ -1,0 +1,9 @@
+---
+title: Dev mailbox
+desc: Emails the app would send, shown here while no mail server is connected.
+script: dev-mailbox
+---
+<section class="container section-tight">
+  <div class="dash-head"><div><h1 class="h-page" style="margin:0">Dev mailbox</h1><p class="muted" style="margin-top:8px">Emails the site would send. Real mail is off until you set the SMTP_* values. This page does not exist in production.</p></div><div class="row"><button class="btn" id="refresh">Refresh</button><button class="btn btn-ghost" id="clear">Clear all</button></div></div>
+  <div class="mb-grid"><div class="panel flush mb-list" id="list" aria-live="polite"></div><article class="panel mb-view" id="view"></article></div>
+</section>

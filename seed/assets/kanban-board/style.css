@@ -1,0 +1,16 @@
+:root{--bg:#081110;--col:#0e1b19;--card:#152826;--text:#e8f6f3;--muted:#85a8a2;--teal:#2fe0b4;--amber:#ffc24d;--pink:#ff7aa8}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(800px 400px at 80% -100px,#10403a,transparent),var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh;padding:28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:26px;font-weight:650}header p{color:var(--muted);font-size:15px}
+form{display:flex;gap:8px}input{background:var(--col);border:0;color:var(--text);padding:11px 18px;border-radius:99px;font:inherit;font-size:15px;width:220px}input:focus{outline:2px solid var(--teal)}
+button{background:var(--teal);color:#05201b;border:0;padding:11px 22px;border-radius:99px;font:inherit;font-weight:650;cursor:pointer}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.col{background:var(--col);border-radius:26px;padding:16px;min-height:320px;transition:background .2s}.col.over{background:#123530}
+.col h2{font-size:16px;display:flex;justify-content:space-between;align-items:center;margin:4px 6px 14px}
+.col h2 span{background:#1c3733;color:var(--teal);border-radius:99px;padding:2px 11px;font-size:14px}
+.card{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:10px;cursor:grab;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;transition:transform .15s,opacity .15s}
+.card:hover{transform:translateY(-2px)}.card.drag{opacity:.4}
+.card i{width:9px;height:9px;border-radius:50%;margin-top:7px;flex:none}
+.card b{flex:1;font-weight:500}.card button{background:none;color:var(--muted);padding:0 4px;font-size:18px;line-height:1}.card button:hover{color:var(--pink)}
+@media(max-width:800px){main{grid-template-columns:1fr}}

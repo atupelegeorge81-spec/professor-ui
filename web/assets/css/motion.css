@@ -1,0 +1,101 @@
+/* Motion is intentionally brief and secondary to the site's existing design. */
+:root {
+  --motion-in: cubic-bezier(.2, .7, .2, 1);
+  --motion-out: cubic-bezier(.4, 0, 1, 1);
+  --motion-spring: cubic-bezier(.22, .8, .24, 1);
+}
+
+/* The real selected link/button still carries the accessible state. The pill
+   appears only after the script has measured it; without JS the original CSS
+   remains unchanged. */
+.tabs, .seg { position: relative; }
+.tabs > a, .tabs > button, .seg > button { position: relative; z-index: 1; transition: color 140ms ease; }
+.pui-motion-pill {
+  position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none;
+  border-radius: 999px; background: var(--text);
+  transition: transform 300ms var(--motion-spring), width 300ms var(--motion-spring), height 220ms var(--motion-in);
+}
+/* Difference blending keeps each label legible while the white pill passes
+   under it: light on the dark track, dark over the pill, without a flash of
+   black text on black during a slide. The selected state remains semantic. */
+.tabs.pui-pill-ready > [aria-current="page"],
+.tabs.pui-pill-ready > [aria-selected="true"],
+.tabs.pui-pill-ready > [aria-current="page"]:hover,
+.tabs.pui-pill-ready > [aria-selected="true"]:hover,
+.seg.pui-pill-ready > [aria-pressed="true"] { background: transparent; color: #000; }
+@supports (mix-blend-mode: difference) {
+  .tabs.pui-pill-ready, .seg.pui-pill-ready { isolation: isolate; }
+  .tabs.pui-pill-ready > a, .tabs.pui-pill-ready > button, .seg.pui-pill-ready > button { mix-blend-mode: difference; }
+  .tabs.pui-pill-ready > [aria-current="page"], .tabs.pui-pill-ready > [aria-selected="true"],
+  .tabs.pui-pill-ready > [aria-current="page"]:hover, .tabs.pui-pill-ready > [aria-selected="true"]:hover,
+  .seg.pui-pill-ready > [aria-pressed="true"] { color: #fff; }
+}
+@media (forced-colors: active) {
+  .pui-motion-pill { display: none !important; }
+  .tabs.pui-pill-ready > a, .tabs.pui-pill-ready > button, .seg.pui-pill-ready > button { mix-blend-mode: normal; }
+  .tabs.pui-pill-ready > [aria-current="page"], .tabs.pui-pill-ready > [aria-selected="true"], .seg.pui-pill-ready > [aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
+/* Page-level snapshots are used only where they cannot cover an interactive
+   dashboard strip. That strip animates its real pill beneath its real labels. */
+::view-transition-old(root) { animation-duration: 160ms; animation-timing-function: var(--motion-out); }
+::view-transition-new(root) { animation-duration: 230ms; animation-timing-function: var(--motion-in); }
+
+/* Existing intersection-observed reveals now arrive more promptly and with a
+   smaller distance. No parallax or continuous scroll-driven movement. */
+.reveal { transform: translateY(12px); transition: opacity 440ms var(--motion-in), transform 440ms var(--motion-in); transition-delay: var(--d, 0ms); }
+.reveal.in, .no-js .reveal { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .acard.reveal.in:hover { transform: translateY(-5px) perspective(900px) rotateX(var(--tx)) rotateY(var(--ty)) scale(1.008); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .asset-grid, #view > .dash-head, #view > .stats, #view > .panel, main .state {
+    animation: pui-content-in 260ms var(--motion-in) both;
+  }
+}
+@keyframes pui-content-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+/* Dialogs and menus use discrete display/top-layer transitions when available.
+   On older browsers their native hidden/open behavior remains instant. */
+@supports (transition-behavior: allow-discrete) {
+  .menu-pop, .mobile-nav {
+    opacity: 1; transform: translateY(0);
+    transition: opacity 190ms var(--motion-in), transform 190ms var(--motion-in), display 190ms allow-discrete;
+  }
+  .menu-pop[hidden], .mobile-nav[hidden] { opacity: 0; transform: translateY(-7px); pointer-events: none; }
+  .menu-pop { transform-origin: top right; }
+  @starting-style {
+    .menu-pop:not([hidden]), .mobile-nav:not([hidden]) { opacity: 0; transform: translateY(-7px); }
+  }
+}
+@supports (transition-behavior: allow-discrete) and (overlay: auto) {
+  dialog.modal {
+    opacity: 0; transform: translateY(10px) scale(.985); pointer-events: none;
+    transition: opacity 180ms var(--motion-out), transform 180ms var(--motion-out), display 180ms allow-discrete, overlay 180ms allow-discrete;
+  }
+  dialog.modal[open] {
+    opacity: 1; transform: translateY(0) scale(1); pointer-events: auto;
+    transition: opacity 230ms var(--motion-in), transform 230ms var(--motion-in), display 230ms allow-discrete, overlay 230ms allow-discrete;
+  }
+  dialog.modal::backdrop {
+    background: rgba(0, 0, 0, 0); backdrop-filter: blur(0);
+    transition: background 180ms var(--motion-out), backdrop-filter 180ms var(--motion-out), display 180ms allow-discrete, overlay 180ms allow-discrete;
+  }
+  dialog.modal[open]::backdrop { background: rgba(0, 0, 0, .72); backdrop-filter: blur(4px); }
+  @starting-style {
+    dialog.modal[open] { opacity: 0; transform: translateY(10px) scale(.985); }
+    dialog.modal[open]::backdrop { background: rgba(0, 0, 0, 0); backdrop-filter: blur(0); }
+  }
+}
+
+/* The FAQ stays native details/summary. JS animates its measured height only
+   while opening/closing and removes the temporary inline styles afterwards. */
+details.pui-closing summary::after { transform: translateY(-70%) rotate(45deg); }
+.toast.is-leaving { opacity: 0; transform: translateY(8px); transition: opacity 200ms var(--motion-out), transform 200ms var(--motion-out); }
+.stage-frame .pv { transition: aspect-ratio 350ms var(--motion-in); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .acard:hover, .acard.reveal.in:hover { transform: none !important; }
+  .pui-motion-pill { transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; }
+}

@@ -1,0 +1,23 @@
+---
+title: Create your account
+desc: Create a free account to buy, save and download source code.
+layout: auth
+script: signup
+---
+<div class="container auth-wrap">
+  <section class="auth-card card" aria-labelledby="t">
+    <div id="head"></div>
+    <div id="demo-slot" style="margin-top:28px"></div>
+    <div id="google-slot" style="margin-top:12px"></div>
+    <div class="divider" style="margin:22px 0">or sign up with email</div>
+    <form id="f" class="stack" novalidate>
+      <div class="field"><label for="name">Full name</label><input class="input" id="name" name="name" autocomplete="name" required maxlength="60" placeholder="Amina Juma"></div>
+      <div class="field"><label for="email">Email address</label><input class="input" id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="pw">Password</label><input class="input" id="pw" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters"><div class="hint">Use 8 or more characters. A short sentence works well.</div></div>
+      <label class="check"><input type="checkbox" id="terms" required><span>I agree to the <a href="/terms" target="_blank">Terms of use</a> and <a href="/privacy" target="_blank">Privacy policy</a>.</span></label>
+      <button class="btn btn-primary btn-lg btn-block" type="submit">Create account</button>
+    </form>
+    <p class="auth-switch">Already have an account? <a href="/login" id="to-login">Log in</a></p>
+  </section>
+  <aside class="auth-side" id="side"></aside>
+</div>

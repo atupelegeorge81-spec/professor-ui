@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Palette</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main><h1>Press <kbd>Ctrl</kbd> <kbd>K</kbd></h1><p>or click the button to open the palette.</p><button id="open">Open palette</button><p id="last" aria-live="polite"></p></main>
+<div class="ov" id="ov" hidden><div class="pal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <input id="in" placeholder="Type a command or search" aria-label="Search commands" autocomplete="off">
+  <ul id="list" role="listbox"></ul>
+  <footer><span>↑↓ move</span><span>Enter run</span><span>Esc close</span></footer>
+</div></div>
+<script src="script.js"></script>
+</body>
+</html>

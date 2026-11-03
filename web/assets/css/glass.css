@@ -1,0 +1,242 @@
+/* Liquid Glass skin: emerald and gold on a near-black green canvas. Loaded after components.css and pages.css.
+   It changes colours, surfaces, shapes of the corners and fonts only: no layout, spacing, structure or behaviour.
+   Palette and fonts come from tokens.css. Press feedback is in touch.css. */
+
+:root {
+  --header-h: 82px;
+  --blob: 300px;
+  /* The frosted-glass recipe: a soft diagonal sheen over translucent dark glass, a bright top edge, and a thin outline. */
+  --sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 30%, transparent 60%);
+  --gold-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.08) 38%, transparent 62%);
+  --glass-blur: blur(14px) saturate(170%) brightness(1.08);
+  --glass-edge: inset 0 0 0 1px var(--border), inset 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 1px rgba(255, 255, 255, 0.18), inset 1px 0 1px rgba(255, 255, 255, 0.12), inset -1px 0 1px rgba(255, 255, 255, 0.12);
+  --gold-edge: inset 0 0 0 1px rgba(255, 238, 190, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.85), inset 0 -2px 6px rgba(120, 70, 0, 0.35);
+}
+@media (min-width: 1000px) { :root { --blob: 440px; } }
+
+/* ---------- Canvas: four soft colour pools that repeat down the page ---------- */
+html { background: var(--bg); }
+body {
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle var(--blob) at 0% 3%, rgba(236, 172, 62, 0.30), rgba(236, 172, 62, 0) 100%),
+    radial-gradient(circle calc(var(--blob) * 1.1) at 100% 30%, rgba(24, 176, 122, 0.42), rgba(24, 176, 122, 0) 100%),
+    radial-gradient(circle calc(var(--blob) * 1.05) at 0% 62%, rgba(20, 150, 104, 0.34), rgba(20, 150, 104, 0) 100%),
+    radial-gradient(circle var(--blob) at 100% 88%, rgba(196, 96, 44, 0.26), rgba(196, 96, 44, 0) 100%);
+  background-size: 100% 1700px; background-repeat: repeat-y;
+  font-size: 17px;
+}
+.section-raised { background: rgba(255, 255, 255, 0.02); }
+.glow { background: radial-gradient(closest-side, rgba(47, 209, 154, 0.20), rgba(47, 209, 154, 0.07) 55%, rgba(47, 209, 154, 0) 100%); }
+.glow-b { background: radial-gradient(closest-side, rgba(242, 196, 94, 0.20), rgba(242, 196, 94, 0.07) 55%, rgba(242, 196, 94, 0) 100%); }
+::selection { background: #f2c45e; color: #1b1405; }
+:focus-visible { outline-color: var(--focus); }
+
+/* ---------- Type: Bricolage Grotesque for headings, numbers and the brand; DM Sans for everything else ---------- */
+h1, h2, h3, h4, .brand, .stat .v, .acard .price, .hero-stats dd, .ccard .count, .bigcode span { font-family: var(--display); }
+h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.02em; }
+.lead { font-size: 19px; }
+.hl { color: #f2c45e; }
+.brand { font-weight: 800; font-size: 22px; letter-spacing: -0.01em; }
+.nav a { font-size: 16px; font-weight: 600; }
+.tabs a, .tabs button { font-size: 16px; font-weight: 700; }
+
+/* ---------- Glass surfaces ---------- */
+.card, .acard, .panel, .stat, .side, .state, .rev, details, .viewer, .skel-card, .hero-frame, .side-pv, .banner, .tabs, .searchbar, .auth-card, .seg {
+  background-color: var(--surface); background-image: var(--sheen);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), var(--shadow);
+}
+.card-2 { background-color: rgba(255, 255, 255, 0.07); }
+.tabs, .seg, .searchbar { box-shadow: var(--glass-edge), 0 8px 24px rgba(0, 0, 0, 0.3); }
+.searchbar:focus-within { box-shadow: var(--glass-edge), 0 0 0 2px var(--focus), 0 0 24px -4px rgba(242, 196, 94, 0.45); }
+.acard { border-radius: var(--r-lg); }
+.acard .meta { grid-template-columns: minmax(0, 1fr); } /* DM Sans runs a little wider than the old font: let long lines wrap inside the card instead of pushing it wider */
+.acard .pv { border-radius: 22px; }
+.acard:hover { background-color: rgba(26, 34, 30, 0.55); box-shadow: var(--glass-edge), 0 30px 70px -26px var(--a1, var(--emerald)), var(--shadow-up); }
+.hero-frame { box-shadow: var(--glass-edge), 0 50px 100px -30px rgba(0, 0, 0, 0.9); }
+.side-pv { box-shadow: var(--glass-edge), var(--shadow-up); }
+.pv { background: #0a0f0c; }
+.pv-fallback { background: linear-gradient(135deg, var(--a1, var(--blue)), #060807 130%); }
+.pv-loading, .skel { background: linear-gradient(100deg, rgba(255, 255, 255, 0.04) 30%, rgba(255, 255, 255, 0.11) 50%, rgba(255, 255, 255, 0.04) 70%); background-size: 200% 100%; }
+.stage-body { background: #070b09; }
+.paycard, .sys, .bigcode, .filelist li, .co-pv, .mb-item { background-color: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px var(--border-soft), inset 0 1px 1px rgba(255, 255, 255, 0.14); }
+
+/* ---------- Header: a floating glass pill, like the reference ---------- */
+.site-header { top: 10px; height: 62px; margin: 10px 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.site-header .bar {
+  padding-inline: 12px 8px; border-radius: 999px; background-color: var(--surface); background-image: var(--sheen);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge), var(--shadow);
+}
+/* The wider liquid-font navigation needs the compact menu a little earlier. */
+@media (max-width: 1120px) {
+  .nav { display: none; }
+  .menu-btn { display: inline-grid; }
+  /* Keep the floating pill away from both screen edges on phones/tablets. */
+  .site-header .bar { width: calc(100% - 24px); width: calc(100% - clamp(24px, 8vw, 32px)); }
+}
+/* Keep the wider liquid-font brand on one line beside the mobile actions. */
+@media (max-width: 640px) {
+  .site-header .bar { gap: 8px; }
+  .site-header .brand { gap: 8px; font-size: 19px; white-space: nowrap; flex-shrink: 0; }
+  .site-header .brand svg { width: 32px; height: 32px; flex: none; }
+  .header-actions { gap: 6px; }
+  .site-header .header-actions .btn { padding-inline: 12px; font-size: 15px; }
+}
+/* A signed-out 320px header has three controls; keep all of them inside the pill
+   without shrinking the 32px mascot or the 44px menu touch target. */
+@media (max-width: 350px) {
+  .site-header .brand { font-size: 17px; }
+  .site-header .header-actions .btn { padding-inline: 8px; }
+}
+.nav a:hover, .nav a[aria-current="page"] { background-color: rgba(255, 255, 255, 0.1); }
+.nav a[aria-current="page"] { box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35); color: var(--text); }
+.site-footer { background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18); }
+.avatar { background-color: #e2a84a; color: #1b1405; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8); --img: linear-gradient(145deg, #f8de9c, #d98c3a); }
+
+/* ---------- Menus, dialogs, toasts, mobile menu ---------- */
+.menu-pop, .toast, dialog.modal {
+  background-color: var(--glass-strong); background-image: var(--sheen);
+  -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: var(--glass-edge), var(--shadow-up);
+}
+.menu-pop hr { background: rgba(255, 255, 255, 0.1); }
+.toast.ok { background-color: rgba(10, 44, 30, 0.9); color: #c5f6d9; } .toast.bad { background-color: rgba(52, 16, 16, 0.9); color: #ffc7c7; }
+dialog.modal::backdrop { background: rgba(3, 5, 4, 0.74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.mobile-nav { background: rgba(6, 8, 7, 0.95); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+.mobile-nav a { color: var(--text); }
+.demo-notice { background: rgba(236, 172, 62, 0.14); border-block: 0; color: var(--text); box-shadow: inset 0 -1px 1px rgba(255, 255, 255, 0.14); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.demo-notice-inner span { color: var(--text-2); }
+
+/* ---------- Buttons: glass by default, gold for the main action ----------
+   Images are set through --img so touch.css can layer the press glow on top without losing them. */
+.btn, .icon-btn, .chip, .pagination button, .gbtn {
+  background-color: var(--surface); --img: var(--sheen);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge), 0 8px 22px rgba(0, 0, 0, 0.35); color: var(--text);
+}
+.btn { font-size: 16.5px; font-weight: 700; min-height: 48px; }
+.btn-lg { min-height: 56px; }
+.btn-sm { min-height: 40px; }
+.btn:hover, .icon-btn:hover, .chip:hover, .pagination button:hover { background-color: rgba(34, 44, 39, 0.62); }
+.btn-primary, .chip.on, .chip[aria-pressed="true"], .pagination button[aria-current="page"], .pill-accent, .mobile-nav .btn-primary {
+  background-color: #e2ad4c; --img: var(--gold-sheen), var(--grad); color: #1b1405;
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--gold-edge), var(--glow-shadow);
+}
+.btn-primary:hover, .chip.on:hover, .pagination button[aria-current="page"]:hover { background-color: #e8b955; filter: brightness(1.06); }
+.btn-ghost { background-color: transparent; --img: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+.btn-ghost:hover { background-color: rgba(255, 255, 255, 0.08); }
+.btn-danger { background-color: #e5645f; --img: linear-gradient(160deg, rgba(255, 255, 255, 0.4), transparent 60%); color: #2a0505; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 8px 22px rgba(229, 100, 95, 0.25); }
+.btn-danger:hover { background-color: #ee746f; }
+.chip .n { color: var(--text-3); }
+.chip.on .n, .chip[aria-pressed="true"] .n { color: #3a2a08; }
+.gbtn { background-color: rgba(255, 255, 255, 0.96); color: #111; --img: none; }
+.stat.hi .btn, .banner.warn .btn { box-shadow: none; }
+
+/* ---------- Tabs, segmented control and the sliding pill: lighter glass, like the reference ---------- */
+.tabs [aria-current="page"], .tabs [aria-selected="true"], .tabs [aria-current="page"]:hover, .tabs [aria-selected="true"]:hover,
+.seg button[aria-pressed="true"], .side a[aria-current="page"] {
+  background-color: transparent; --img: var(--nav-active); color: #fff; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.tabs a, .tabs button, .seg button { color: #d2cdbe; }
+.tabs a:hover, .tabs button:hover { color: #fff; }
+@media (forced-colors: none) {
+  .pui-motion-pill { background: var(--nav-active); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 4px 14px rgba(0, 0, 0, 0.35); }
+  .tabs.pui-pill-ready > [aria-current="page"], .tabs.pui-pill-ready > [aria-selected="true"],
+  .tabs.pui-pill-ready > [aria-current="page"]:hover, .tabs.pui-pill-ready > [aria-selected="true"]:hover,
+  .seg.pui-pill-ready > [aria-pressed="true"] { background-color: transparent; --img: none; box-shadow: none; color: #fff; }
+  .tabs.pui-pill-ready > a, .tabs.pui-pill-ready > button, .seg.pui-pill-ready > button { mix-blend-mode: normal; }
+}
+
+/* ---------- Pills: tinted glass ---------- */
+.pill { background-color: rgba(255, 255, 255, 0.10); color: var(--text); font-weight: 700; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.25); }
+.pill-free, .pill-good { background-color: rgba(40, 200, 145, 0.20); color: #bff5dc; box-shadow: inset 0 0 0 1px rgba(60, 220, 160, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.2); }
+.pill-warn { background-color: rgba(255, 176, 32, 0.18); color: #ffd98a; box-shadow: inset 0 0 0 1px rgba(255, 190, 70, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.2); }
+.pill-bad { background-color: rgba(255, 107, 107, 0.18); color: #ffc2c2; box-shadow: inset 0 0 0 1px rgba(255, 120, 120, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.2); }
+.pill-info, .pill-draft { background-color: rgba(255, 255, 255, 0.10); color: var(--text); }
+.pill-accent { background-color: #e2ad4c; color: #1b1405; }
+.acard .price { color: #f2c45e; font-weight: 800; }
+.acard .price.free { color: #bff5dc; background-color: rgba(40, 200, 145, 0.20); box-shadow: inset 0 0 0 1px rgba(60, 220, 160, 0.45); padding: 2px 12px; border-radius: 999px; }
+.stars svg { color: #f2c45e; fill: currentColor; }
+.acard .save { background-color: rgba(8, 12, 10, 0.6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.4); }
+.acard .save[aria-pressed="true"] { background-color: #e2ad4c; color: #1b1405; }
+.steps .num { background-color: #e2ad4c; background-image: var(--gold-sheen), var(--grad); color: #1b1405; box-shadow: var(--gold-edge); }
+.chip-ic { background: var(--grad); color: #1b1405; box-shadow: var(--gold-edge); }
+
+/* ---------- Forms ---------- */
+.input, .select, .textarea, .code-input input {
+  background-color: rgba(255, 255, 255, 0.06); color: var(--text);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+}
+.input:hover, .select:hover, .textarea:hover { background-color: rgba(255, 255, 255, 0.09); }
+.input:focus, .select:focus, .textarea:focus, .code-input input:focus { background-color: rgba(255, 255, 255, 0.09); box-shadow: 0 0 0 2px var(--focus), 0 0 22px -6px rgba(242, 196, 94, 0.5); }
+.input[aria-invalid="true"] { box-shadow: 0 0 0 2px var(--bad); }
+.select option { background: #101612; color: #fff; }
+.searchbar input.input, .searchbar input.input:hover, .searchbar input.input:focus { background-color: transparent; box-shadow: none; }
+.switch { background: rgba(255, 255, 255, 0.18); }
+.switch:checked { background: var(--grad); }
+.check input { accent-color: #dda646; }
+.form-error { box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3); }
+.form-ok { box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3); }
+
+/* ---------- Dashboards ---------- */
+.side a:hover { background-color: rgba(255, 255, 255, 0.08); }
+.side .sep { background: rgba(255, 255, 255, 0.1); }
+.stat.hi { background-color: #e2ad4c; background-image: var(--gold-sheen), var(--grad); box-shadow: var(--gold-edge), var(--glow-shadow); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.stat.hi .k, .stat.hi .d, .stat.hi .v { color: #1b1405; }
+.stat.hi2 { background-color: rgba(24, 176, 122, 0.22); background-image: linear-gradient(140deg, rgba(47, 209, 154, 0.34), rgba(47, 209, 154, 0.04) 60%); box-shadow: var(--glass-edge), var(--shadow); }
+.stat.hi2 .k, .stat.hi2 .d { color: #d8f6e8; }
+.table th { color: var(--text-3); }
+.table td { box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.07); }
+.table tr:hover td { background: rgba(255, 255, 255, 0.04); }
+.banner.warn { background-color: var(--warn); background-image: none; color: #241800; }
+.chart .gl { stroke: rgba(255, 255, 255, 0.09); }
+.chart .bar { fill: #2fd19a; }
+
+/* ---------- Category cards: glass tinted by each asset colour ---------- */
+.ccard, .ccard.acc-lime, .ccard.acc-amber, .ccard.acc-teal {
+  color: #fff; background-color: rgba(16, 22, 19, 0.5);
+  background-image: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--a1, var(--blue)) 58%, transparent), transparent 64%), var(--sheen);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge), var(--shadow);
+}
+.ccard.acc-lime h3, .ccard.acc-lime p, .ccard.acc-amber h3, .ccard.acc-amber p, .ccard.acc-teal h3, .ccard.acc-teal p { color: #fff; }
+.ccard:hover { box-shadow: var(--glass-edge), 0 30px 70px -28px var(--a1, var(--blue)), var(--shadow-up); }
+.ccard .art .pv { box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.4); }
+
+/* ---------- Home tiles ---------- */
+.bento .b-a {
+  background-color: rgba(24, 176, 122, 0.12); color: #fff;
+  background-image: radial-gradient(120% 100% at 0% 0%, rgba(47, 209, 154, 0.38), transparent 62%), var(--sheen);
+  box-shadow: var(--glass-edge), 0 22px 54px -22px rgba(24, 176, 122, 0.6);
+}
+.bento .b-d {
+  color: #fff; background-color: rgba(196, 96, 44, 0.12);
+  background-image: radial-gradient(120% 100% at 100% 0%, rgba(236, 172, 62, 0.34), transparent 62%), var(--sheen);
+  box-shadow: var(--glass-edge), var(--shadow);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.bento .b-d h3, .bento .b-d p { color: #fff; }
+.bento .b-d .btn { background-color: #e2ad4c; --img: var(--gold-sheen), var(--grad); color: #1b1405; box-shadow: var(--gold-edge), var(--glow-shadow); }
+
+/* ---------- Code viewer ---------- */
+.viewer { background-color: rgba(8, 12, 10, 0.72); }
+.viewer pre { color: #efe9d8; }
+.viewer .files { background: rgba(255, 255, 255, 0.03); box-shadow: inset -1px 0 1px rgba(255, 255, 255, 0.08); }
+.viewer .files button:hover { background-color: rgba(255, 255, 255, 0.08); }
+.viewer .files button[aria-current="true"] { background-color: rgba(242, 196, 94, 0.14); box-shadow: inset 0 0 0 1px rgba(242, 196, 94, 0.35); color: var(--text); }
+.viewer .lock-cta { background-color: rgba(10, 14, 12, 0.94); box-shadow: var(--glass-edge), var(--shadow-up); }
+
+/* ---------- Fallbacks ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card, .acard, .panel, .stat, .side, .state, .rev, details, .viewer, .skel-card, .hero-frame, .side-pv, .banner, .tabs, .searchbar, .auth-card, .seg, .site-header .bar, .btn, .icon-btn, .chip, .pagination button { background-color: rgba(18, 26, 22, 0.94); }
+  .menu-pop, .toast, dialog.modal, .mobile-nav { background-color: rgba(8, 12, 10, 0.98); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .card, .acard, .panel, .stat, .side, .state, .rev, details, .viewer, .skel-card, .hero-frame, .side-pv, .banner, .tabs, .searchbar, .auth-card, .seg, .site-header .bar, .btn, .icon-btn, .chip, .pagination button, .ccard {
+    background-color: rgba(18, 26, 22, 0.96); -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}
+@media print {
+  body { background-image: none; }
+  .card, .panel, .invoice, .stat, .side { -webkit-backdrop-filter: none; backdrop-filter: none; background-image: none; }
+}

@@ -1,0 +1,118 @@
+/* Touch and press feedback. Loaded after glass.css.
+   Research notes (what this file is based on):
+   - The grey/blue "square" on a tap is the browser's own tap highlight (-webkit-tap-highlight-color). It is drawn as a rectangle that ignores
+     border-radius, so we turn it off and draw our own feedback that follows each element's shape. MDN and web.dev both say to replace it, not just remove it.
+   - :hover sticks after a tap on touch screens, so hover-only lifts and colours are reset under (hover: none).
+   - iOS Safari only applies :active when a touch listener exists, and quick taps end before :active is visible. touch.js sets [data-pressed]
+     on pointerdown and keeps it for a short minimum time, so every tap is seen on every device.
+   - Press feedback follows the usual pattern: a fast scale-down on press (about 90ms), a springy return on release (about 320ms), and a
+     Material-style glow that grows from the touch point (the "state layer"). Reduced-motion users get a colour change only. */
+
+/* ---------- Remove the square, keep real focus for keyboards ---------- */
+*, *::before, *::after { -webkit-tap-highlight-color: transparent; }
+a, button, summary, label, [role="button"], .acard, .ccard, .chip, .btn, .icon-btn { -webkit-touch-callout: none; touch-action: manipulation; }
+.btn, .icon-btn, .chip, .tabs, .seg, .pagination, .nav, .side, .mobile-nav, .menu-pop, summary, .acard .save, .avatar, .brand { -webkit-user-select: none; user-select: none; }
+:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Mobile menu buttons: label centred ---------- */
+.mobile-nav .btn {
+  display: flex; align-items: center; justify-content: center; text-align: center; width: 100%;
+  min-height: 56px; padding: 0 24px; margin-top: 12px; font-size: 18px; font-weight: 700; border-radius: 999px; color: var(--text);
+}
+.mobile-nav .btn-primary { color: #1b1405; }
+.mobile-nav .btn + .btn { margin-top: 12px; }
+
+/* ---------- Press state: shared pieces ---------- */
+@property --rr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --ra { syntax: "<number>"; inherits: false; initial-value: 0; }
+:root {
+  --press-in: 0.09s cubic-bezier(0.3, 0.7, 0.3, 1);
+  --press-out: 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --press-img: radial-gradient(circle at var(--rx, 50%) var(--ry, 50%),
+    rgba(255, 255, 255, var(--ra)) 0, rgba(255, 255, 255, calc(var(--ra) * 0.55)) calc(var(--rr) * 0.55), rgba(255, 255, 255, 0) var(--rr));
+}
+
+/* The glow grows from the touch point while pressed and fades on release. The radius resets after the fade. */
+.btn, .icon-btn, .chip, .tabs > a, .tabs > button, .seg > button, .pagination button, .nav a, .side a, .menu-pop a, .menu-pop button,
+.mobile-nav a, .mobile-nav button, .toc a, .mb-item, .viewer .files button, .gbtn, .avatar, summary, .linklike {
+  background-image: var(--press-img), var(--img, none);
+  transition: transform var(--press-out), background-color 0.18s, color 0.15s, box-shadow 0.2s, filter 0.2s, opacity 0.2s, --ra 0.45s ease-out, --rr 0s linear 0.45s;
+}
+.btn:hover, .btn-ghost:hover, .btn-danger:hover, .btn-primary:hover, .icon-btn:hover, .chip:hover, .pagination button:hover, .nav a:hover, .side a:hover, .menu-pop a:hover, .menu-pop button:hover,
+.mobile-nav a:hover, .viewer .files button:hover, .toc a:hover, .tabs a:hover, .tabs button:hover, .mb-item:hover,
+.tabs [aria-current="page"], .tabs [aria-selected="true"], .tabs [aria-current="page"]:hover, .tabs [aria-selected="true"]:hover, .seg button[aria-pressed="true"],
+.chip.on, .chip[aria-pressed="true"], .pagination button[aria-current="page"], .side a[aria-current="page"], .mobile-nav .btn-primary, .pill-accent {
+  background-image: var(--press-img), var(--img, none); /* base rules reset the background shorthand on hover and selected states; put the images back */
+}
+/* Scaling from the contact point keeps a native edge tap inside the control. */
+[data-pressed] { --ra: 0.3; --rr: var(--rt, 220px); transform-origin: var(--rx, 50%) var(--ry, 50%); }
+.btn[data-pressed], .icon-btn[data-pressed], .chip[data-pressed], .tabs > [data-pressed], .seg > [data-pressed], .pagination button[data-pressed],
+.nav a[data-pressed], .side a[data-pressed], .menu-pop [data-pressed], .mobile-nav [data-pressed], .toc a[data-pressed], .mb-item[data-pressed],
+.viewer .files button[data-pressed], .gbtn[data-pressed], .avatar[data-pressed], summary[data-pressed], .linklike[data-pressed] {
+  transition: transform var(--press-in), background-color 0.18s, color 0.15s, box-shadow 0.2s, filter 0.2s, opacity 0.2s, --ra 0.08s ease-out, --rr 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Press: scale by control type ---------- */
+:where(button, [role="button"], summary):not(:disabled)[data-pressed] { transform: scale(0.97); }
+.btn[data-pressed], .gbtn[data-pressed] { transform: scale(0.955); filter: brightness(0.93); }
+.btn-primary[data-pressed] { filter: brightness(0.92); box-shadow: var(--gold-edge), 0 4px 12px rgba(220, 160, 50, 0.3); }
+.btn-lg[data-pressed] { transform: scale(0.96); }
+.icon-btn[data-pressed] { transform: scale(0.88); }
+.avatar[data-pressed] { transform: scale(0.9); }
+.chip[data-pressed], .pagination button[data-pressed] { transform: scale(0.93); }
+.tabs > [data-pressed], .seg > [data-pressed] { transform: scale(0.95); }
+.nav a[data-pressed] { transform: scale(0.95); }
+.side a[data-pressed], .menu-pop [data-pressed], .mobile-nav a[data-pressed], .toc a[data-pressed], .mb-item[data-pressed], .viewer .files button[data-pressed] { transform: scale(0.985); }
+.mobile-nav .btn[data-pressed] { transform: scale(0.97); }
+summary[data-pressed] { transform: scale(0.99); }
+details > summary { border-radius: var(--r-md); }
+.acard .save[data-pressed] { transform: scale(0.82); }
+.brand[data-pressed] { transform: scale(0.96); }
+.brand { transition: transform var(--press-out); }
+p a:active, .prose a:active, .linklike[data-pressed] { opacity: 0.65; }
+
+/* Cards: press down, brighten the edge, glow with the item's own colour */
+/* Preserve staggered card reveals alongside the new press transition. */
+.acard, .ccard { transition: transform var(--press-out), box-shadow 0.3s var(--ease), background 0.2s, filter 0.2s, opacity 440ms var(--motion-in); }
+.acard.reveal, .ccard.reveal { transition-delay: 0s, 0s, 0s, 0s, var(--d, 0ms); }
+.acard[data-pressed], .ccard[data-pressed] {
+  transform: scale(0.972); filter: brightness(1.07); transition-duration: 0.1s;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 14px 44px -18px var(--a1, var(--emerald));
+}
+
+/* Switch and checkbox: squish like a native control */
+.switch::after { transition: transform 0.25s var(--press-out), width 0.12s ease; }
+.switch:active::after, .switch[data-pressed]::after { width: 28px; }
+.switch:checked:active::after, .switch:checked[data-pressed]::after { transform: translateX(12px); }
+.check input { transition: transform var(--press-out); }
+.check:active input, .check[data-pressed] input { transform: scale(0.82); }
+.check[data-pressed] { transform: none; }
+
+/* ---------- Touch screens: no sticky hover ---------- */
+@media (hover: none) {
+  .btn:hover { transform: none; background-color: var(--surface); }
+  .btn-primary:hover { background-color: #e2ad4c; filter: none; }
+  .btn-ghost:hover { background-color: transparent; }
+  .btn-danger:hover { background-color: #e5645f; }
+  .icon-btn:hover { transform: none; background-color: var(--surface); }
+  .chip:not(.on):not([aria-pressed="true"]):hover, .pagination button:not([aria-current="page"]):hover { background-color: var(--surface); }
+  .nav a:not([aria-current]):hover { background-color: transparent; box-shadow: none; color: var(--text-2); }
+  .side a:not([aria-current="page"]):hover { background-color: transparent; color: var(--text-2); }
+  .menu-pop a:hover, .menu-pop button:hover, .mobile-nav a:hover, .viewer .files button:hover { background-color: transparent; }
+  .table tr:hover td { background: transparent; }
+  .acard:hover { transform: none; background-color: var(--surface); box-shadow: var(--glass-edge), var(--shadow); }
+  .ccard:hover { transform: none; box-shadow: var(--glass-edge), var(--shadow); }
+  .acard[data-pressed], .ccard[data-pressed] { transform: scale(0.972); }
+  .btn[data-pressed], .gbtn[data-pressed] { transform: scale(0.955); }
+  .icon-btn[data-pressed] { transform: scale(0.88); }
+}
+
+/* ---------- Reduced motion: colour change only, no scale or travelling glow ---------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-pressed], .btn[data-pressed], .icon-btn[data-pressed], .acard[data-pressed], .ccard[data-pressed], .chip[data-pressed], .tabs > [data-pressed],
+  .seg > [data-pressed], .nav a[data-pressed], .side a[data-pressed], .mobile-nav [data-pressed], .menu-pop [data-pressed], .avatar[data-pressed],
+  .acard .save[data-pressed], .brand[data-pressed], summary[data-pressed], .gbtn[data-pressed] { transform: none; transition-duration: 0.01s; }
+  [data-pressed] { --rr: 400px; --ra: 0.2; }
+  .switch::after, .check input { transition: none; }
+}

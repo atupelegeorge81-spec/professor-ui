@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse Docs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="side">
+  <b class="logo"><i></i>Pulse docs</b>
+  <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs">
+  <nav id="nav">
+    <p>Getting started</p><a class="on" href="#">Installation</a><a href="#">Quick start</a><a href="#">Project layout</a>
+    <p>Guides</p><a href="#">Authentication</a><a href="#">Webhooks</a><a href="#">Rate limits</a><a href="#">Error handling</a>
+    <p>Reference</p><a href="#">REST API</a><a href="#">CLI commands</a><a href="#">Configuration</a>
+  </nav>
+</aside>
+<main>
+  <p class="crumb">Getting started / Installation</p>
+  <h1>Installation</h1>
+  <p class="lead">Add Pulse to a Node project in under a minute.</p>
+  <h2>1. Install the package</h2>
+  <div class="code"><button class="copy">Copy</button><pre><code>npm install @pulse/client</code></pre></div>
+  <h2>2. Create a client</h2>
+  <div class="code"><button class="copy">Copy</button><pre><code>import { Pulse } from '@pulse/client';
+
+const pulse = new Pulse({ apiKey: process.env.PULSE_KEY });
+const res = await pulse.events.send({ name: 'signup', plan: 'team' });
+console.log(res.id);</code></pre></div>
+  <div class="note"><b>Tip.</b> Keep your API key in an environment variable, never in the repository.</div>
+  <h2>3. Check it works</h2>
+  <p>Open the dashboard and look for the <code>signup</code> event under Live.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auth Forms</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="card">
+  <div class="tabs" role="tablist"><button class="on" data-t="login" role="tab">Log in</button><button data-t="signup" role="tab">Sign up</button></div>
+  <h1 id="h">Welcome back</h1>
+  <form id="f" novalidate>
+    <label id="nameWrap" hidden>Name<input name="name" autocomplete="name" placeholder="Your name"><small></small></label>
+    <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"><small></small></label>
+    <label>Password<span class="pw"><input name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters"><button type="button" id="eye" aria-label="Show password">Show</button></span><small></small></label>
+    <div class="meter" id="meter" hidden><i></i><i></i><i></i><i></i><span></span></div>
+    <button class="go" id="go">Log in</button>
+  </form>
+  <p class="ok" id="ok" hidden>Done. This is a demo, nothing was sent.</p>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

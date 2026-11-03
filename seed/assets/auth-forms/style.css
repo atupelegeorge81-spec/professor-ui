@@ -1,0 +1,15 @@
+:root{--bg:#071110;--card:#0f1d1b;--field:#16292a;--text:#eafaf6;--muted:#86a9a3;--teal:#2fe0b4;--bad:#ff7a8c}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;background:radial-gradient(700px 400px at 50% 0,#0e4a42,transparent),var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,sans-serif;padding:24px}
+.card{width:min(420px,100%);background:var(--card);border-radius:30px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--field);border-radius:99px;padding:4px;margin-bottom:22px}
+.tabs button{border:0;background:none;color:var(--muted);font:inherit;padding:10px;border-radius:99px;cursor:pointer;transition:background .2s,color .2s}.tabs .on{background:var(--teal);color:#05201b;font-weight:650}
+h1{font-size:26px;margin-bottom:16px;font-weight:650}
+form{display:grid;gap:14px}label{display:grid;gap:6px;font-size:15px;color:#cfe8e3}
+input{width:100%;background:var(--field);border:2px solid transparent;color:var(--text);padding:13px 16px;border-radius:16px;font:inherit;outline:none;transition:border-color .2s}
+input:focus{border-color:var(--teal)}input.bad{border-color:var(--bad)}
+small{color:var(--bad);font-size:14px;min-height:0}
+.pw{position:relative;display:block}.pw input{padding-right:72px}.pw button{position:absolute;right:8px;top:50%;translate:0 -50%;background:#1f3a38;color:var(--teal);border:0;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.meter{display:flex;gap:6px;align-items:center}.meter i{flex:1;height:6px;border-radius:99px;background:#1c3331;transition:background .25s}.meter span{font-size:14px;color:var(--muted);min-width:56px;text-align:right}
+.go{border:0;background:linear-gradient(135deg,var(--teal),#35a4ff);color:#04201b;font:inherit;font-weight:700;padding:14px;border-radius:99px;cursor:pointer;margin-top:4px;transition:transform .2s,opacity .2s}.go:hover{transform:translateY(-2px)}.go[disabled]{opacity:.6;cursor:wait}
+.ok{margin-top:16px;background:rgba(47,224,180,.12);color:var(--teal);padding:12px 16px;border-radius:14px;font-size:15px}

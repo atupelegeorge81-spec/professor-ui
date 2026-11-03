@@ -1,0 +1,21 @@
+:root{--bg:#0a0e0e;--side:#0d1313;--card:#111a1a;--text:#eaf4f2;--muted:#94a8a4;--teal:#2fe0b4}
+*{box-sizing:border-box;margin:0}
+body{display:grid;grid-template-columns:270px 1fr;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--side);padding:24px 18px;overflow:auto}
+.logo{display:flex;gap:10px;align-items:center;font-size:17px;margin-bottom:18px}.logo i{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,var(--teal),#1b8cff)}
+#q{width:100%;background:#152020;border:0;color:var(--text);padding:11px 16px;border-radius:99px;font:inherit;font-size:15px;margin-bottom:18px}
+#q:focus{outline:2px solid var(--teal)}
+nav p{font-size:14px;font-weight:600;color:var(--text);margin:18px 0 6px}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:12px;font-size:15px}
+nav a:hover{background:#142121;color:var(--text)}nav a.on{background:rgba(47,224,180,.14);color:var(--teal)}
+main{max-width:760px;padding:56px 48px}
+.crumb{color:var(--muted);font-size:14px}
+h1{font-size:38px;margin:8px 0 6px;font-weight:650}.lead{color:var(--muted);font-size:18px;margin-bottom:12px}
+h2{font-size:22px;margin:36px 0 12px}
+.code{position:relative;background:#081010;border-radius:18px;margin:12px 0}
+pre{padding:20px 22px;overflow:auto;font:14.5px/1.7 "JetBrains Mono",ui-monospace,Menlo,monospace;color:#bff5e6}
+.copy{position:absolute;right:12px;top:12px;background:#17302c;color:var(--teal);border:0;padding:6px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.copy:hover{background:var(--teal);color:#06201a}
+code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}p code{background:#15302b;padding:2px 8px;border-radius:8px;color:var(--teal);font-size:14.5px}
+.note{background:rgba(47,224,180,.1);border-radius:16px;padding:16px 20px;margin:18px 0;color:#cfeee6}
+@media(max-width:800px){body{grid-template-columns:1fr}.side{position:static;height:auto}main{padding:32px 22px}}

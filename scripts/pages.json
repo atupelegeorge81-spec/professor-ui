@@ -1,0 +1,185 @@
+[
+ {
+  "name": "home",
+  "path": "/"
+ },
+ {
+  "name": "explore",
+  "path": "/explore"
+ },
+ {
+  "name": "category-portfolios",
+  "path": "/c/portfolios"
+ },
+ {
+  "name": "category-websites",
+  "path": "/c/websites"
+ },
+ {
+  "name": "category-dashboards",
+  "path": "/c/dashboards"
+ },
+ {
+  "name": "category-ui-components",
+  "path": "/c/ui-components"
+ },
+ {
+  "name": "category-buttons-animations",
+  "path": "/c/buttons-animations"
+ },
+ {
+  "name": "asset-detail",
+  "path": "/asset/{paidSlug}"
+ },
+ {
+  "name": "asset-detail-owned",
+  "path": "/asset/{ownedSlug}",
+  "role": "member"
+ },
+ {
+  "name": "signup",
+  "path": "/signup"
+ },
+ {
+  "name": "login",
+  "path": "/login"
+ },
+ {
+  "name": "verify-email",
+  "path": "/verify-email?email=dev%40example.com"
+ },
+ {
+  "name": "forgot-password",
+  "path": "/forgot-password"
+ },
+ {
+  "name": "reset-password",
+  "path": "/reset-password?token=demo"
+ },
+ {
+  "name": "checkout",
+  "path": "/checkout/{unownedPaidSlug}",
+  "role": "member"
+ },
+ {
+  "name": "success",
+  "path": "/success/{orderNumber}",
+  "role": "member"
+ },
+ {
+  "name": "member-overview",
+  "path": "/dashboard",
+  "role": "member"
+ },
+ {
+  "name": "member-library",
+  "path": "/dashboard/library",
+  "role": "member"
+ },
+ {
+  "name": "member-purchases",
+  "path": "/dashboard/purchases",
+  "role": "member"
+ },
+ {
+  "name": "member-saved",
+  "path": "/dashboard/saved",
+  "role": "member"
+ },
+ {
+  "name": "member-billing",
+  "path": "/dashboard/billing",
+  "role": "member"
+ },
+ {
+  "name": "member-settings",
+  "path": "/dashboard/settings",
+  "role": "member"
+ },
+ {
+  "name": "invoice",
+  "path": "/dashboard/invoice/{orderNumber}",
+  "role": "member"
+ },
+ {
+  "name": "admin-overview",
+  "path": "/admin",
+  "role": "admin"
+ },
+ {
+  "name": "admin-assets",
+  "path": "/admin/assets",
+  "role": "admin"
+ },
+ {
+  "name": "admin-add-asset",
+  "path": "/admin/assets/new",
+  "role": "admin"
+ },
+ {
+  "name": "admin-edit-asset",
+  "path": "/admin/assets/{assetId}/edit",
+  "role": "admin"
+ },
+ {
+  "name": "admin-orders",
+  "path": "/admin/orders",
+  "role": "admin"
+ },
+ {
+  "name": "admin-users",
+  "path": "/admin/users",
+  "role": "admin"
+ },
+ {
+  "name": "admin-reviews",
+  "path": "/admin/reviews",
+  "role": "admin"
+ },
+ {
+  "name": "admin-settings",
+  "path": "/admin/settings",
+  "role": "admin"
+ },
+ {
+  "name": "help",
+  "path": "/help"
+ },
+ {
+  "name": "license",
+  "path": "/license"
+ },
+ {
+  "name": "terms",
+  "path": "/terms"
+ },
+ {
+  "name": "privacy",
+  "path": "/privacy"
+ },
+ {
+  "name": "404",
+  "path": "/this-page-does-not-exist"
+ },
+ {
+  "name": "dev-mailbox",
+  "path": "/dev/mailbox"
+ },
+ {
+  "name": "403",
+  "path": "/admin",
+  "role": "member"
+ },
+ {
+  "name": "state-empty",
+  "path": "/dev/states#empty"
+ },
+ {
+  "name": "state-loading",
+  "path": "/dev/states#loading"
+ },
+ {
+  "name": "state-error",
+  "path": "/dev/states#error"
+ }
+]

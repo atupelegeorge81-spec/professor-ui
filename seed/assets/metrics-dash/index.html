@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metrics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="side"><b class="logo"></b><a class="on" title="Overview">▦</a><a title="Reports">☰</a><a title="Users">◔</a><a title="Settings">⚙</a></aside>
+<main>
+  <header><div><h1>Overview</h1><p>Last 30 days across all sites</p></div><div class="seg" id="range"><button data-r="7">7d</button><button data-r="14">14d</button><button class="on" data-r="30">30d</button></div></header>
+  <section class="kpis" id="kpis"></section>
+  <section class="two">
+    <div class="panel"><h2>Visitors</h2><canvas id="chart" width="720" height="260"></canvas></div>
+    <div class="panel"><h2>Top pages</h2><ul class="bars" id="bars"></ul></div>
+  </section>
+  <section class="panel"><h2>Recent signups</h2><table id="tbl"><thead><tr><th data-k="name">Name</th><th data-k="plan">Plan</th><th data-k="amount">Amount</th><th data-k="date">Date</th></tr></thead><tbody></tbody></table></section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
