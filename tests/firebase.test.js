@@ -139,6 +139,8 @@ describe('Google browser flow regression', () => {
     const end = flow.indexOf('export async function completeGoogleRedirect');
     const signIn = flow.slice(start, end);
     assert.match(signIn, /signInWithPopup/);
+    assert.match(signIn, /onIdTokenChanged/);
+    assert.match(signIn, /Promise\.race/);
     assert.doesNotMatch(signIn, /signInWithRedirect/);
     assert.match(signIn, /GOOGLE_PENDING/);
     assert.match(flow, /getRedirectResult/);

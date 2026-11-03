@@ -1,11 +1,11 @@
-import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261104-googlefix2';
-import { api as pageApi } from '../lib/api.js?v=20261104-googlefix2';
-import { $ as page$, esc, num, cfg } from '../lib/dom.js?v=20261104-googlefix2';
-import { icon } from '../lib/icons.js?v=20261104-googlefix2';
-import { mascot } from '../lib/mascot.js?v=20261104-googlefix2';
-import { previewHTML } from '../lib/preview.js?v=20261104-googlefix2';
-import { assetCard, categoryCard } from '../lib/cards.js?v=20261104-googlefix2';
-import { skeletonCards, errorState } from '../lib/ui.js?v=20261104-googlefix2';
+import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261104-googlefix3';
+import { api as pageApi } from '../lib/api.js?v=20261104-googlefix3';
+import { $ as page$, esc, num, cfg } from '../lib/dom.js?v=20261104-googlefix3';
+import { icon } from '../lib/icons.js?v=20261104-googlefix3';
+import { mascot } from '../lib/mascot.js?v=20261104-googlefix3';
+import { previewHTML } from '../lib/preview.js?v=20261104-googlefix3';
+import { assetCard, categoryCard } from '../lib/cards.js?v=20261104-googlefix3';
+import { skeletonCards, errorState } from '../lib/ui.js?v=20261104-googlefix3';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

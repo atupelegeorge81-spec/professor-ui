@@ -1,5 +1,5 @@
-import { configure } from './firebase-auth.js?v=20261104-googlefix2';
-import { cfg, safeNext } from './dom.js?v=20261104-googlefix2';
+import { configure } from './firebase-auth.js?v=20261104-googlefix3';
+import { cfg, safeNext } from './dom.js?v=20261104-googlefix3';
 
 const GOOGLE_PENDING = 'pui_firebase_google_pending';
 let sdk;
@@ -63,11 +63,26 @@ export async function signInGoogle(next, api) {
   // returns the UserCredential directly and is Firebase's recommended option
   // for apps hosted outside Firebase. Keep this call synchronous in the click
   // handler so mobile browsers do not block the Google window.
-  const credential = await f.signInWithPopup(f.auth, provider);
-  const out = await exchange(credential.user, api, { intent: 'google' });
-  sessionStorage.removeItem('pui_firebase_next');
-  sessionStorage.removeItem(GOOGLE_PENDING);
-  return out;
+  const initialUid = f.auth.currentUser && f.auth.currentUser.uid;
+  let unsubscribe = () => {};
+  const authState = new Promise((resolve) => {
+    let first = true;
+    unsubscribe = f.onIdTokenChanged(f.auth, (user) => {
+      if (first) { first = false; return; }
+      if (user && user.uid !== initialUid && user.providerData.some((item) => item.providerId === 'google.com')) resolve({ user });
+    });
+  });
+  try {
+    // The auth-state race also completes if a browser delivers the Firebase
+    // user but leaves the popup promise hanging on window.closed polling.
+    const credential = await Promise.race([f.signInWithPopup(f.auth, provider), authState]);
+    const out = await exchange(credential.user, api, { intent: 'google' });
+    sessionStorage.removeItem('pui_firebase_next');
+    sessionStorage.removeItem(GOOGLE_PENDING);
+    return out;
+  } finally {
+    unsubscribe();
+  }
 }
 
 export async function completeGoogleRedirect(api) {

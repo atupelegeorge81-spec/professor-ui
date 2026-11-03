@@ -104,7 +104,7 @@ test('touch styling preserves edge hit targets, gradient avatars and card reveal
   assert.match(glass, /@media\s*\(max-width:\s*640px\)[\s\S]*?\.site-header\s+\.brand\s*\{[^}]*white-space:\s*nowrap/);
   assert.match(css, /\.acard,\s*\.ccard\s*\{[^}]*opacity\s+440ms/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
-  assert.match(head, /touch\.css\?v=20261104-googlefix2/);
-  assert.match(head, /touch\.js\?v=20261104-googlefix2/);
-  assert.match(head, /glass\.css\?v=20261104-googlefix2/);
+  assert.match(head, /touch\.css\?v=20261104-googlefix3/);
+  assert.match(head, /touch\.js\?v=20261104-googlefix3/);
+  assert.match(head, /glass\.css\?v=20261104-googlefix3/);
 });
