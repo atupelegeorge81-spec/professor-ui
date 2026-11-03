@@ -3,21 +3,22 @@ const { uuid } = require('../util/crypto');
 const { now, flag, setClause } = require('./util');
 const { isPublicDemo } = require('../util/demo');
 
-const ALLOWED = ['name', 'email', 'password_hash', 'role', 'email_verified', 'google_id', 'status', 'last_login_at'];
-const pub = (r) => r && ({ id: r.id, email: r.email, name: r.name, role: r.role, emailVerified: !!r.email_verified, hasPassword: !!r.password_hash, googleLinked: !!r.google_id, status: r.status, isDemo: !!r.is_demo, readOnlyDemo: isPublicDemo(r), createdAt: r.created_at, lastLoginAt: r.last_login_at });
+const ALLOWED = ['name', 'email', 'password_hash', 'role', 'email_verified', 'google_id', 'firebase_uid', 'status', 'last_login_at'];
+const pub = (r) => r && ({ id: r.id, email: r.email, name: r.name, role: r.role, emailVerified: !!r.email_verified, hasPassword: !!r.password_hash, googleLinked: !!r.google_id, firebase: !!r.firebase_uid, status: r.status, isDemo: !!r.is_demo, readOnlyDemo: isPublicDemo(r), createdAt: r.created_at, lastLoginAt: r.last_login_at });
 
 module.exports = (db) => ({
   pub,
-  async create({ email, name, passwordHash = null, role = 'member', emailVerified = false, googleId = null, isDemo = false, createdAt }) {
+  async create({ email, name, passwordHash = null, role = 'member', emailVerified = false, googleId = null, firebaseUid = null, isDemo = false, createdAt }) {
     const t = createdAt || now();
     const id = uuid();
-    await db.run('INSERT INTO users (id,email,name,password_hash,role,email_verified,google_id,status,is_demo,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
-      [id, email.toLowerCase(), name, passwordHash, role, flag(emailVerified), googleId, 'active', flag(isDemo), t, t]);
+    await db.run('INSERT INTO users (id,email,name,password_hash,role,email_verified,google_id,firebase_uid,status,is_demo,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+      [id, email.toLowerCase(), name, passwordHash, role, flag(emailVerified), googleId, firebaseUid, 'active', flag(isDemo), t, t]);
     return this.byId(id);
   },
   byId: (id) => db.get('SELECT * FROM users WHERE id = ?', [id]),
   byEmail: (email) => db.get('SELECT * FROM users WHERE email = ?', [String(email).toLowerCase()]),
   byGoogleId: (gid) => db.get('SELECT * FROM users WHERE google_id = ?', [gid]),
+  byFirebaseUid: (uid) => db.get('SELECT * FROM users WHERE firebase_uid = ?', [uid]),
   async update(id, patch) {
     const s = setClause({ ...patch }, ALLOWED);
     if (!s) return this.byId(id);

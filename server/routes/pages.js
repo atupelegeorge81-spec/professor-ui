@@ -2,6 +2,7 @@
 // Server-rendered shell for the static pages in web/pages (front matter + layout + includes). Data comes from the JSON API.
 const fs = require('node:fs');
 const path = require('node:path');
+const { publicConfig: firebaseConfig } = require('../services/firebase');
 
 const PAGES = [
   ['/', 'home'], ['/explore', 'explore'], ['/c/:category', 'category'], ['/asset/:slug', 'asset'],
@@ -37,7 +38,7 @@ module.exports = function register(r, d) {
     const { meta, body } = parsePage(name);
     const layout = meta.layout || 'public';
     const storeName = (await repos.settings.get('store.name')) || config.store.name;
-    const cfg = { storeName, currency: config.store.currency, minorUnits: config.store.minorUnits, google: d.services.auth.googleEnabled(), demo: config.demo.enabled, devMailbox: config.devMailbox, categories: d.services.catalog.CATEGORIES, licenses: d.services.catalog.LICENSES, paymentTest: d.payments.name === 'mock', checkoutAvailable: !config.production || d.payments.name !== 'mock', signupAvailable: !config.production || d.mailer.driver === 'smtp', env: config.env, supportEmail: (await repos.settings.get('store.supportEmail')) || '' };
+    const cfg = { storeName, currency: config.store.currency, minorUnits: config.store.minorUnits, google: d.services.auth.googleEnabled(), firebase: firebaseConfig(config), demo: config.demo.enabled, devMailbox: config.devMailbox, categories: d.services.catalog.CATEGORIES, licenses: d.services.catalog.LICENSES, paymentTest: d.payments.name === 'mock', checkoutAvailable: !config.production || d.payments.name !== 'mock', signupAvailable: config.firebase.enabled || !config.production || d.mailer.driver === 'smtp', env: config.env, supportEmail: (await repos.settings.get('store.supportEmail')) || '' };
     const vars = { title: meta.title ? `${meta.title} · ${storeName}` : storeName, desc: meta.desc || 'Source code for developers. Live previews, real files, instant downloads.', storeName, script: meta.script || name, nav: meta.nav || '', dash: meta.dash || '', heading: meta.heading || meta.title || '', page: name, config: JSON.stringify(cfg).replace(/</g, '\\u003c') };
     const inc = (s) => s.replace(/\{\{>\s*([\w-]+)\s*\}\}/g, (_, n) => (exists(`layouts/_${n}.html`) ? inc(read(`layouts/_${n}.html`)) : ''));
     let html = inc(read(`layouts/${layout}.html`)).replace('{{{content}}}', () => body);

@@ -15,7 +15,16 @@ module.exports = function register(r, d) {
     ctx.user = repos.users.pub(user);
   };
 
-  r.get('/api/auth/me', async (ctx) => ctx.json({ user: ctx.user, google: auth.googleEnabled() }));
+  r.get('/api/auth/me', async (ctx) => ctx.json({ user: ctx.user, google: auth.googleEnabled(), firebase: config.firebase.enabled }));
+
+  r.post('/api/auth/firebase', limiter('firebase-auth', 30, 900e3, ipKey), async (ctx) => {
+    if (!config.firebase.enabled) throw new HttpError(501, 'firebase_not_configured', 'Firebase sign-in is not configured yet.');
+    const identity = await d.firebase.verifyIdToken(ctx.body.idToken);
+    const out = await auth.firebaseSignIn(identity, { name: ctx.body.name, intent: ctx.body.intent });
+    if (out.needsVerification) return ctx.json({ ok: true, needsVerification: true, email: out.user.email, user: repos.users.pub(out.user) });
+    await login(ctx, out.user);
+    ctx.json({ ok: true, needsVerification: false, user: ctx.user });
+  });
 
   r.post('/api/auth/signup', limiter('signup', 10, 3600e3, ipKey), async (ctx) => {
     if (config.production && d.mailer.driver !== 'smtp') throw new HttpError(503, 'email_unavailable', 'Sign-up is temporarily unavailable while email delivery is being configured.');

@@ -72,7 +72,7 @@ function create({ config, repos, storage, catalog, db }) {
         storage: { ok: !!st.ok, driver: st.driver, detail: st.driver === 's3' || st.driver === 'postgres' ? st.detail : 'Local folder (private/ for code, public/ for previews)' },
         email: { ok: !!mail.ok, driver: mail.driver, detail: mail.detail, live: mail.driver === 'smtp' },
         payment: { ok: !!pay.ok, driver: pay.driver, detail: pay.detail, live: pay.driver !== 'mock' },
-        google: { ok: auth.googleEnabled(), driver: auth.googleEnabled() ? 'google' : 'not configured', detail: auth.googleEnabled() ? 'Client ID and secret are set' : 'Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET', live: auth.googleEnabled() },
+        google: { ok: config.firebase.enabled || auth.googleEnabled(), driver: config.firebase.enabled ? 'firebase' : (auth.googleEnabled() ? 'google' : 'not configured'), detail: config.firebase.enabled ? 'Firebase Authentication with verified ID tokens' : (auth.googleEnabled() ? 'Client ID and secret are set' : 'Add Firebase web config or GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET'), live: config.firebase.enabled || auth.googleEnabled() },
         sessions: { driver: sessions.kind }, rateLimit: { driver: limiterStore.kind },
         environment: config.env, node: process.version, uptimeSeconds: Math.round(process.uptime()),
       };

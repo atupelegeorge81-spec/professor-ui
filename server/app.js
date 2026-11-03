@@ -23,6 +23,7 @@ function createApp(overrides = {}) {
   const rl = require('./services/rateLimit').create(config, repos);
 
   const auth = require('./services/auth').create({ config, repos, sessions, mailer });
+  const firebase = require('./services/firebase').create(config);
   const catalog = require('./services/catalog').create({ config, repos, storage });
   const commerce = require('./services/commerce').create({ config, repos, payments, mailer });
   const downloads = require('./services/downloads').create({ config, repos, storage });
@@ -30,11 +31,14 @@ function createApp(overrides = {}) {
   const services = { auth, catalog, commerce, downloads, admin };
 
   const router = new Router();
-  const deps = { config, db, repos, storage, mailer, payments, sessions, services, limiter: rl.limiter, limiterStore: rl.store };
+  const deps = { config, db, repos, storage, mailer, payments, sessions, services, firebase, limiter: rl.limiter, limiterStore: rl.store };
   for (const m of ['system', 'auth', 'catalog', 'me', 'admin']) require(`./routes/${m}`)(router, deps);
   require('./routes/pages')(router, deps);
 
-  const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+  const firebaseOrigin = config.firebase.enabled && /^[a-z0-9.-]+$/i.test(config.firebase.authDomain) ? ` https://${config.firebase.authDomain}` : '';
+  const firebaseConnect = config.firebase.enabled ? ' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com' : '';
+  const firebaseScript = config.firebase.enabled ? ' https://apis.google.com' : '';
+  const CSP = `default-src 'self'; script-src 'self'${firebaseScript}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src 'self'${firebaseOrigin}; connect-src 'self'${firebaseConnect}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`;
 
   async function handle(req, res) {
     const url = new URL(req.url, config.appUrl);
@@ -54,6 +58,7 @@ function createApp(overrides = {}) {
 
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
     res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     if (config.secure && config.production) res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     if (!/^\/(p)\//.test(ctx.pathname)) { res.setHeader('Content-Security-Policy', CSP); res.setHeader('X-Frame-Options', 'DENY'); }
@@ -126,7 +131,7 @@ function createApp(overrides = {}) {
   const server = http.createServer((req, res) => { handle(req, res).catch((e) => { console.error('[fatal]', e); try { res.destroy(); } catch { /* gone */ } }); });
   server.requestTimeout = 120000;
   return {
-    config, db, repos, storage, mailer, payments, services, sessions, server, limiterStore: rl.store,
+    config, db, repos, storage, mailer, payments, services, sessions, firebase, server, limiterStore: rl.store,
     handler: handle,
     async init() { const { migrate } = require('./db/migrate'); await migrate(db); return this; },
     listen(port = config.port, host = '127.0.0.1') { return new Promise((res) => server.listen(port, host, () => res(server.address().port))); },

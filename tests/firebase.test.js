@@ -1,0 +1,127 @@
+'use strict';
+const { describe, it, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const http = require('node:http');
+const crypto = require('node:crypto');
+const { makeApp, newMember } = require('./helpers/harness');
+
+const keys = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });
+const publicPem = keys.publicKey.export({ type: 'spki', format: 'pem' });
+const kid = 'firebase-test-key';
+let certs;
+
+function jwt(claims = {}) {
+  const now = Math.floor(Date.now() / 1000);
+  const uid = claims.uid || 'firebase-user-1';
+  const provider = claims.provider || 'password';
+  const email = claims.email || 'member@test.dev';
+  const header = Buffer.from(JSON.stringify({ alg: 'RS256', kid, typ: 'JWT' })).toString('base64url');
+  const payload = Buffer.from(JSON.stringify({
+    iss: claims.iss || 'https://securetoken.google.com/professorui',
+    aud: claims.aud || 'professorui',
+    auth_time: now, iat: now, exp: now + (claims.expiresIn === undefined ? 3600 : claims.expiresIn),
+    sub: uid, user_id: uid, email, email_verified: !!claims.verified,
+    name: claims.name || 'Firebase Member',
+    firebase: { sign_in_provider: provider, identities: provider === 'google.com' ? { 'google.com': [claims.googleId || 'google-sub-1'] } : { password: [email] } },
+  })).toString('base64url');
+  const signature = crypto.createSign('RSA-SHA256').update(`${header}.${payload}`).sign(claims.privateKey || keys.privateKey).toString('base64url');
+  return `${header}.${payload}.${signature}`;
+}
+
+const config = () => ({
+  FIREBASE_API_KEY: 'public-browser-key', FIREBASE_AUTH_DOMAIN: 'professorui.firebaseapp.com', FIREBASE_PROJECT_ID: 'professorui',
+  FIREBASE_APP_ID: 'firebase-web-app', FIREBASE_CERT_URL: `http://127.0.0.1:${certs.address().port}/certs`,
+});
+const exchange = (client, token, extra = {}) => client.post('/api/auth/firebase', { idToken: token, ...extra });
+
+describe('Firebase Authentication with real JWT verification', () => {
+  before(async () => {
+    certs = http.createServer((req, res) => {
+      res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'public, max-age=3600' });
+      res.end(JSON.stringify({ [kid]: publicPem }));
+    });
+    await new Promise((resolve) => certs.listen(0, '127.0.0.1', resolve));
+  });
+  after(() => new Promise((resolve) => certs.close(resolve)));
+
+  it('creates a pending email/password user, then verifies the same account and starts a backend session', async () => {
+    const app = await makeApp(config());
+    try {
+      const c = app.newClient(); const email = 'New.Firebase@Test.dev'; const uid = 'firebase-password-1';
+      const pending = await exchange(c, jwt({ uid, email, verified: false }), { name: 'New Firebase User', intent: 'signup' });
+      assert.equal(pending.status, 200); assert.equal(pending.json.needsVerification, true); assert.equal(c.jar.pui_sid, undefined);
+      const stored = await app.repos.users.byEmail(email); assert.equal(stored.firebase_uid, uid); assert.equal(stored.email_verified, 0); assert.equal(stored.role, 'member');
+
+      const verified = await exchange(c, jwt({ uid, email, verified: true }), { intent: 'verify' });
+      assert.equal(verified.status, 200); assert.equal(verified.json.needsVerification, false); assert.ok(c.jar.pui_sid);
+      const me = (await c.get('/api/auth/me')).json.user;
+      assert.equal(me.id, stored.id); assert.equal(me.email, email.toLowerCase()); assert.equal(me.emailVerified, true); assert.equal(me.firebase, true); assert.equal(me.hasPassword, false);
+      assert.equal((await app.repos.users.list({ q: 'new.firebase' })).total, 1);
+    } finally { await app.close(); }
+  });
+
+  it('never links an unverified identity by email, then links verified Google to the same user and preserves role/password', async () => {
+    const app = await makeApp(config());
+    try {
+      const member = await newMember(app, { email: 'existing@test.dev' });
+      await app.repos.users.update(member.user.id, { role: 'admin' });
+      const c = app.newClient();
+      const rejected = await exchange(c, jwt({ uid: 'unverified-attacker', email: member.email, verified: false }), { intent: 'signup' });
+      assert.equal(rejected.status, 409); assert.equal(rejected.json.error.code, 'email_taken'); assert.equal(c.jar.pui_sid, undefined);
+      assert.equal((await app.repos.users.byId(member.user.id)).firebase_uid, null);
+
+      const google = jwt({ uid: 'firebase-google-1', googleId: 'google-existing-1', email: member.email, verified: true, provider: 'google.com', name: 'Existing Member' });
+      const linked = await exchange(c, google, { intent: 'google' });
+      assert.equal(linked.status, 200, JSON.stringify(linked.json)); assert.equal(linked.json.needsVerification, false); assert.ok(c.jar.pui_sid);
+      const me = (await c.get('/api/auth/me')).json.user;
+      assert.equal(me.id, member.user.id); assert.equal(me.role, 'admin'); assert.equal(me.emailVerified, true); assert.equal(me.googleLinked, true); assert.equal(me.firebase, true);
+      assert.equal((await app.newClient().post('/api/auth/login', { email: member.email, password: member.password })).status, 200, 'legacy password still works');
+
+      const repeat = app.newClient(); const again = await exchange(repeat, google, { intent: 'google' });
+      assert.equal(again.status, 200); assert.equal(again.json.user.id, member.user.id);
+      assert.equal((await app.repos.users.list({ q: 'existing@test.dev' })).total, 1);
+    } finally { await app.close(); }
+  });
+
+  it('rejects wrong audiences, expired tokens and tampered payloads', async () => {
+    const app = await makeApp(config());
+    try {
+      for (const token of [jwt({ aud: 'another-project' }), jwt({ expiresIn: -120 }), 'not-a-jwt']) {
+        const response = await exchange(app.newClient(), token);
+        assert.equal(response.status, 401); assert.equal(response.json.error.code, 'firebase_invalid');
+      }
+      const valid = jwt({ uid: 'tamper-user', email: 'safe@test.dev', verified: true });
+      const [head, body, signature] = valid.split('.');
+      const payload = JSON.parse(Buffer.from(body, 'base64url').toString()); payload.email = 'attacker@test.dev';
+      const tampered = `${head}.${Buffer.from(JSON.stringify(payload)).toString('base64url')}.${signature}`;
+      const bad = await exchange(app.newClient(), tampered);
+      assert.equal(bad.status, 401); assert.equal(await app.repos.users.byEmail('attacker@test.dev'), undefined);
+    } finally { await app.close(); }
+  });
+
+  it('does not let a suspended user sign in through Firebase', async () => {
+    const app = await makeApp(config());
+    try {
+      const token = jwt({ uid: 'suspended-firebase', email: 'suspended@test.dev', verified: true });
+      const c = app.newClient(); assert.equal((await exchange(c, token)).status, 200);
+      const id = (await c.get('/api/auth/me')).json.user.id;
+      await app.repos.users.update(id, { status: 'suspended' });
+      const other = app.newClient(); const blocked = await exchange(other, token);
+      assert.equal(blocked.status, 403); assert.equal(blocked.json.error.code, 'account_suspended'); assert.equal(other.jar.pui_sid, undefined);
+    } finally { await app.close(); }
+  });
+
+  it('enables real sign-up in production without exposing server-only token verification settings', async () => {
+    const app = await makeApp({ ...config(), NODE_ENV: 'production', APP_URL: 'https://example.test', SMTP_HOST: '', PAYMENT_PROVIDER: 'mock' });
+    try {
+      const c = app.newClient(); const cfg = (await c.get('/api/config')).json;
+      assert.equal(cfg.signupAvailable, true); assert.equal(cfg.firebase.enabled, true); assert.equal(cfg.firebase.apiKey, 'public-browser-key');
+      assert.equal(cfg.firebase.certUrl, undefined); assert.equal(cfg.google, false);
+      const health = (await c.get('/api/health')).json; assert.equal(health.google.configured, true);
+      const login = await c.get('/login');
+      assert.match(login.headers.get('content-security-policy'), /identitytoolkit\.googleapis\.com/);
+      assert.match(login.headers.get('content-security-policy'), /professorui\.firebaseapp\.com/);
+      assert.equal(login.headers.get('cross-origin-opener-policy'), 'same-origin-allow-popups');
+    } finally { await app.close(); }
+  });
+});

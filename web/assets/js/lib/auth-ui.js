@@ -7,6 +7,7 @@ import { previewHTML } from './preview.js?v=20261103-mobilefix1';
 import { fx } from './boot.js?v=20261103-mobilefix1';
 import { navigate } from './navigate.js?v=20261103-mobilefix1';
 import { scrollBehavior } from './motion.js?v=20261103-mobilefix1';
+import { signInGoogle, firebaseError } from './firebase-flow.js?v=20261103-mobilefix1';
 
 export function head(el, { title, sub, mood = 'happy' }) {
   el.innerHTML = `<div class="auth-mascot">${mascot({ size: 72, mood })}</div><h1 class="h-auth">${esc(title)}</h1><p class="auth-sub">${sub}</p>`;
@@ -24,7 +25,21 @@ export function demoButton(slot) {
   });
 }
 export function googleButton(slot, next = '/dashboard') {
-  if (cfg.google) slot.innerHTML = `<a class="btn btn-block btn-lg gbtn" href="/api/auth/google?next=${encodeURIComponent(next)}">${googleG}Continue with Google</a>`;
+  if (cfg.firebase && cfg.firebase.enabled) {
+    slot.innerHTML = `<button type="button" class="btn btn-block btn-lg gbtn">${googleG}Continue with Google</button><p class="err center" role="alert" hidden></p>`;
+    const button = slot.querySelector('button'); const error = slot.querySelector('[role=alert]');
+    button.addEventListener('click', async () => {
+      setBusy(button, true, 'Connecting to Google'); error.hidden = true;
+      try {
+        const out = await signInGoogle(next, api);
+        if (out.redirect || !button.isConnected) return;
+        if (out.needsVerification) navigate(`/verify-email?${new URLSearchParams({ firebase: '1', email: out.email || '', next })}`);
+        else navigate(out.next || next);
+      } catch (e) {
+        if (button.isConnected) { setBusy(button, false); error.textContent = firebaseError(e); error.hidden = false; }
+      }
+    });
+  } else if (cfg.google) slot.innerHTML = `<a class="btn btn-block btn-lg gbtn" href="/api/auth/google?next=${encodeURIComponent(next)}">${googleG}Continue with Google</a>`;
   else slot.innerHTML = `<button type="button" class="btn btn-block btn-lg gbtn" disabled>${googleG}Continue with Google</button><p class="small muted center" style="margin-top:8px">Google sign-in is not configured yet.</p>`;
 }
 export function showError(form, message) {

@@ -2,6 +2,7 @@ import { boot as pageBoot } from '../lib/boot.js?v=20261103-mobilefix1';
 import { api as pageApi } from '../lib/api.js?v=20261103-mobilefix1';
 import { $ as page$, params, setBusy, safeNext, cfg } from '../lib/dom.js?v=20261103-mobilefix1';
 import { head, demoButton, googleButton, showError, fieldError, emailOk, sidePanel } from '../lib/auth-ui.js?v=20261103-mobilefix1';
+import { signUpEmail, completeGoogleRedirect, firebaseEnabled, firebaseError } from '../lib/firebase-flow.js?v=20261103-mobilefix1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -20,6 +21,11 @@ if (cfg.signupAvailable === false) {
   $('#f').before(notice);
   $('#f').querySelectorAll('input, button').forEach((field) => { field.disabled = true; });
 }
+if (firebaseEnabled()) completeGoogleRedirect(api).then((out) => {
+  if (!out) return;
+  if (out.needsVerification) scope.go(`/verify-email?${new URLSearchParams({ firebase: '1', email: out.email || '', next: out.next })}`, { replace: true });
+  else scope.go(out.next, { replace: true });
+}).catch((err) => showError($('#f'), firebaseError(err)));
 $('#f').addEventListener('submit', async (e) => {
   e.preventDefault(); const f = e.target; showError(f, '');
   const name = $('#name'), email = $('#email'), pw = $('#pw');
@@ -31,14 +37,20 @@ $('#f').addEventListener('submit', async (e) => {
   if (bad) return;
   const btn = f.querySelector('[type=submit]'); setBusy(btn, true, 'Creating account');
   try {
+    if (firebaseEnabled()) {
+      const r = await signUpEmail({ name: name.value.trim(), email: email.value.trim(), password: pw.value, next }, api);
+      if (!r.needsVerification) { scope.go(next); return; }
+      const q = new URLSearchParams({ firebase: '1', email: r.email, next, ...(r.emailSent ? { cd: '60' } : { sent: '0' }) });
+      scope.go(`/verify-email?${q}`); return;
+    }
     const r = await api.post('/api/auth/signup', { name: name.value.trim(), email: email.value.trim(), password: pw.value });
     const q = new URLSearchParams({ email: r.email, next, ...(r.emailSent === false ? { sent: '0' } : { cd: String(r.cooldown || 60) }) });
     scope.go(`/verify-email?${q}`);
   } catch (err) {
     setBusy(btn, false);
-    if (err.code === 'email_taken') showError(f, 'An account with this email already exists. Try logging in instead.');
-    else if (err.code === 'weak_password') fieldError(pw, err.message);
-    else showError(f, err.message);
+    if (err.code === 'email_taken' || err.code === 'auth/email-already-in-use') showError(f, 'An account with this email already exists. Try logging in instead.');
+    else if (err.code === 'weak_password' || err.code === 'auth/weak-password') fieldError(pw, firebaseError(err));
+    else showError(f, firebaseError(err));
   }
 });
 

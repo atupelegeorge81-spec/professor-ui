@@ -2,6 +2,7 @@
 const { notFound } = require('../util/errors');
 const { verifyToken } = require('../util/crypto');
 const { mimeOf } = require('../http/static');
+const { publicConfig: firebaseConfig } = require('../services/firebase');
 
 module.exports = function register(r, d) {
   const { config, repos, storage, services: { catalog, auth } } = d;
@@ -12,12 +13,12 @@ module.exports = function register(r, d) {
     const st = await storage.health().then((h) => ({ ok: !!h.ok, driver: storage.driver })).catch(() => ({ ok: false, driver: storage.driver, error: 'unreachable' }));
     const ok = db.ok && st.ok;
     ctx.res.setHeader('Cache-Control', 'no-store');
-    ctx.json({ ok, time: new Date().toISOString(), database: db, storage: st, email: { driver: d.mailer.driver }, payment: { driver: d.payments.name }, google: { configured: auth.googleEnabled() } }, ok ? 200 : 503);
+    ctx.json({ ok, time: new Date().toISOString(), database: db, storage: st, email: { driver: d.mailer.driver }, payment: { driver: d.payments.name }, google: { configured: auth.googleEnabled() || config.firebase.enabled } }, ok ? 200 : 503);
   });
 
   r.get('/api/config', async (ctx) => {
     const name = (await repos.settings.get('store.name')) || config.store.name;
-    ctx.json({ storeName: name, currency: config.store.currency, minorUnits: config.store.minorUnits, google: auth.googleEnabled(), demo: config.demo.enabled, devMailbox: config.devMailbox, categories: catalog.CATEGORIES, licenses: catalog.LICENSES, paymentTest: d.payments.name === 'mock', checkoutAvailable: !config.production || d.payments.name !== 'mock', signupAvailable: !config.production || d.mailer.driver === 'smtp' });
+    ctx.json({ storeName: name, currency: config.store.currency, minorUnits: config.store.minorUnits, google: auth.googleEnabled(), firebase: firebaseConfig(config), demo: config.demo.enabled, devMailbox: config.devMailbox, categories: catalog.CATEGORIES, licenses: catalog.LICENSES, paymentTest: d.payments.name === 'mock', checkoutAvailable: !config.production || d.payments.name !== 'mock', signupAvailable: config.firebase.enabled || !config.production || d.mailer.driver === 'smtp' });
   });
 
   // Local-driver signed download links.

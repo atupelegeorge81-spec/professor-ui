@@ -77,7 +77,13 @@ function header(user, scope) {
     document.addEventListener('click', close, opts);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { close(); btn.focus(); } }, opts);
   }
-  const out = async () => { try { await api.post('/api/auth/logout'); } catch { /* already out */ } if (!scope?.signal.aborted) navigate('/'); };
+  const out = async () => {
+    try { await api.post('/api/auth/logout'); } catch { /* already out */ }
+    if (cfg.firebase && cfg.firebase.enabled) {
+      try { const { logoutFirebase } = await import('./firebase-flow.js?v=20261103-mobilefix1'); await logoutFirebase(); } catch { /* backend logout is already complete */ }
+    }
+    if (!scope?.signal.aborted) navigate('/');
+  };
   $('#logout') && $('#logout').addEventListener('click', out); $('#logout-m') && $('#logout-m').addEventListener('click', out);
   slot.classList.add('ready');
 }

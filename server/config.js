@@ -92,6 +92,13 @@ function build(overrides = {}) {
       tokenUrl: env.GOOGLE_TOKEN_URL || 'https://oauth2.googleapis.com/token',
       userInfoUrl: env.GOOGLE_USERINFO_URL || 'https://openidconnect.googleapis.com/v1/userinfo',
     },
+    firebase: {
+      enabled: !!(env.FIREBASE_API_KEY && env.FIREBASE_AUTH_DOMAIN && env.FIREBASE_PROJECT_ID && env.FIREBASE_APP_ID),
+      apiKey: env.FIREBASE_API_KEY || '', authDomain: env.FIREBASE_AUTH_DOMAIN || '',
+      projectId: env.FIREBASE_PROJECT_ID || '', appId: env.FIREBASE_APP_ID || '',
+      storageBucket: env.FIREBASE_STORAGE_BUCKET || '', messagingSenderId: env.FIREBASE_MESSAGING_SENDER_ID || '',
+      certUrl: env.FIREBASE_CERT_URL || 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com',
+    },
     payment: {
       provider: (env.PAYMENT_PROVIDER || 'mock').toLowerCase(),
       webhookSecret: env.PAYMENT_WEBHOOK_SECRET || crypto.createHmac('sha256', secret).update('payment-webhook').digest('hex'),

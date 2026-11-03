@@ -170,6 +170,61 @@ function create({ config, repos, sessions, mailer }) {
     },
     async updateProfile(user, { name }) { return repos.users.update(user.id, { name: validName(name) }); },
 
+    // Firebase verifies the password/Google identity and sends verification
+    // emails. Professor UI still owns the user record, role and backend session.
+    async firebaseSignIn(identity, { name } = {}) {
+      const email = validEmail(identity.email);
+      const uid = String(identity.uid || '');
+      if (!uid || uid.length > 128) throw bad('firebase_invalid', 'Firebase sign-in could not be verified. Please try again.');
+      if (email === config.demo.email) throw conflict('reserved_email', 'That address is reserved.');
+      if (identity.provider === 'google.com' && !identity.emailVerified) throw bad('google_unverified', 'Your Google email is not verified.');
+
+      let user = await repos.users.byFirebaseUid(uid);
+      if (!user && identity.googleId) user = await repos.users.byGoogleId(identity.googleId);
+      if (!user) user = await repos.users.byEmail(email);
+
+      if (user) {
+        if (user.email === config.demo.email) throw conflict('reserved_email', 'That address is reserved.');
+        if (user.status !== 'active') throw forbidden('account_suspended', 'This account is suspended. Contact support.');
+        if (user.firebase_uid && user.firebase_uid !== uid) throw conflict('account_link_conflict', 'This email is already linked to a different sign-in account. Contact support.');
+        if (identity.googleId) {
+          if (user.google_id && user.google_id !== identity.googleId) throw conflict('account_link_conflict', 'This account is linked to a different Google account. Contact support.');
+          const other = await repos.users.byGoogleId(identity.googleId);
+          if (other && other.id !== user.id) throw conflict('account_link_conflict', 'That Google account is already linked elsewhere. Contact support.');
+        }
+        if (!identity.emailVerified) {
+          // An unverified email proves nothing about an existing local account.
+          // Only the same Firebase UID may return to its own pending account.
+          if (!user.firebase_uid) throw conflict('email_taken', 'An account with this email already exists. Log in with your existing password.');
+          return { user, needsVerification: true };
+        }
+        if (user.email !== email) {
+          const other = await repos.users.byEmail(email);
+          if (other && other.id !== user.id) throw conflict('account_link_conflict', 'That email belongs to another account. Contact support.');
+        }
+        const patch = { firebase_uid: uid, email_verified: 1, last_login_at: new Date().toISOString() };
+        if (user.email !== email) patch.email = email;
+        if (identity.googleId) patch.google_id = identity.googleId;
+        user = await repos.users.update(user.id, patch);
+      } else {
+        const candidates = [name, identity.name, email.split('@')[0], 'Professor UI User'];
+        let displayName = 'Professor UI User';
+        for (const candidate of candidates) {
+          try { if (candidate) { displayName = validName(candidate); break; } } catch { /* try the next safe display name */ }
+        }
+        try {
+          user = await repos.users.create({ email, name: displayName, firebaseUid: uid, emailVerified: !!identity.emailVerified, googleId: identity.googleId || null });
+        } catch (error) {
+          // A second device can complete the same first sign-in concurrently.
+          // Re-read the unique identity instead of creating a duplicate account.
+          if (!(await repos.users.byFirebaseUid(uid)) && !(await repos.users.byEmail(email))) throw error;
+          return api.firebaseSignIn(identity, { name });
+        }
+        if (identity.emailVerified) user = await repos.users.update(user.id, { last_login_at: new Date().toISOString() });
+      }
+      return { user, needsVerification: !identity.emailVerified };
+    },
+
     // ---- Google OAuth2 (authorization code flow) ----
     googleEnabled: () => !!(config.google.clientId && config.google.clientSecret),
     googleUrl(state) {
