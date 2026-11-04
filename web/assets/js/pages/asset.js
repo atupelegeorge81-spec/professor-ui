@@ -1,11 +1,11 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-filetabs1';
-import { api as pageApi } from '../lib/api.js?v=20261104-filetabs1';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, catLabel, cfg, bytes, num } from '../lib/dom.js?v=20261104-filetabs1';
-import { icon } from '../lib/icons.js?v=20261104-filetabs1';
-import { previewHTML, fitPreview } from '../lib/preview.js?v=20261104-filetabs1';
-import { swapPanel } from '../lib/motion.js?v=20261104-filetabs1';
-import { assetCard } from '../lib/cards.js?v=20261104-filetabs1';
-import { toast as pageToast, stars, emptyState, errorState } from '../lib/ui.js?v=20261104-filetabs1';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-reviews1';
+import { api as pageApi } from '../lib/api.js?v=20261104-reviews1';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, catLabel, cfg, bytes, num } from '../lib/dom.js?v=20261104-reviews1';
+import { icon } from '../lib/icons.js?v=20261104-reviews1';
+import { previewHTML, fitPreview } from '../lib/preview.js?v=20261104-reviews1';
+import { swapPanel } from '../lib/motion.js?v=20261104-reviews1';
+import { assetCard } from '../lib/cards.js?v=20261104-reviews1';
+import { toast as pageToast, stars, emptyState, errorState } from '../lib/ui.js?v=20261104-reviews1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -61,7 +61,7 @@ function buyBox() {
       <li>${icon('check')}<span>The live preview is the real project</span></li>
       <li>${icon('check')}<span>${esc(D.license ? D.license.label : 'Standard')} license: ${esc(D.license ? D.license.blurb : '')}</span></li>
     </ul>
-    <dl class="kv"><div><dt>Category</dt><dd><a href="/c/${esc(a.category)}">${esc(catLabel(a.category))}</a></dd></div><div><dt>Added</dt><dd>${esc(date(a.publishedAt || a.createdAt))}</dd></div><div><dt>Members</dt><dd>${num(a.owners)}</dd></div>${codeData ? `<div><dt>Files</dt><dd>${codeData.files.length}</dd></div>` : ''}</dl>
+    <dl class="kv"><div><dt>Category</dt><dd><a href="/c/${esc(a.category)}">${esc(catLabel(a.category))}</a></dd></div><div><dt>Added</dt><dd>${esc(date(a.publishedAt || a.createdAt))}</dd></div><div><dt>Downloads</dt><dd>${num(a.downloads || 0)}</dd></div>${codeData ? `<div><dt>Files</dt><dd>${codeData.files.length}</dd></div>` : ''}<div><dt>Reviews</dt><dd><span style="display:inline-flex;align-items:center;gap:6px">${icon('star', 'width="16" height="16" style="color:var(--accent)"')}<span>${num(a.ratingCount || 0)}</span></span></dd></div></dl>
   </aside>`;
 }
 
@@ -140,15 +140,16 @@ async function reviewsTab(request) {
   if (scope.signal.aborted || !body.isConnected || request !== tabRequest || tab !== 'reviews') return;
   if (!r) { body.innerHTML = errorState({ title: 'Reviews did not load' }); return; }
   const acc = D.access; const mine = D.myReview;
-  const form = acc.canReview ? `<form class="card review-form" id="review-form"><h3>${mine ? 'Your review' : 'Rate this item'}</h3>
+  const form = acc.canReview ? `<form class="card review-form" id="review-form" ${mine ? 'hidden' : ''}><h3>${mine ? 'Your review' : 'Rate this item'}</h3>
       <div class="rate" role="radiogroup" aria-label="Rating">${[5, 4, 3, 2, 1].map((n) => `<input type="radio" name="rating" id="r${n}" value="${n}" ${mine && mine.rating === n ? 'checked' : ''}><label for="r${n}" title="${n} star${n > 1 ? 's' : ''}">${icon('star')}</label>`).join('')}</div>
-      <div class="field"><label for="rb">What was it like to use?</label><textarea class="textarea" id="rb" name="body" minlength="10" maxlength="1500" placeholder="Share what worked well and what you changed.">${esc(mine ? mine.body : '')}</textarea></div>
+      <div class="field"><label for="rb">What was it like to use? <span class="small muted">(optional)</span></label><textarea class="textarea" id="rb" name="body" maxlength="1500" placeholder="Share what worked well and what you changed.">${esc(mine ? mine.body : '')}</textarea></div>
       <div id="review-err" class="err" role="alert"></div>
       <div class="row"><button class="btn btn-primary" type="submit">${mine ? 'Update review' : 'Post review'}</button>${mine ? '<button class="btn btn-ghost" type="button" data-act="del-review">Delete</button>' : ''}</div>
       ${mine && mine.status === 'pending' ? '<p class="small muted">Waiting for approval before it shows publicly.</p>' : ''}</form>`
     : `<div class="banner"><span>Only members who own this item can review it.</span></div>`;
+  const edit = acc.canReview && mine ? '<button class="linklike" type="button" id="edit-review" aria-expanded="false" aria-controls="review-form">Edit your review</button>' : '';
   body.innerHTML = `<div class="rev-sum"><div class="rev-avg">${r.count ? Number(r.avg).toFixed(1) : '–'}</div><div>${stars(r.avg, 0)}<div class="small muted">${r.count} ${r.count === 1 ? 'review' : 'reviews'}</div></div></div>
-    <div class="rev-list">${r.reviews.length ? r.reviews.map((x) => `<article class="rev"><div class="row spread"><b>${esc(x.author)}</b><span class="small muted">${esc(date(x.createdAt))}</span></div><div>${stars(x.rating, 0)}</div><p>${esc(x.body)}</p></article>`).join('') : '<p class="muted">No reviews yet. Be the first once you have used it.</p>'}</div>${form}`;
+    <div class="rev-list">${r.reviews.length ? r.reviews.map((x) => `<article class="rev"><div class="row spread"><b>${esc(x.author)}</b><span class="small muted">${esc(date(x.createdAt))}</span></div><div>${stars(x.rating, 0)}</div>${x.body ? `<p>${esc(x.body)}</p>` : ''}</article>`).join('') : '<p class="muted">No reviews yet. Be the first once you have used it.</p>'}</div>${edit}${form}`;
 }
 
 function related(items) { if (!items.length) return; $('#related').hidden = false; $('#related-grid').innerHTML = items.map((a) => assetCard(a)).join(''); fx($('#related')); }
@@ -224,6 +225,12 @@ on(document, 'click', '[data-file]', async (e, b) => {
   } finally {
     if (viewer.isConnected && request === fileRequest) pre?.removeAttribute('aria-busy');
   }
+});
+on(document, 'click', '#edit-review', (e, b) => {
+  const form = $('#review-form'); if (!form) return;
+  const opening = form.hidden; form.hidden = !opening;
+  b.setAttribute('aria-expanded', String(opening));
+  b.textContent = opening ? 'Close review editor' : 'Edit your review';
 });
 on(document, 'submit', '#review-form', async (e, f) => {
   e.preventDefault(); const fd = new FormData(f); const err = $('#review-err'); err.textContent = '';

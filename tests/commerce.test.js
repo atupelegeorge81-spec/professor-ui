@@ -28,9 +28,10 @@ describe('free claim, purchase and download', () => {
     assert.equal(sha(dl.buf), sha(zip), 'bytes are identical to what the admin uploaded');
     const again = await m.c.post(`/api/assets/${asset.slug}/claim`);
     assert.equal(again.status, 200); assert.equal(again.json.added, false, 'claiming twice is harmless');
-    // admin download counter reflects it
+    // Admin and public asset responses expose the same real download count.
     const d = (await admin.get(`/api/admin/assets/${asset.id}`)).json;
     assert.equal(d.stats.downloads, 1);
+    assert.equal((await pub.get(`/api/assets/${asset.slug}`)).json.asset.downloads, 1);
   });
 
   it('claim refuses paid items; unverified accounts cannot claim, buy or download', async () => {
@@ -221,11 +222,12 @@ describe('reviews, saves, account and admin numbers', () => {
     assert.equal(r0.status, 403); assert.equal(r0.json.error.code, 'not_entitled');
     await m.c.post(`/api/assets/${asset.slug}/claim`);
     assert.equal((await m.c.post(`/api/assets/${asset.slug}/reviews`, { rating: 9, body: 'Really clean code, easy to extend.' })).json.error.code, 'invalid_rating');
-    assert.equal((await m.c.post(`/api/assets/${asset.slug}/reviews`, { rating: 4, body: 'short' })).json.error.code, 'invalid_review');
-    assert.equal((await m.c.post(`/api/assets/${asset.slug}/reviews`, { rating: 4, body: 'Really clean code, easy to extend.' })).status, 201);
-    assert.equal((await m.c.post(`/api/assets/${asset.slug}/reviews`, { rating: 5, body: 'Updated: even better after using it.' })).status, 201);
+    assert.equal((await m.c.post(`/api/assets/${asset.slug}/reviews`, { rating: 4, body: 'x'.repeat(1501) })).json.error.code, 'invalid_review');
+    const starsOnly = await m.c.post(`/api/assets/${asset.slug}/reviews`, { rating: 4 });
+    assert.equal(starsOnly.status, 201); assert.equal(starsOnly.json.review.body, '', 'comment is optional');
+    assert.equal((await m.c.post(`/api/assets/${asset.slug}/reviews`, { rating: 5, body: 'Cool' })).status, 201, 'short optional comments are allowed');
     const list = (await m.c.get(`/api/assets/${asset.slug}/reviews`)).json;
-    assert.equal(list.count, 1); assert.equal(list.avg, 5); assert.equal(list.reviews[0].author, 'Neema M.');
+    assert.equal(list.count, 1); assert.equal(list.avg, 5); assert.equal(list.reviews[0].author, 'Neema M.'); assert.equal(list.reviews[0].body, 'Cool');
     assert.ok(!JSON.stringify(list).includes(m.email));
     const id = (await admin.get('/api/admin/reviews')).json.reviews.find((x) => x.assetSlug === asset.slug || x.asset === asset.title)?.id;
     assert.ok(id, 'admin sees the review');

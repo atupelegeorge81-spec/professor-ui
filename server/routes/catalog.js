@@ -48,7 +48,7 @@ module.exports = function register(r, d) {
     if (!(await repos.entitlements.has(ctx.user.id, a.id))) throw forbidden('not_entitled', 'Only members who own this item can review it.');
     const rating = parseInt(ctx.body.rating, 10); const body = String(ctx.body.body || '').trim();
     if (!(rating >= 1 && rating <= 5)) throw bad('invalid_rating', 'Pick a rating from 1 to 5 stars.');
-    if (body.length < 10 || body.length > 1500) throw bad('invalid_review', 'Write 10 to 1500 characters.');
+    if (body.length > 1500) throw bad('invalid_review', 'Review text can be 1500 characters at most.');
     const needs = (await repos.settings.get('reviews.requireApproval', '0')) === '1';
     const rv = await repos.reviews.upsert({ assetId: a.id, userId: ctx.user.id, authorName: ctx.user.name.split(' ').map((p, i) => (i === 0 ? p : p[0] + '.')).join(' '), rating, body, status: needs ? 'pending' : 'published' });
     ctx.json({ ok: true, review: { rating: rv.rating, body: rv.body, status: rv.status } }, 201);

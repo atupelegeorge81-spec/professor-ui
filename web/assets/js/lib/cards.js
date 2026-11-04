@@ -1,8 +1,8 @@
 // Asset card + category card markup.
-import { esc, money, compact } from './dom.js?v=20261104-filetabs1';
-import { icon } from './icons.js?v=20261104-filetabs1';
-import { previewHTML } from './preview.js?v=20261104-filetabs1';
-import { stars } from './ui.js?v=20261104-filetabs1';
+import { esc, money, compact } from './dom.js?v=20261104-reviews1';
+import { icon } from './icons.js?v=20261104-reviews1';
+import { previewHTML } from './preview.js?v=20261104-reviews1';
+import { stars } from './ui.js?v=20261104-reviews1';
 
 export const ACC = { portfolios: 'violet', websites: 'blue', dashboards: 'teal', 'ui-components': 'amber', 'buttons-animations': 'lime' };
 

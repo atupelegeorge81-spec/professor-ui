@@ -40,9 +40,9 @@ function create({ config, repos, storage }) {
     const o = {
       id: a.id, slug: a.slug, title: a.title, summary: a.summary, description: a.description, category: a.category, tags: a.tags, techStack: a.techStack,
       license: a.license, isFree: a.isFree, price: a.price, accent: a.accent, featured: a.featured, coverUrl: urls.cover(a), previewUrl: urls.preview(a),
-      owners: a.owners, ratingAvg: a.ratingAvg, ratingCount: a.ratingCount, publishedAt: a.publishedAt, createdAt: a.createdAt,
+      owners: a.owners, downloads: a.downloads, ratingAvg: a.ratingAvg, ratingCount: a.ratingCount, publishedAt: a.publishedAt, createdAt: a.createdAt,
     };
-    if (admin) Object.assign(o, { status: a.status, views: a.views, downloads: a.downloads, isDemo: a.isDemo, updatedAt: a.updatedAt });
+    if (admin) Object.assign(o, { status: a.status, views: a.views, isDemo: a.isDemo, updatedAt: a.updatedAt });
     return o;
   }
 
