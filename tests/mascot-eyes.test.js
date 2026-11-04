@@ -50,3 +50,14 @@ test('head gestures and expressions do not rotate or skew the eyes', () => {
   assert.doesNotMatch(css, /\.mascot[^\n{]*\.(?:eye|gz|sh|m-body)[^\n{]*\{[^}]*\b(?:rotate|skew)[XY]?\s*\(/);
   assert.match(css, /\.mascot\[data-e="confused"\] \{ --ly: -2; \}/);
 });
+
+test('dark outer rim is removed from every robot mark and the favicon', async () => {
+  const m = await loadMascot();
+  assert.doesNotMatch(m.mascot({ mood: 'neutral' }), /m-rim/);
+  assert.doesNotMatch(m.mark('rim-check'), /m-rim/);
+  for (const layout of ['_header.html', '_footer.html', 'auth.html']) {
+    assert.doesNotMatch(read(`web/layouts/${layout}`), /m-rim/);
+  }
+  assert.doesNotMatch(read('web/assets/css/mascot.css'), /m-rim|#1f2924|#34423a/);
+  assert.doesNotMatch(read('web/assets/img/favicon.svg'), /#1f2924|#34423a/);
+});

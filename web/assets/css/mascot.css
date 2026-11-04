@@ -1,7 +1,6 @@
 /* Prof's eyes share one level baseline. Gaze translates both together; the
    expression layers never rotate, skew or non-uniformly stretch the eyes. */
 .mascot { --m-eye: #fff; --m-line: #fff; overflow: visible; display: block; }
-.mascot .m-rim { fill: #1f2924; } .mascot .m-rim2 { fill: #34423a; }
 .mascot .m-shadow { fill: #000; opacity: 0.45; transform-origin: 60px 113px; animation: m-shadow 4.2s ease-in-out infinite; }
 .mascot .m-float { transform-origin: 60px 104px; animation: m-float 4.2s ease-in-out infinite; }
 .mascot .m-body { transform-origin: 60px 58px; transform-box: view-box; }

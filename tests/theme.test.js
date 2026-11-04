@@ -28,4 +28,14 @@ describe('Theme switch (dark / light)', () => {
     assert.match(css, /:root\[data-theme="light"\]\s*\{[^}]*--text: #1d1a12/);
     assert.equal(/:root\s*\{[^}]*--bg:/.test(css), false);
   });
+  it('centers the sun and moon without rotating their resting icon transforms', () => {
+    const css = read('assets/css/theme.css');
+    assert.match(css, /\.theme-btn \.ti \{[^}]*display: grid;[^}]*place-items: center;/);
+    assert.match(css, /\.theme-btn svg \{[^}]*top: 50%; left: 50%;[^}]*transform: translate\(-50%, -50%\)/);
+    const buttonRules = css.split('\n').filter((line) => line.includes('.theme-btn'));
+    assert.equal(buttonRules.some((line) => line.includes('rotate(')), false);
+    for (const layout of ['layouts/_header.html', 'layouts/auth.html']) {
+      assert.match(read(layout), /class="i-moon"[^>]*><path d="M21 12\.79A9 9 0 1 1 11\.21 3 7 7 0 0 0 21 12\.79Z"/);
+    }
+  });
 });

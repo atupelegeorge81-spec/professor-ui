@@ -1,6 +1,6 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261104-whitefix1';
-import { $ as page$, $$ as page$$ } from '../lib/dom.js?v=20261104-whitefix1';
-import { emptyState, errorState, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261104-whitefix1';
+import { boot as pageBoot } from '../lib/boot.js?v=20261104-uifix1';
+import { $ as page$, $$ as page$$ } from '../lib/dom.js?v=20261104-uifix1';
+import { emptyState, errorState, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261104-uifix1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

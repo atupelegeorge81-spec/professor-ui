@@ -1,13 +1,13 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-whitefix1';
-import { api as pageApi } from '../lib/api.js?v=20261104-whitefix1';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, catLabel, cfg, setBusy } from '../lib/dom.js?v=20261104-whitefix1';
-import { icon } from '../lib/icons.js?v=20261104-whitefix1';
-import { previewHTML } from '../lib/preview.js?v=20261104-whitefix1';
-import { assetCard } from '../lib/cards.js?v=20261104-whitefix1';
-import { barChart } from '../lib/charts.js?v=20261104-whitefix1';
-import { toast as pageToast, confirmDialog, emptyState, errorState, statusPill, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261104-whitefix1';
-import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-whitefix1';
-import { retireDialog } from '../lib/motion.js?v=20261104-whitefix1';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-uifix1';
+import { api as pageApi } from '../lib/api.js?v=20261104-uifix1';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, catLabel, cfg, setBusy } from '../lib/dom.js?v=20261104-uifix1';
+import { icon } from '../lib/icons.js?v=20261104-uifix1';
+import { previewHTML } from '../lib/preview.js?v=20261104-uifix1';
+import { assetCard } from '../lib/cards.js?v=20261104-uifix1';
+import { barChart } from '../lib/charts.js?v=20261104-uifix1';
+import { toast as pageToast, confirmDialog, emptyState, errorState, statusPill, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261104-uifix1';
+import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-uifix1';
+import { retireDialog } from '../lib/motion.js?v=20261104-uifix1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

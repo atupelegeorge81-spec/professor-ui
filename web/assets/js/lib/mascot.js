@@ -28,11 +28,10 @@ export function mascotSVG({ size = 120, mood = 'neutral', cls = 'mascot', shadow
   const box = mark ? '6 6 108 108' : '0 0 120 120';
   const dims = mark ? '' : ` width="${size}" height="${size}"`;
   const a11y = mark ? 'aria-hidden="true"' : `role="img" aria-label="${label}"`;
+  const ground = shadow ? '  <ellipse class="m-shadow" cx="60" cy="113" rx="30" ry="5"/>\n' : '';
   return `<svg class="${cls}${mark ? ' mark' : ''}" viewBox="${box}"${dims} ${a11y} data-live data-base="${e}" data-e="${e}">
   <defs><radialGradient id="${id}g" cx=".46" cy=".6" r=".62"><stop offset="0" stop-color="#e9a92e"/><stop offset=".55" stop-color="#f1bd4c"/><stop offset="1" stop-color="#ffe6a2"/></radialGradient></defs>
-  ${shadow ? '<ellipse class="m-shadow" cx="60" cy="113" rx="30" ry="5"/>' : ''}
-  <g class="m-float"><g class="m-body">
-    <circle class="m-rim" cx="61" cy="60" r="46.5"/><circle class="m-rim2" cx="59.5" cy="58.5" r="45.5"/>
+${ground}  <g class="m-float"><g class="m-body">
     <circle cx="60" cy="58" r="42" fill="url(#${id}g)"/>
     <ellipse class="cheek" cx="43" cy="68" rx="5.4" ry="3.2"/><ellipse class="cheek" cx="77" cy="68" rx="5.4" ry="3.2"/>
     <rect class="brow" x="42" y="32" width="12" height="3" rx="1.5"/><rect class="brow" x="66" y="32" width="12" height="3" rx="1.5"/>

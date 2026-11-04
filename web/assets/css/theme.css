@@ -3,12 +3,12 @@
    Pearl Glass: a warm pearl-white canvas with soft gold, mint and peach light pools, frosted white glass cards, gold buttons. */
 
 /* ---------- The header icon: sun in dark (tap for light), moon in light (tap for dark) ---------- */
-.theme-btn { flex: none; }
-.theme-btn .ti { position: relative; display: block; width: 22px; height: 22px; }
-.theme-btn svg { position: absolute; inset: 0; width: 22px; height: 22px; transition: opacity 0.3s, transform 0.55s cubic-bezier(0.34, 1.4, 0.5, 1); }
+.theme-btn { flex: none; display: inline-grid; place-items: center; }
+.theme-btn .ti { position: relative; display: grid; place-items: center; width: 22px; height: 22px; line-height: 0; transform-origin: 50% 50%; }
+.theme-btn svg { position: absolute; top: 50%; left: 50%; width: 22px; height: 22px; transform: translate(-50%, -50%); transition: opacity 0.25s ease; }
 .theme-btn .i-sun { color: var(--accent); }
-:root:not([data-theme="light"]) .theme-btn .i-moon { opacity: 0; transform: rotate(-80deg) scale(0.4); }
-:root[data-theme="light"] .theme-btn .i-sun { opacity: 0; transform: rotate(80deg) scale(0.4); }
+:root:not([data-theme="light"]) .theme-btn .i-moon { opacity: 0; }
+:root[data-theme="light"] .theme-btn .i-sun { opacity: 0; }
 .theme-btn.spin .ti { animation: theme-spin 0.75s cubic-bezier(0.4, 0, 0.2, 1); }
 @keyframes theme-spin { to { transform: rotate(360deg); } }
 html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
