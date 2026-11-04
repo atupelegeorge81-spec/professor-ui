@@ -1,11 +1,11 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-password1';
-import { api as pageApi } from '../lib/api.js?v=20261104-password1';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, catLabel, cfg, bytes, num } from '../lib/dom.js?v=20261104-password1';
-import { icon } from '../lib/icons.js?v=20261104-password1';
-import { previewHTML, fitPreview } from '../lib/preview.js?v=20261104-password1';
-import { swapPanel } from '../lib/motion.js?v=20261104-password1';
-import { assetCard } from '../lib/cards.js?v=20261104-password1';
-import { toast as pageToast, stars, emptyState, errorState } from '../lib/ui.js?v=20261104-password1';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-filetabs1';
+import { api as pageApi } from '../lib/api.js?v=20261104-filetabs1';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, catLabel, cfg, bytes, num } from '../lib/dom.js?v=20261104-filetabs1';
+import { icon } from '../lib/icons.js?v=20261104-filetabs1';
+import { previewHTML, fitPreview } from '../lib/preview.js?v=20261104-filetabs1';
+import { swapPanel } from '../lib/motion.js?v=20261104-filetabs1';
+import { assetCard } from '../lib/cards.js?v=20261104-filetabs1';
+import { toast as pageToast, stars, emptyState, errorState } from '../lib/ui.js?v=20261104-filetabs1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -22,6 +22,7 @@ const slug = decodeURIComponent(location.pathname.split('/')[2] || '');
 const root = $('#asset-root');
 const requestedTab = location.hash.replace('#', '');
 let D = null; let codeData = null; let tab = ['about', 'code', 'reviews'].includes(requestedTab) ? requestedTab : 'about'; let tabRequest = 0; let fileRequest = 0;
+const fileCache = new Map();
 const DEVICES = { desktop: { w: 1280, ratio: '16/10', max: '100%' }, tablet: { w: 820, ratio: '4/3', max: '640px' }, mobile: { w: 390, ratio: '9/17', max: '300px' } };
 let device = 'desktop';
 
@@ -36,7 +37,10 @@ async function load() {
   scope.title(`${D.asset.title} · ${cfg.storeName}`);
   render();
   const [codeRes, rel] = await Promise.all([api.get(`/api/assets/${encodeURIComponent(slug)}/code`).catch(() => null), api.get(`/api/assets?category=${D.asset.category}&limit=5&sort=popular`).catch(() => ({ items: [] }))]);
-  codeData = codeRes; renderTab(); related(rel.items.filter((a) => a.id !== D.asset.id).slice(0, 4));
+  codeData = codeRes;
+  fileCache.clear();
+  if (codeRes && !codeRes.locked && codeRes.file) fileCache.set(codeRes.file.path, codeRes);
+  renderTab(); related(rel.items.filter((a) => a.id !== D.asset.id).slice(0, 4));
 }
 
 function buyBox() {
@@ -119,6 +123,16 @@ function viewerHTML(v) {
   </div>`;
 }
 
+function selectViewerFile(viewer, path) {
+  viewer.querySelectorAll('[data-file]').forEach((button) => button.setAttribute('aria-current', String(button.dataset.file === path)));
+}
+
+function paintViewerFile(viewer, v) {
+  selectViewerFile(viewer, v.file ? v.file.path : '');
+  const code = viewer.querySelector('pre code');
+  if (code) code.textContent = v.file ? v.file.content || v.file.note || '' : '';
+}
+
 async function reviewsTab(request) {
   const body = $('#tab-body'); body.innerHTML = `<div class="skel" style="height:120px"></div>`;
   const r = await api.get(`/api/assets/${encodeURIComponent(slug)}/reviews`).catch(() => null);
@@ -183,12 +197,33 @@ on(document, 'click', '[data-dev]', (e, b) => {
 });
 on(document, 'click', '[data-file]', async (e, b) => {
   if (!codeData || codeData.locked) return;
-  const request = ++fileRequest, currentTab = tabRequest, body = $('#tab-body');
+  const viewer = b.closest('.viewer');
+  if (!viewer || b.getAttribute('aria-current') === 'true') return;
+  const path = b.dataset.file, previous = codeData;
+  const request = ++fileRequest, currentTab = tabRequest, pre = viewer.querySelector('pre');
+
+  // Respond to the tap before the network. Only the code text is replaced, so
+  // the horizontally scrolled file strip and the running preview stay put.
+  selectViewerFile(viewer, path);
+  const cached = fileCache.get(path);
+  if (cached) { codeData = cached; paintViewerFile(viewer, cached); pre?.removeAttribute('aria-busy'); return; }
+  if (pre) {
+    pre.setAttribute('aria-busy', 'true');
+    pre.scrollTop = pre.scrollLeft = 0;
+    const code = pre.querySelector('code');
+    if (code) code.textContent = `Loading ${path}…`;
+  }
   try {
-    const v = await api.get(`/api/assets/${encodeURIComponent(slug)}/code?file=${encodeURIComponent(b.dataset.file)}`);
-    if (scope.signal.aborted || !body.isConnected || tab !== 'code' || currentTab !== tabRequest || request !== fileRequest) return;
-    codeData = v; body.innerHTML = viewerHTML(v);
-  } catch (err) { toast(err.message, 'bad'); }
+    const v = await api.get(`/api/assets/${encodeURIComponent(slug)}/code?file=${encodeURIComponent(path)}`);
+    fileCache.set(path, v);
+    if (scope.signal.aborted || !viewer.isConnected || tab !== 'code' || currentTab !== tabRequest || request !== fileRequest) return;
+    codeData = v; paintViewerFile(viewer, v);
+  } catch (err) {
+    if (scope.signal.aborted || !viewer.isConnected || request !== fileRequest) return;
+    codeData = previous; paintViewerFile(viewer, previous); toast(err.message, 'bad');
+  } finally {
+    if (viewer.isConnected && request === fileRequest) pre?.removeAttribute('aria-busy');
+  }
 });
 on(document, 'submit', '#review-form', async (e, f) => {
   e.preventDefault(); const fd = new FormData(f); const err = $('#review-err'); err.textContent = '';

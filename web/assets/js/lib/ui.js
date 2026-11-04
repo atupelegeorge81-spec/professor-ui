@@ -1,8 +1,8 @@
 // Toasts, confirm dialog, empty / error / loading states.
-import { esc } from './dom.js?v=20261104-password1';
-import { icon } from './icons.js?v=20261104-password1';
-import { mascot } from './mascot.js?v=20261104-password1';
-import { motionAllowed, retireDialog } from './motion.js?v=20261104-password1';
+import { esc } from './dom.js?v=20261104-filetabs1';
+import { icon } from './icons.js?v=20261104-filetabs1';
+import { mascot } from './mascot.js?v=20261104-filetabs1';
+import { motionAllowed, retireDialog } from './motion.js?v=20261104-filetabs1';
 
 let box;
 export function toast(msg, kind = '') {
