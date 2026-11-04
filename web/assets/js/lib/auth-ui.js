@@ -1,13 +1,13 @@
 // Shared bits for the sign up / log in / verify / reset pages.
-import { $, $$, esc, cfg, setBusy } from './dom.js?v=20261104-uifix1';
-import { api } from './api.js?v=20261104-uifix1';
-import { googleG, icon } from './icons.js?v=20261104-uifix1';
-import { mascot } from './mascot.js?v=20261104-uifix1';
-import { previewHTML } from './preview.js?v=20261104-uifix1';
-import { fx } from './boot.js?v=20261104-uifix1';
-import { navigate } from './navigate.js?v=20261104-uifix1';
-import { scrollBehavior } from './motion.js?v=20261104-uifix1';
-import { signInGoogle, firebaseError } from './firebase-flow.js?v=20261104-uifix1';
+import { $, $$, esc, cfg, setBusy } from './dom.js?v=20261104-googlecancel1';
+import { api } from './api.js?v=20261104-googlecancel1';
+import { googleG, icon } from './icons.js?v=20261104-googlecancel1';
+import { mascot } from './mascot.js?v=20261104-googlecancel1';
+import { previewHTML } from './preview.js?v=20261104-googlecancel1';
+import { fx } from './boot.js?v=20261104-googlecancel1';
+import { navigate } from './navigate.js?v=20261104-googlecancel1';
+import { scrollBehavior } from './motion.js?v=20261104-googlecancel1';
+import { signInGoogle, firebaseError } from './firebase-flow.js?v=20261104-googlecancel1';
 
 export function head(el, { title, sub, mood = 'happy' }) {
   el.innerHTML = `<div class="auth-mascot">${mascot({ size: 72, mood })}</div><h1 class="h-auth">${esc(title)}</h1><p class="auth-sub">${sub}</p>`;
@@ -28,15 +28,37 @@ export function googleButton(slot, next = '/dashboard') {
   if (cfg.firebase && cfg.firebase.enabled) {
     slot.innerHTML = `<button type="button" class="btn btn-block btn-lg gbtn">${googleG}Continue with Google</button><p class="err center" role="alert" hidden></p>`;
     const button = slot.querySelector('button'); const error = slot.querySelector('[role=alert]');
+    let attempt = 0;
     button.addEventListener('click', async () => {
-      setBusy(button, true, 'Connecting to Google'); error.hidden = true;
+      if (button.getAttribute('aria-busy') === 'true') return;
+      const id = ++attempt;
+      let cancelled = false;
+      const current = () => id === attempt && button.isConnected;
+      const connect = () => {
+        if (!current()) return;
+        cancelled = false;
+        setBusy(button, true, 'Connecting to Google');
+        error.hidden = true;
+      };
+      const cancel = () => {
+        if (!current()) return;
+        cancelled = true;
+        setBusy(button, false);
+        error.hidden = true;
+      };
+      connect();
       try {
-        const out = await signInGoogle(next, api);
-        if (out.redirect || !button.isConnected) return;
+        const out = await signInGoogle(next, api, { onCancel: cancel, onRecover: connect, isCurrent: current });
+        if (out.redirect || !current()) return;
         if (out.needsVerification) navigate(`/verify-email?${new URLSearchParams({ firebase: '1', email: out.email || '', next })}`);
         else navigate(out.next || next);
       } catch (e) {
-        if (button.isConnected) { setBusy(button, false); error.textContent = firebaseError(e); error.hidden = false; }
+        if (!current()) return;
+        setBusy(button, false);
+        // Cancellation was already reflected in the button; do not show a
+        // delayed error or overwrite a newer attempt five seconds later.
+        if (cancelled && ['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(e && e.code)) return;
+        error.textContent = firebaseError(e); error.hidden = false;
       }
     });
   } else if (cfg.google) slot.innerHTML = `<a class="btn btn-block btn-lg gbtn" href="/api/auth/google?next=${encodeURIComponent(next)}">${googleG}Continue with Google</a>`;

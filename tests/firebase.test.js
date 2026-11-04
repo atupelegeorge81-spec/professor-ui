@@ -146,6 +146,7 @@ describe('Google browser flow regression', () => {
     assert.match(signIn, /signInWithPopup/);
     assert.match(signIn, /onIdTokenChanged/);
     assert.match(signIn, /credentialWithLateRecovery/);
+    assert.match(signIn, /watchGooglePopup/);
     assert.doesNotMatch(flow, /getRedirectResult|completeGoogleRedirect|GOOGLE_PENDING/);
     for (const page of ['login', 'signup']) {
       const source = fs.readFileSync(path.join(root, `web/assets/js/pages/${page}.js`), 'utf8');
@@ -169,11 +170,40 @@ describe('Google browser flow regression', () => {
     assert.equal(await recovery()(Promise.resolve(immediate), new Promise(() => {}), 10), immediate);
   });
 
+  it('reports direct popup closure immediately and still recovers a real late Google user', async () => {
+    const late = { user: { uid: 'late-after-close' } };
+    const error = Object.assign(new Error('window closed'), { code: 'auth/popup-closed-by-user', puiPopupClosed: true });
+    const events = [];
+    const authState = new Promise((resolve) => setTimeout(() => resolve(late), 20));
+    const pending = recovery()(new Promise(() => {}), authState, 100, {
+      closed: Promise.reject(error),
+      onCancel: () => events.push('cancel'),
+      onRecover: () => events.push('recover'),
+    });
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.deepEqual(events, ['cancel'], 'the UI is notified before the recovery grace expires');
+    assert.equal(await pending, late);
+    assert.deepEqual(events, ['cancel', 'recover']);
+    const latePopup = new Promise((resolve) => setTimeout(() => resolve(late), 20));
+    assert.equal(await recovery()(latePopup, new Promise(() => {}), 100, { closed: Promise.reject(error) }), late, 'the original popup promise can also complete after its window closes');
+    const lateState = new Promise((resolve) => setTimeout(() => resolve(late), 20));
+    assert.equal(await recovery()(Promise.reject(error), lateState, 100, { closed: Promise.reject(error) }), late, 'a later Firebase cancellation does not erase a real auth-state recovery');
+  });
+
   it('keeps genuine cancellation and does not delay unrelated errors', async () => {
     const cancelled = Object.assign(new Error('really closed'), { code: 'auth/popup-closed-by-user' });
     await assert.rejects(recovery()(Promise.reject(cancelled), new Promise(() => {}), 15), (error) => error === cancelled);
     const unauthorized = Object.assign(new Error('bad domain'), { code: 'auth/unauthorized-domain' });
     await assert.rejects(recovery()(Promise.reject(unauthorized), new Promise(() => {}), 1000), (error) => error === unauthorized);
+  });
+
+  it('keeps the Google button white and connects immediate cancellation to the UI', () => {
+    const css = fs.readFileSync(path.join(root, 'web/assets/css/glass.css'), 'utf8');
+    assert.match(css, /\.btn\.gbtn:hover, \.btn\.gbtn\[aria-busy="true"\], \.btn\.gbtn\[aria-busy="true"\]:hover \{ background-color: #fff; color: #111; \}/);
+    assert.match(css, /\.btn\.gbtn\[aria-busy="true"\] \{ opacity: 1; filter: none; \}/);
+    const ui = fs.readFileSync(path.join(root, 'web/assets/js/lib/auth-ui.js'), 'utf8');
+    assert.match(ui, /onCancel: cancel, onRecover: connect, isCurrent: current/);
+    assert.match(ui, /if \(!current\(\)\) return;/);
   });
 });
 

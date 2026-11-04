@@ -1,11 +1,11 @@
 // Runs on every page: header state, mobile menu, footer year, reveals, tilt, counters, previews, save buttons.
-import { $, $$, esc, on, cfg, initials } from './dom.js?v=20261104-uifix1';
-import { api } from './api.js?v=20261104-uifix1';
-import { icon } from './icons.js?v=20261104-uifix1';
-import { hydratePreviews, cleanupPreviews } from './preview.js?v=20261104-uifix1';
-import { toast } from './ui.js?v=20261104-uifix1';
-import { navigate } from './navigate.js?v=20261104-uifix1';
-import { motionAllowed } from './motion.js?v=20261104-uifix1';
+import { $, $$, esc, on, cfg, initials } from './dom.js?v=20261104-googlecancel1';
+import { api } from './api.js?v=20261104-googlecancel1';
+import { icon } from './icons.js?v=20261104-googlecancel1';
+import { hydratePreviews, cleanupPreviews } from './preview.js?v=20261104-googlecancel1';
+import { toast } from './ui.js?v=20261104-googlecancel1';
+import { navigate } from './navigate.js?v=20261104-googlecancel1';
+import { motionAllowed } from './motion.js?v=20261104-googlecancel1';
 
 let userP;
 export const getUser = (force = false) => (userP && !force ? userP : (userP = api.get('/api/auth/me').then((r) => r.user).catch(() => null)));
@@ -80,7 +80,7 @@ function header(user, scope) {
   const out = async () => {
     try { await api.post('/api/auth/logout'); } catch { /* already out */ }
     if (cfg.firebase && cfg.firebase.enabled) {
-      try { const { logoutFirebase } = await import('./firebase-flow.js?v=20261104-uifix1'); await logoutFirebase(); } catch { /* backend logout is already complete */ }
+      try { const { logoutFirebase } = await import('./firebase-flow.js?v=20261104-googlecancel1'); await logoutFirebase(); } catch { /* backend logout is already complete */ }
     }
     // Reset Firebase's popup/gapi runtime as well as the persisted user. Soft
     // navigation keeps that runtime alive and can poison the next popup attempt.

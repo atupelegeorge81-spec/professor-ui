@@ -131,6 +131,10 @@ dialog.modal::backdrop { background: rgba(3, 5, 4, 0.74); -webkit-backdrop-filte
 .chip .n { color: var(--text-3); }
 .chip.on .n, .chip[aria-pressed="true"] .n { color: #3a2a08; }
 .gbtn { background-color: rgba(255, 255, 255, 0.96); color: #111; --img: none; }
+/* A tapped Google button keeps its white brand surface, including sticky
+   touch hover and the connecting state. Never fade it into the dark card. */
+.btn.gbtn:hover, .btn.gbtn[aria-busy="true"], .btn.gbtn[aria-busy="true"]:hover { background-color: #fff; color: #111; }
+.btn.gbtn[aria-busy="true"] { opacity: 1; filter: none; }
 .stat.hi .btn, .banner.warn .btn { box-shadow: none; }
 
 /* ---------- Tabs, segmented control and the sliding pill: lighter glass, like the reference ---------- */

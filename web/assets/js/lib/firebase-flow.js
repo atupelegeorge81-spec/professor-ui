@@ -1,5 +1,5 @@
-import { configure } from './firebase-auth.js?v=20261104-uifix1';
-import { cfg, safeNext } from './dom.js?v=20261104-uifix1';
+import { configure } from './firebase-auth.js?v=20261104-googlecancel1';
+import { cfg, safeNext } from './dom.js?v=20261104-googlecancel1';
 
 let sdk;
 function firebase() {
@@ -51,27 +51,78 @@ export async function signInEmail({ email, password }, api) {
   return exchange(credential.user, api, { intent: 'login' });
 }
 
-async function credentialWithLateRecovery(popup, authState, graceMs = 5000) {
+// Firebase can take about eight seconds to notice a closed popup. Watch only
+// the window opened by this attempt so the UI can reset immediately. The late
+// recovery below still protects a real credential completing during the close.
+function watchGooglePopup() {
+  let resolveOpened;
+  const opened = new Promise((resolve) => { resolveOpened = resolve; });
+  const originalOpen = window.open;
+  let tracking = true;
+  let timer;
+  const restore = () => { if (window.open === tracked) window.open = originalOpen; };
+  const tracked = function (...args) {
+    const popup = originalOpen.apply(this, args);
+    restore();
+    resolveOpened(popup);
+    return popup;
+  };
+  window.open = tracked;
+  const closed = new Promise((_, reject) => {
+    opened.then((popup) => {
+      if (!tracking || !popup) return;
+      timer = setInterval(() => {
+        let isClosed = false;
+        try { isClosed = popup.closed; } catch { /* Cross-origin access can vary by browser. */ }
+        if (!isClosed) return;
+        clearInterval(timer);
+        reject(Object.assign(new Error('Google popup was closed.'), { code: 'auth/popup-closed-by-user', puiPopupClosed: true }));
+      }, 150);
+    });
+  });
+  closed.catch(() => {}); // Also safe when popup setup fails before the race starts.
+  return {
+    closed,
+    stop() { tracking = false; clearInterval(timer); restore(); },
+  };
+}
+
+async function credentialWithLateRecovery(popup, authState, graceMs = 5000, lifecycle = {}) {
+  const candidates = [popup, authState];
+  if (lifecycle.closed) candidates.push(lifecycle.closed);
   try {
-    return await Promise.race([popup, authState]);
+    return await Promise.race(candidates);
   } catch (error) {
     if (!['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(error && error.code)) throw error;
+    if (lifecycle.onCancel) lifecycle.onCancel(error);
     // Firebase issue #10407: on a slow mobile connection the popup can report
     // cancellation while its credential exchange is still completing. Keep
     // listening briefly for that real user instead of losing a valid sign-in.
     let timer;
     try {
-      return await Promise.race([
+      const candidates = [
         authState,
         new Promise((_, reject) => { timer = setTimeout(() => reject(error), graceMs); }),
-      ]);
+      ];
+      // Our direct close signal can precede a successful popup promise. When
+      // Firebase itself rejected, do not put that rejected promise back in.
+      if (error.puiPopupClosed) {
+        const completion = popup.catch((popupError) => {
+          if (['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(popupError && popupError.code)) return authState;
+          throw popupError;
+        });
+        candidates.unshift(completion);
+      }
+      const credential = await Promise.race(candidates);
+      if (lifecycle.onRecover) lifecycle.onRecover(credential);
+      return credential;
     } finally {
       clearTimeout(timer);
     }
   }
 }
 
-export async function signInGoogle(next, api) {
+export async function signInGoogle(next, api, lifecycle = {}) {
   const f = firebase();
   const provider = new f.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
@@ -88,13 +139,22 @@ export async function signInGoogle(next, api) {
       if (user && user.uid !== initialUid && user.providerData.some((item) => item.providerId === 'google.com')) resolve({ user });
     });
   });
+  const watcher = watchGooglePopup();
   try {
     // Do not await anything before opening the popup: mobile browsers require
     // this call to remain synchronous with the user's click.
     const popup = f.signInWithPopup(f.auth, provider);
-    const credential = await credentialWithLateRecovery(popup, authState);
+    const credential = await credentialWithLateRecovery(popup, authState, 5000, {
+      closed: watcher.closed,
+      onCancel: lifecycle.onCancel,
+      onRecover: lifecycle.onRecover,
+    });
+    if (lifecycle.isCurrent && !lifecycle.isCurrent()) {
+      throw Object.assign(new Error('This Google sign-in attempt was replaced.'), { code: 'pui/google-attempt-superseded' });
+    }
     return await exchange(credential.user, api, { intent: 'google' });
   } finally {
+    watcher.stop();
     unsubscribe();
   }
 }
