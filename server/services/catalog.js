@@ -15,7 +15,7 @@ const CATEGORIES = [
 const LICENSES = [
   { id: 'standard', label: 'Standard', blurb: 'Use in personal and client projects. No reselling the source.' },
   { id: 'extended', label: 'Extended', blurb: 'Use in products you sell. No reselling the source on its own.' },
-  { id: 'open', label: 'Open (MIT)', blurb: 'Use, change and share freely with the license text kept.' },
+  { id: 'open', label: 'Open (MIT)', blurb: 'Use, change and share freely with the licence text kept.' },
 ];
 const ACCENTS = ['violet', 'blue', 'teal', 'lime', 'amber'];
 const PREVIEW_EXT = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.woff2', '.woff', '.ttf', '.txt', '.ico', '.map']);
@@ -67,7 +67,7 @@ function create({ config, repos, storage }) {
     if (has('description')) { const s = String(b.description).trim(); if (s.length > 5000) throw bad('invalid_description', 'The description can be 5000 characters at most.'); out.description = s; }
     if (has('tags')) out.tags = list(b.tags, 8, 24);
     if (has('techStack')) out.tech_stack = list(b.techStack, 8, 24);
-    if (has('license')) { if (!LICENSES.some((l) => l.id === b.license)) throw bad('invalid_license', 'Pick a license.'); out.license = b.license; }
+    if (has('license')) { if (!LICENSES.some((l) => l.id === b.license)) throw bad('invalid_license', 'Pick a licence.'); out.license = b.license; }
     if (has('accent')) { if (!ACCENTS.includes(b.accent)) throw bad('invalid_accent', 'Pick a card colour.'); out.accent = b.accent; }
     if (has('featured')) out.featured = truthy(b.featured);
     if (has('status')) { if (!['draft', 'published'].includes(b.status)) throw bad('invalid_status', 'Status must be draft or published.'); out.status = b.status; }

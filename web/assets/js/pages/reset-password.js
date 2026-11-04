@@ -1,7 +1,7 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261104-copy1';
-import { api as pageApi } from '../lib/api.js?v=20261104-copy1';
-import { $ as page$, params, setBusy } from '../lib/dom.js?v=20261104-copy1';
-import { head, showError, fieldError, sidePanel } from '../lib/auth-ui.js?v=20261104-copy1';
+import { boot as pageBoot } from '../lib/boot.js?v=20261104-support1';
+import { api as pageApi } from '../lib/api.js?v=20261104-support1';
+import { $ as page$, params, setBusy } from '../lib/dom.js?v=20261104-support1';
+import { head, showError, fieldError, sidePanel } from '../lib/auth-ui.js?v=20261104-support1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -11,7 +11,7 @@ export function mount(scope) {
 
 boot(); sidePanel($('#side'));
 const token = params().token || '';
-head($('#head'), { title: 'Choose a new password', sub: 'Pick something you have not used before.' });
+head($('#head'), { title: 'Reset password', sub: 'Choose a new password.' });
 if (!token) { $('#f').innerHTML = '<div class="form-error">This reset link is missing its code. <a href="/forgot-password" style="text-decoration:underline">Start again</a>.</div>'; }
 $('#f').addEventListener('submit', async (e) => {
   e.preventDefault(); const f = e.target; showError(f, '');

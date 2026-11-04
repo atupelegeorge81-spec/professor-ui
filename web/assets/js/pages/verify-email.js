@@ -1,9 +1,9 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261104-copy1';
-import { api as pageApi } from '../lib/api.js?v=20261104-copy1';
-import { $ as page$, params, setBusy, safeNext, cfg, esc } from '../lib/dom.js?v=20261104-copy1';
-import { head, showError, codeInput, countdown, sidePanel } from '../lib/auth-ui.js?v=20261104-copy1';
-import { toast as pageToast } from '../lib/ui.js?v=20261104-copy1';
-import { firebaseEnabled, verifyCurrentEmail, resendVerification, firebaseError } from '../lib/firebase-flow.js?v=20261104-copy1';
+import { boot as pageBoot } from '../lib/boot.js?v=20261104-support1';
+import { api as pageApi } from '../lib/api.js?v=20261104-support1';
+import { $ as page$, params, setBusy, safeNext, cfg, esc } from '../lib/dom.js?v=20261104-support1';
+import { head, showError, codeInput, countdown, sidePanel } from '../lib/auth-ui.js?v=20261104-support1';
+import { toast as pageToast } from '../lib/ui.js?v=20261104-support1';
+import { firebaseEnabled, verifyCurrentEmail, resendVerification, firebaseError } from '../lib/firebase-flow.js?v=20261104-support1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -49,7 +49,7 @@ export function mount(scope) {
     }
     const v = code.value(); code.mark(false);
     if (v.length !== 6) { busy = false; setBusy(btn, false); showError(f, 'Type all 6 digits.'); return; }
-    if (!email) { busy = false; setBusy(btn, false); showError(f, 'We lost track of your email. Please sign up or log in again.'); return; }
+    if (!email) { busy = false; setBusy(btn, false); showError(f, 'Session expired. Sign up or log in again.'); return; }
     try { await api.post('/api/auth/verify-email', { email, code: v }); scope.go(next); }
     catch (err) { busy = false; setBusy(btn, false); code.mark(true); showError(f, err.message); if (err.code === 'code_invalid' || err.code === 'code_wrong') code.clear(); }
   }

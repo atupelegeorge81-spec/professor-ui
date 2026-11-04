@@ -4,7 +4,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { makeApp, newAdmin, newMember } = require('./helpers/harness');
 const { createZip, listEntries, readEntry } = require('../server/util/zip');
-const { SEED_COPY_EDITS, applyEdits, syncSeedCopy } = require('../seed/sync-copy');
+const { SEED_COPY_EDITS, applyEdits, updateCodeZip, syncSeedCopy } = require('../seed/sync-copy');
 
 const OLD_MAGNETIC = 'These buttons feel the pull of your pointer.';
 const NEW_MAGNETIC = 'Move your pointer over each button to see the magnetic hover effect.';
@@ -16,9 +16,9 @@ function zipEntry(data, name) {
 }
 
 async function magneticAsset(app, admin, { demo = true } = {}) {
-  const preview = Buffer.from(`<!doctype html><html><body><p>${OLD_MAGNETIC}</p></body></html>`);
+  const preview = Buffer.from(`<!doctype html><html><body><h1>Move closer.</h1><p>${OLD_MAGNETIC}</p></body></html>`);
   const code = createZip([
-    { name: 'index.html', data: `<!doctype html><html><body><p>${OLD_MAGNETIC}</p></body></html>` },
+    { name: 'index.html', data: `<!doctype html><html><body><h1>Move closer.</h1><p>${OLD_MAGNETIC}</p></body></html>` },
     { name: 'style.css', data: 'body{color:#123}' },
     { name: 'README.md', data: 'Keep this README exactly.' },
   ]);
@@ -63,9 +63,11 @@ test('stored sample copy sync updates preview and ZIP once while preserving owne
 
     const previewHtml = (await app.storage.get(afterPreview.storage_key)).toString('utf8');
     assert.ok(previewHtml.includes(NEW_MAGNETIC));
+    assert.ok(previewHtml.includes('<h1>Magnetic buttons</h1>'));
     assert.ok(!previewHtml.includes(OLD_MAGNETIC));
     const codeData = await app.storage.get(afterCode.storage_key);
     assert.ok(zipEntry(codeData, 'index.html').includes(NEW_MAGNETIC));
+    assert.ok(zipEntry(codeData, 'index.html').includes('<h1>Magnetic buttons</h1>'));
     assert.equal(zipEntry(codeData, 'style.css'), 'body{color:#123}');
     assert.equal(zipEntry(codeData, 'README.md'), 'Keep this README exactly.');
 
@@ -115,4 +117,30 @@ test('Launchpad edits cover the audited copy and example-metrics label without d
   assert.equal(second.changed, false);
   assert.equal(second.text.match(/Example metrics/g).length, 1);
   assert.equal(second.text.match(/\.sample-label\{/g).length, 1);
+});
+
+test('additional sample edits are exact, idempotent and update script.js inside source ZIPs', () => {
+  const cases = [
+    ['pricing-toggle', '<h1>Simple pricing</h1><p class="sub">Start free. Upgrade when you grow.</p>', '<h1>Pricing plans</h1>'],
+    ['aurora-folio', '<p class="chip"><span></span>Open for freelance work</p><h1>Nia Kimaro builds fast, friendly web apps.</h1><p>A classroom tool that teachers actually like.</p>', 'Sample portfolio'],
+  ];
+  for (const [slug, before, expected] of cases) {
+    const first = applyEdits(before, SEED_COPY_EDITS[slug]);
+    assert.equal(first.changed, true, slug);
+    assert.ok(first.text.includes(expected), `${slug}: ${expected}`);
+    assert.equal(applyEdits(first.text, SEED_COPY_EDITS[slug]).changed, false, `${slug} second pass`);
+  }
+
+  const original = createZip([
+    { name: 'script.js', data: 'Currently: making payments feel simple.\n<span class="d">replies within a day</span>' },
+    { name: 'index.html', data: '<!doctype html><title>Terminal</title>' },
+    { name: 'README.md', data: 'Preserve this file.' },
+  ]);
+  const updated = updateCodeZip(original, SEED_COPY_EDITS['terminal-folio']);
+  assert.ok(updated);
+  assert.ok(zipEntry(updated, 'script.js').includes('Currently: building a payments dashboard.'));
+  assert.ok(zipEntry(updated, 'script.js').includes('sample contact information'));
+  assert.equal(zipEntry(updated, 'index.html'), '<!doctype html><title>Terminal</title>');
+  assert.equal(zipEntry(updated, 'README.md'), 'Preserve this file.');
+  assert.equal(updateCodeZip(updated, SEED_COPY_EDITS['terminal-folio']), null);
 });

@@ -1,12 +1,12 @@
-import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261104-copy1';
-import { api as pageApi, qs } from '../lib/api.js?v=20261104-copy1';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, compact, catLabel, cfg, setBusy, debounce, params } from '../lib/dom.js?v=20261104-copy1';
-import { icon } from '../lib/icons.js?v=20261104-copy1';
-import { barChart } from '../lib/charts.js?v=20261104-copy1';
-import { toast as pageToast, confirmDialog as pageConfirmDialog, emptyState, errorState, statusPill, skeletonRows, stars } from '../lib/ui.js?v=20261104-copy1';
-import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-copy1';
-import { previewHTML } from '../lib/preview.js?v=20261104-copy1';
-import { retireDialog } from '../lib/motion.js?v=20261104-copy1';
+import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261104-support1';
+import { api as pageApi, qs } from '../lib/api.js?v=20261104-support1';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, compact, catLabel, cfg, setBusy, debounce, params } from '../lib/dom.js?v=20261104-support1';
+import { icon } from '../lib/icons.js?v=20261104-support1';
+import { barChart } from '../lib/charts.js?v=20261104-support1';
+import { toast as pageToast, confirmDialog as pageConfirmDialog, emptyState, errorState, statusPill, skeletonRows, stars } from '../lib/ui.js?v=20261104-support1';
+import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-support1';
+import { previewHTML } from '../lib/preview.js?v=20261104-support1';
+import { retireDialog } from '../lib/motion.js?v=20261104-support1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -103,7 +103,7 @@ const views = {
         <section class="panel stack"><h3>Price</h3>
           <label class="check"><input type="checkbox" class="switch" id="isFree" ${a.isFree ? 'checked' : ''}><span>This item is free</span></label>
           <div class="field" id="price-f"><label for="price">Price (${esc(cfg.currency)})</label><input class="input" id="price" name="price" inputmode="numeric" value="${a.isFree || !a.price ? '' : esc(String(a.price / (10 ** (cfg.minorUnits || 0))))}" placeholder="e.g. 25000"></div>
-          <div class="field"><label for="license">License</label><select class="select" id="license" name="license">${cfg.licenses.map((l) => `<option value="${esc(l.id)}" ${a.license === l.id ? 'selected' : ''}>${esc(l.label)}</option>`).join('')}</select></div>
+          <div class="field"><label for="license">Licence</label><select class="select" id="license" name="license">${cfg.licenses.map((l) => `<option value="${esc(l.id)}" ${a.license === l.id ? 'selected' : ''}>${esc(l.label)}</option>`).join('')}</select></div>
         </section>
         <section class="panel stack"><h3>Card colour</h3><div class="swatches" role="radiogroup" aria-label="Card colour">${Object.entries(acc).map(([k, c]) => `<label class="sw"><input type="radio" name="accent" value="${k}" ${a.accent === k ? 'checked' : ''}><span style="background:${c}" title="${k}"></span><em class="sr">${k}</em></label>`).join('')}</div></section>
         ${D ? `<section class="panel"><h3>Stats</h3><dl class="kv"><div><dt>Sales</dt><dd>${num(D.stats.sales)}</dd></div><div><dt>Revenue</dt><dd>${esc(money(D.stats.revenue))}</dd></div><div><dt>Members</dt><dd>${num(D.stats.owners)}</dd></div><div><dt>Views</dt><dd>${num(D.stats.views)}</dd></div><div><dt>Downloads</dt><dd>${num(D.stats.downloads)}</dd></div></dl></section>` : ''}

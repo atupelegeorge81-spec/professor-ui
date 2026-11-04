@@ -1,11 +1,11 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-copy1';
-import { api as pageApi } from '../lib/api.js?v=20261104-copy1';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, catLabel, cfg, bytes, num } from '../lib/dom.js?v=20261104-copy1';
-import { icon } from '../lib/icons.js?v=20261104-copy1';
-import { previewHTML, fitPreview } from '../lib/preview.js?v=20261104-copy1';
-import { swapPanel } from '../lib/motion.js?v=20261104-copy1';
-import { assetCard } from '../lib/cards.js?v=20261104-copy1';
-import { toast as pageToast, stars, emptyState, errorState } from '../lib/ui.js?v=20261104-copy1';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-support1';
+import { api as pageApi } from '../lib/api.js?v=20261104-support1';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, catLabel, cfg, bytes, num } from '../lib/dom.js?v=20261104-support1';
+import { icon } from '../lib/icons.js?v=20261104-support1';
+import { previewHTML, fitPreview } from '../lib/preview.js?v=20261104-support1';
+import { swapPanel } from '../lib/motion.js?v=20261104-support1';
+import { assetCard } from '../lib/cards.js?v=20261104-support1';
+import { toast as pageToast, stars, emptyState, errorState } from '../lib/ui.js?v=20261104-support1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -50,7 +50,7 @@ function buyBox() {
   else if (acc.owned) action = `<button class="btn btn-primary btn-lg btn-block" data-act="download">${icon('download')}Download ZIP</button><p class="small muted center">In your library. Download any time.</p>`;
   else if (a.isFree) action = `<button class="btn btn-primary btn-lg btn-block" data-act="claim">Get free code</button><p class="small muted center">${acc.loggedIn ? 'Added to your library instantly.' : 'A free account is all you need.'}</p>`;
   else if (cfg.checkoutAvailable === false) action = `<button class="btn btn-primary btn-lg btn-block" disabled>Paid checkout unavailable</button><p class="small muted center">You can still inspect this project's preview and code sample.</p>`;
-  else action = `<button class="btn btn-primary btn-lg btn-block" data-act="buy">Buy now</button><p class="small muted center">One payment. No subscription.</p>`;
+  else action = `<button class="btn btn-primary btn-lg btn-block" data-act="buy">Buy now</button><p class="small muted center">One-time payment.</p>`;
   const warn = acc.loggedIn && !acc.verified ? `<div class="banner warn"><span><b>Confirm your email</b> to buy or download.</span><a class="btn btn-sm" href="/verify-email">Confirm</a></div>` : '';
   return `<aside class="buy card" aria-label="Get this item">
     <div class="price-big">${a.isFree ? '<span style="color:var(--teal)">Free</span>' : esc(money(a.price))}</div>
@@ -59,7 +59,7 @@ function buyBox() {
     <ul class="list-check">
       <li>${icon('check')}<span>Full source code as a ZIP</span></li>
       <li>${icon('check')}<span>The live preview is the real project</span></li>
-      <li>${icon('check')}<span>${esc(D.license ? D.license.label : 'Standard')} license: ${esc(D.license ? D.license.blurb : '')}</span></li>
+      <li>${icon('check')}<span>${esc(D.license ? D.license.label : 'Standard')} licence: ${esc(D.license ? D.license.blurb : '')}</span></li>
     </ul>
     <dl class="kv"><div><dt>Category</dt><dd><a href="/c/${esc(a.category)}">${esc(catLabel(a.category))}</a></dd></div><div><dt>Added</dt><dd>${esc(date(a.publishedAt || a.createdAt))}</dd></div><div><dt>Downloads</dt><dd>${num(a.downloads || 0)}</dd></div>${codeData ? `<div><dt>Files</dt><dd>${codeData.files.length}</dd></div>` : ''}<div><dt>Reviews</dt><dd><span style="display:inline-flex;align-items:center;gap:6px">${icon('star', 'width="16" height="16" style="color:var(--accent)"')}<span>${num(a.ratingCount || 0)}</span></span></dd></div></dl>
   </aside>`;
@@ -142,7 +142,7 @@ async function reviewsTab(request) {
   const acc = D.access; const mine = D.myReview;
   const form = acc.canReview ? `<form class="card review-form" id="review-form" ${mine ? 'hidden' : ''}><h3>${mine ? 'Your review' : 'Rate this item'}</h3>
       <div class="rate" role="radiogroup" aria-label="Rating">${[5, 4, 3, 2, 1].map((n) => `<input type="radio" name="rating" id="r${n}" value="${n}" ${mine && mine.rating === n ? 'checked' : ''}><label for="r${n}" title="${n} star${n > 1 ? 's' : ''}">${icon('star')}</label>`).join('')}</div>
-      <div class="field"><label for="rb">What was it like to use? <span class="small muted">(optional)</span></label><textarea class="textarea" id="rb" name="body" maxlength="1500" placeholder="Share what worked well and what you changed.">${esc(mine ? mine.body : '')}</textarea></div>
+      <div class="field"><label for="rb">Review <span class="small muted">(optional)</span></label><textarea class="textarea" id="rb" name="body" maxlength="1500" placeholder="What did you use it for?">${esc(mine ? mine.body : '')}</textarea></div>
       <div id="review-err" class="err" role="alert"></div>
       <div class="row"><button class="btn btn-primary" type="submit">${mine ? 'Update review' : 'Post review'}</button>${mine ? '<button class="btn btn-ghost" type="button" data-act="del-review">Delete</button>' : ''}</div>
       ${mine && mine.status === 'pending' ? '<p class="small muted">Waiting for approval before it shows publicly.</p>' : ''}</form>`
@@ -160,7 +160,7 @@ async function download(btn) {
     const r = await api.get(`/api/assets/${encodeURIComponent(slug)}/download-url`);
     const u = new URL(r.url, location.origin);
     location.href = u.pathname.startsWith('/storage/signed/') ? u.pathname : u.href;
-    toast('Your download is starting');
+    toast('Downloading');
   } catch (e) { toast(e.message, 'bad'); } finally { btn.removeAttribute('aria-busy'); }
 }
 
@@ -235,7 +235,7 @@ on(document, 'click', '#edit-review', (e, b) => {
 on(document, 'submit', '#review-form', async (e, f) => {
   e.preventDefault(); const fd = new FormData(f); const err = $('#review-err'); err.textContent = '';
   if (!fd.get('rating')) { err.textContent = 'Pick a star rating first.'; return; }
-  try { await api.post(`/api/assets/${encodeURIComponent(slug)}/reviews`, { rating: Number(fd.get('rating')), body: String(fd.get('body') || '') }); toast('Thanks, your review is saved'); await load(); } catch (ex) { err.textContent = ex.message; }
+  try { await api.post(`/api/assets/${encodeURIComponent(slug)}/reviews`, { rating: Number(fd.get('rating')), body: String(fd.get('body') || '') }); toast('Review saved'); await load(); } catch (ex) { err.textContent = ex.message; }
 });
 on(document, 'click', '[data-retry]', () => load());
 load();

@@ -1,8 +1,8 @@
 'use strict';
 
-// Idempotent follow-up for the 2026-11-04 copy audit. The normal seed command
+// Idempotent follow-up for the 2026-11-04 copy audits. The normal seed command
 // deliberately skips existing assets, so update only the exact audited strings
-// in these four sample assets. Never reseed or overwrite unrelated custom work.
+// in these sample assets. Never reseed or overwrite unrelated custom work.
 const zip = require('../server/util/zip');
 
 const SEED_COPY_EDITS = {
@@ -17,12 +17,24 @@ const SEED_COPY_EDITS = {
   ],
   'aurora-folio': [
     ['<p class="lead">Full stack developer from Dar es Salaam. I turn rough ideas into products people enjoy using.</p>', '<p class="lead">Full-stack developer in Dar es Salaam. Recent projects include a payments dashboard, a learning portal and a travel map.</p>'],
+    ['<p class="chip"><span></span>Open for freelance work</p>', '<p class="chip"><span></span>Sample portfolio</p>'],
+    ['<h1>Nia Kimaro builds fast, friendly web apps.</h1>', '<h1>Nia Kimaro builds web apps.</h1>'],
+    ['<p>A classroom tool that teachers actually like.</p>', '<p>A classroom tool for lessons and assignments.</p>'],
   ],
   'magnetic-cursor': [
     ['<p>These buttons feel the pull of your pointer.</p>', '<p>Move your pointer over each button to see the magnetic hover effect.</p>'],
+    ['<h1>Move closer.</h1>', '<h1>Magnetic buttons</h1>'],
   ],
   'devtool-docs': [
     ['<p class="lead">Add Pulse to a Node project in under a minute.</p>', '<p class="lead">Install Pulse in a Node.js project and follow the setup example.</p>'],
+  ],
+  'pricing-toggle': [
+    ['<h1>Simple pricing</h1>', '<h1>Pricing plans</h1>'],
+    ['<p class="sub">Start free. Upgrade when you grow.</p>', '<p class="sub">Compare monthly and yearly billing.</p>'],
+  ],
+  'terminal-folio': [
+    ['Currently: making payments feel simple.', 'Currently: building a payments dashboard.'],
+    ['<span class="d">replies within a day</span>', '<span class="d">sample contact information</span>'],
   ],
 };
 
@@ -44,7 +56,7 @@ function updateCodeZip(data, edits) {
   for (const entry of entries) {
     if (entry.isDir) continue;
     let content = zip.readEntry(data, entry, 8 * 1048576);
-    if (entry.name === 'index.html' || entry.name === 'style.css') {
+    if (entry.name === 'index.html' || entry.name === 'style.css' || entry.name === 'script.js') {
       const result = applyEdits(content.toString('utf8'), edits);
       if (result.changed) {
         content = Buffer.from(result.text);
@@ -96,4 +108,4 @@ async function syncSeedCopy(app) {
   return { updated, skipped };
 }
 
-module.exports = { SEED_COPY_EDITS, applyEdits, syncSeedCopy };
+module.exports = { SEED_COPY_EDITS, applyEdits, updateCodeZip, syncSeedCopy };

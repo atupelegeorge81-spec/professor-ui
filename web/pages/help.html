@@ -1,31 +1,69 @@
 ---
-title: Help centre
-desc: Answers about previews, buying, downloads, licenses and your account.
+title: How to Use Professor UI
+desc: How to browse projects, inspect previews, create an account, claim free items and download source code.
 script: static
 nav: help
 ---
 <section class="container section-tight page-head-s">
-  <h1 class="h-page" style="margin:0">How can we help?</h1>
-  <p class="lead">Find answers about project previews, downloads and your account.</p>
-  <div class="searchbar" style="max-width:560px;margin-top:28px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="faq-q" type="search" placeholder="Search the questions" aria-label="Search the questions"></div>
+  <h1 class="h-page" style="margin:0">How to use Professor UI</h1>
+  <p class="lead">Browse projects, check what each item includes, and access source files from your library.</p>
+  <div class="searchbar" style="max-width:560px;margin-top:28px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="faq-q" type="search" placeholder="Search the help topics" aria-label="Search the help topics">
+  </div>
 </section>
 <section class="container faq-wrap" id="faq">
   <div class="faq-groups">
-    <div class="faq-group" data-g="Buying and downloads"><h2>Buying and downloads</h2>
-      <details><summary>How do the live previews work?</summary><p>Each preview is the real project running inside a sandboxed frame on our site. You can click, scroll and resize it. It cannot read your data or reach other pages.</p></details>
-      <details><summary>Is paid checkout available?</summary><p>Paid checkout is unavailable in preview mode. You can still browse projects, open available previews and inspect source-code samples.</p></details>
-      <details><summary>How do free items work?</summary><p>Press <b>Get free code</b> on any free item. You only need a confirmed account. It is added to your library and you can download it straight away.</p></details>
-      <details><summary>Where do I find my downloads?</summary><p>Everything you own is under <a href="/dashboard/library">My library</a>. Download links are created fresh each time and expire after a few minutes, so just press Download again if one stops working.</p></details>
+    <div class="faq-group" data-g="Browsing and previews">
+      <h2>Browsing and previews</h2>
+      <details><summary>Can I browse without an account?</summary><p>Yes. Public project listings and item details can be viewed without signing in. You need an account to claim a free item, save items, submit a review or download source files.</p></details>
+      <details><summary>Does every project have a live preview?</summary><p>No. Some listings include an interactive preview. Others show a cover image or other preview material only. Check the item page to see what is actually provided.</p></details>
+      <details><summary>How do live previews work?</summary><p>When available, a live preview opens inside a restricted frame on the Site. It is provided for evaluation and may not include every dependency or production setting. Do not enter passwords, card details, private messages or confidential information into a preview.</p></details>
+      <details><summary>What should I check before choosing an item?</summary><p>Read the full description, category, technical stack, included files, preview type, price and licence. Check whether the project needs a particular framework, service, API key or software version before using it.</p></details>
     </div>
-    <div class="faq-group" data-g="Licenses"><h2>Licenses</h2>
-      <details><summary>What can I do with the code?</summary><p>That depends on the licence shown on the item. Standard is for your own and client projects, Extended is for products you sell, and Open (MIT) allows use, modification and redistribution with the original copyright and licence notice included. See the <a href="/license">licence page</a> for the full list.</p></details>
+
+    <div class="faq-group" data-g="Accounts and sign-in">
+      <h2>Accounts and sign-in</h2>
+      <details><summary>How do I create an account?</summary><p>Open Create account, enter your name and email address, choose a password and follow the verification instructions sent to your email. Use only the sign-in options displayed on the page; Google sign-in is available only when the Operator has enabled it.</p></details>
+      <details><summary>Why do I need to verify my email?</summary><p>Email verification helps confirm that you can receive account messages. A verified email is required before you can claim free items, submit reviews or download source files.</p></details>
+      <details><summary>I did not receive the verification email. What should I do?</summary><p>Check your spam or junk folder and make sure the email address is correct. Verification codes expire after 10 minutes. The page allows you to request another code after the resend cooldown shown there.</p></details>
+      <details><summary>I forgot my password. How do I reset it?</summary><p>Choose Forgot password on the login page, enter your account email and follow the reset instructions. Reset codes expire after 10 minutes. Completing a password reset signs your account out of other active sessions.</p></details>
     </div>
-    <div class="faq-group" data-g="Your account"><h2>Your account</h2>
-      <details><summary>The confirmation code did not arrive</summary><p>Check spam first. Codes are valid for 10 minutes and you can ask for a new one after 60 seconds on the confirm page. Make sure the email address was typed correctly.</p></details>
-      <details><summary>I forgot my password</summary><p>Use <a href="/forgot-password">Forgot password</a>. We send a 6 digit code, then you choose a new password. This signs you out of other devices.</p></details>
-      <details><summary>How do I delete my account?</summary><p>Go to <a href="/dashboard/settings">Settings</a> and press Delete my account. Your library and saved items are removed for good. Receipts required for accounting are kept without your personal details.</p></details>
+
+    <div class="faq-group" data-g="Free items and downloads">
+      <h2>Free items and downloads</h2>
+      <details><summary>How do I claim a free item?</summary><p>Open an item marked Free, sign in and verify your email, then choose Get free code. When the claim succeeds, the item is added to your library. Free items still have a licence; read it before reusing or sharing the code.</p></details>
+      <details><summary>Where do I find my items?</summary><p>Open Dashboard and choose My library. The library lists items that have been successfully claimed or purchased on your account. A read-only demo account may show sample catalogue items rather than items you actually own.</p></details>
+      <details><summary>How do I download the source files?</summary><p>Open My library, find the item and choose Download. You must be signed in, have a verified email and have access to that item. Downloads are provided as ZIP files.</p></details>
+      <details><summary>My download link expired. What should I do?</summary><p>Download links are temporary and currently expire after about 60 seconds. Return to My library and request the download again. You do not need to buy or claim the item a second time while your access remains active.</p></details>
+      <details><summary>The ZIP will not open or a file is missing. What should I do?</summary><p>Try downloading the ZIP again and open it with an archive utility that supports ZIP files. If the problem continues, contact support with the item name, your order number if you have one, and a brief description of the issue. Do not send passwords, verification codes or private payment details.</p></details>
     </div>
-    <div id="faq-none" class="state" hidden><h3>No answer matches that</h3><p>Try fewer words or a different search term.</p></div>
+
+    <div class="faq-group" data-g="Paid items and payments">
+      <h2>Paid items and payments</h2>
+      <details><summary>Can I buy paid projects right now?</summary><p>Real paid checkout is not enabled in the supplied production release. The code currently includes a mock payment flow for development and testing only. A test transaction does not move real money. Do not enter a real card into a test page. These instructions will be updated when a live payment provider has been connected and tested.</p></details>
+      <details><summary>What happens when live checkout becomes available?</summary><p>The checkout page will show the item, licence, total, currency and payment method before you confirm. Review those details carefully. After the provider confirms a real payment, the item should appear in your library and an order record should appear under Purchases.</p></details>
+      <details><summary>Where can I check an order?</summary><p>When live purchases are enabled, open Dashboard and choose Purchases to view order status and available receipts. A pending order is not the same as a confirmed payment. If a paid order is missing from your library, contact support with the order number shown on the checkout page.</p></details>
+      <details><summary>What is the refund policy?</summary><p>Refunds and cancellations depend on the facts of the order and the consumer rights that apply under law. If live checkout is enabled and you have a problem with a purchase, contact the Operator using the support details shown on the Site. Nothing in this help page removes rights that cannot lawfully be excluded.</p></details>
+    </div>
+
+    <div class="faq-group" data-g="Demo, settings and privacy">
+      <h2>Demo, settings and privacy</h2>
+      <details><summary>What is the read-only demo?</summary><p>If an Explore demo account option is displayed, it opens a shared, read-only preview account. Demo access may expire after one hour. It cannot make purchases, download source files, save items, submit reviews or change account data. Demo items are examples, not items owned by you.</p></details>
+      <details><summary>How do I change my name or password?</summary><p>Sign in and open Dashboard → Settings. You can update your display name and change your password there. Changing your password signs out other active sessions.</p></details>
+      <details><summary>How do I delete my account?</summary><p>Open Dashboard → Settings and use Delete account. The action is permanent for your local account and active access. Some historic order details, review display names, download-security records or information held by an external sign-in provider may remain where retention is required or has not yet been removed. Read the Privacy Policy before submitting a deletion request.</p></details>
+      <details><summary>Where can I read about privacy and licences?</summary><p>Read the <a href="/privacy">Privacy Policy</a> to understand personal-data processing and your rights. Read the <a href="/license">Licences</a> page and the licence included with the item before using or redistributing its code.</p></details>
+    </div>
+
+    <div id="faq-none" class="state" hidden>
+      <h3>No matching help topic</h3>
+      <p>Try a shorter search or contact the Operator using the support details shown on the Site.</p>
+    </div>
   </div>
-  <aside class="card help-contact"><h2 style="font-size:24px">Need more help?</h2><p>Include the page or order number when you contact support.</p><a class="btn btn-primary btn-block" id="mail" href="mailto:support@example.com">Email support</a><p class="small muted" id="mail-note"></p></aside>
+  <aside class="card help-contact">
+    <h2 style="font-size:24px">Still need help?</h2>
+    <p>Use the support email configured by the Site owner. Include the item name or order number and explain what happened. Never include your password, verification code or full payment-card details.</p>
+    <a class="btn btn-primary btn-block" id="mail" aria-disabled="true">Email support</a>
+    <p class="small muted" id="mail-note">The support email will be available here when the Site owner configures it.</p>
+  </aside>
 </section>

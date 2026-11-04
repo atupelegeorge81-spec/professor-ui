@@ -1,13 +1,13 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-copy1';
-import { api as pageApi } from '../lib/api.js?v=20261104-copy1';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, catLabel, cfg, setBusy } from '../lib/dom.js?v=20261104-copy1';
-import { icon } from '../lib/icons.js?v=20261104-copy1';
-import { previewHTML } from '../lib/preview.js?v=20261104-copy1';
-import { assetCard } from '../lib/cards.js?v=20261104-copy1';
-import { barChart } from '../lib/charts.js?v=20261104-copy1';
-import { toast as pageToast, confirmDialog, emptyState, errorState, statusPill, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261104-copy1';
-import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-copy1';
-import { retireDialog } from '../lib/motion.js?v=20261104-copy1';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-support1';
+import { api as pageApi } from '../lib/api.js?v=20261104-support1';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, catLabel, cfg, setBusy } from '../lib/dom.js?v=20261104-support1';
+import { icon } from '../lib/icons.js?v=20261104-support1';
+import { previewHTML } from '../lib/preview.js?v=20261104-support1';
+import { assetCard } from '../lib/cards.js?v=20261104-support1';
+import { barChart } from '../lib/charts.js?v=20261104-support1';
+import { toast as pageToast, confirmDialog, emptyState, errorState, statusPill, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261104-support1';
+import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-support1';
+import { retireDialog } from '../lib/motion.js?v=20261104-support1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -26,7 +26,7 @@ const fail = (e, retry) => { root.insertAdjacentHTML('beforeend', `<div style="m
 
 async function download(slug, btn) {
   btn?.setAttribute('aria-busy', 'true');
-  try { const r = await api.get(`/api/assets/${encodeURIComponent(slug)}/download-url`); const u = new URL(r.url, location.origin); location.href = u.pathname.startsWith('/storage/signed/') ? u.pathname : u.href; toast('Your download is starting'); }
+  try { const r = await api.get(`/api/assets/${encodeURIComponent(slug)}/download-url`); const u = new URL(r.url, location.origin); location.href = u.pathname.startsWith('/storage/signed/') ? u.pathname : u.href; toast('Downloading'); }
   catch (e) { toast(e.message, 'bad'); } finally { btn?.removeAttribute('aria-busy'); }
 }
 on(document, 'click', '[data-dl]', (e, b) => download(b.dataset.dl, b));

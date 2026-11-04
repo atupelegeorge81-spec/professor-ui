@@ -5,6 +5,12 @@ const { createApp } = require('./app');
   const app = createApp();
   await app.init();
   try {
+    const support = await require('./services/support').ensureSupportEmail(app);
+    if (support.changed) console.log('  support email configured');
+  } catch (e) {
+    console.error(`  support email setup failed: ${e.message}`);
+  }
+  try {
     const copySync = await require('../seed/sync-copy').syncSeedCopy(app);
     if (copySync.updated.length) console.log(`  sample copy updated: ${copySync.updated.join(', ')}`);
   } catch (e) {

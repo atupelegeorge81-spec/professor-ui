@@ -1,11 +1,11 @@
-import { boot as pageBoot, getUser } from '../lib/boot.js?v=20261104-copy1';
-import { api as pageApi } from '../lib/api.js?v=20261104-copy1';
-import { $ as page$, esc, money, cfg, catLabel, setBusy } from '../lib/dom.js?v=20261104-copy1';
-import { icon } from '../lib/icons.js?v=20261104-copy1';
-import { previewHTML } from '../lib/preview.js?v=20261104-copy1';
-import { emptyState, errorState } from '../lib/ui.js?v=20261104-copy1';
-import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-copy1';
-import { fx as pageFx } from '../lib/boot.js?v=20261104-copy1';
+import { boot as pageBoot, getUser } from '../lib/boot.js?v=20261104-support1';
+import { api as pageApi } from '../lib/api.js?v=20261104-support1';
+import { $ as page$, esc, money, cfg, catLabel, setBusy } from '../lib/dom.js?v=20261104-support1';
+import { icon } from '../lib/icons.js?v=20261104-support1';
+import { previewHTML } from '../lib/preview.js?v=20261104-support1';
+import { emptyState, errorState } from '../lib/ui.js?v=20261104-support1';
+import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-support1';
+import { fx as pageFx } from '../lib/boot.js?v=20261104-support1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -57,18 +57,18 @@ function render(D, co) {
           <div class="field"><label for="cv">CVC</label><input class="input" id="cv" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></div>
         </div>
         <button class="btn btn-primary btn-lg btn-block" type="submit">Pay ${esc(money(o.amount))}</button>
-        <p class="small muted center row" style="justify-content:center;gap:8px">${icon('lock')}Card details go straight to the payment provider. We never store them.</p>
+        <p class="small muted center row" style="justify-content:center;gap:8px">${icon('lock')}${cfg.paymentTest ? 'Test card details are validated by the test checkout. Do not use a real card.' : 'Card details go straight to the payment provider. We never store them.'}</p>
       </form>
       <aside class="card co-sum" aria-label="Order summary">
         <div class="co-pv">${previewHTML(a, { ratio: '16/10' })}</div>
         <div><h2 class="h-card">${esc(a.title)}</h2><p class="small muted" style="margin-top:4px">${esc(catLabel(a.category))} · by ${esc(a.author || cfg.storeName)}</p></div>
         <dl class="kv">
-          <div><dt>License</dt><dd>${esc(D.license ? D.license.label : 'Standard')}</dd></div>
+          <div><dt>Licence</dt><dd>${esc(D.license ? D.license.label : 'Standard')}</dd></div>
           <div><dt>Delivery</dt><dd>Instant ZIP download</dd></div>
           <div><dt>Order</dt><dd class="mono">${esc(o.number)}</dd></div>
         </dl>
         <div class="co-total"><span>Total</span><b>${esc(money(o.amount))}</b></div>
-        <ul class="list-check small"><li>${icon('check')}<span>Lifetime access in your library</span></li><li>${icon('check')}<span>Full refund if the code does not match the preview</span></li></ul>
+        <ul class="list-check small"><li>${icon('check')}<span>Download again from your library</span></li><li>${icon('check')}<span>Receipt available in Purchases</span></li></ul>
       </aside>
     </div>`;
   fx(root);

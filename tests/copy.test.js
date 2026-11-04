@@ -23,6 +23,8 @@ test('homepage and footer describe available previews, source samples and downlo
     'Find a starting point for your next build',
     'Create a free account and keep your projects in one library.',
     'Real source code, ready to <span class="hl">ship</span>.',
+    'Readable source files',
+    'Licence options',
     'See the code before you buy it',
     'Click through the working project right on the page. No screenshots.',
     'Plain HTML, CSS and JavaScript or the framework named on the page. No obfuscation.',
@@ -42,6 +44,10 @@ test('homepage and footer describe available previews, source samples and downlo
   const footer = read('web/layouts/_footer.html');
   assert.ok(footer.includes('Browse portfolios, websites, dashboards and UI components. Open project previews and compare the included source files before you buy.'));
   assert.ok(!footer.includes('Source code from developers, for developers.'));
+  assert.ok(footer.includes('href="/license">Licence</a>'));
+  const homeScript = read('web/assets/js/pages/home.js');
+  includesAll(homeScript, ['Free projects', 'Items in libraries']);
+  excludesAll(homeScript, ['Free to start', 'Copies owned']);
 });
 
 test('preview and auth copy follows current flags while preserving the demo component', () => {
@@ -69,30 +75,33 @@ test('preview and auth copy follows current flags while preserving the demo comp
   excludesAll(auth, ['Preview it, then own it', 'Every project has a live preview you can click through']);
 });
 
-test('Help reflects paid checkout availability and removes unsupported support and payment promises', () => {
+test('Help reflects paid checkout, demo and mock-payment behavior with a configurable support contact', () => {
   const help = read('web/pages/help.html');
   includesAll(help, [
-    'Find answers about project previews, downloads and your account.',
-    'Is paid checkout available?',
-    'Paid checkout is unavailable in preview mode. You can still browse projects, open available previews and inspect source-code samples.',
-    'How do free items work?',
-    'You only need a confirmed account.',
-    'The confirmation code did not arrive',
-    'I forgot my password',
-    'Include the page or order number when you contact support.',
-    'Try fewer words or a different search term.',
+    'Browse projects, check what each item includes, and access source files from your library.',
+    'Can I buy paid projects right now?',
+    'Real paid checkout is not enabled in the supplied production release.',
+    'What is the read-only demo?',
+    'Demo access may expire after one hour.',
+    'How do I claim a free item?',
+    'sign in and verify your email',
+    'I did not receive the verification email. What should I do?',
+    'I forgot my password. How do I reset it?',
+    'Include the item name or order number and explain what happened.',
   ]);
   excludesAll(help, [
     'a person will reply',
     'We reply within one working day',
-    'then pay by card',
     'I paid but the item is not in my library',
     'Can I get a refund?',
-    'Do you store my card?',
-    'Refunds go back to the original card',
   ]);
   const staticPage = read('web/assets/js/pages/static.js');
-  assert.ok(staticPage.includes('Email support is not available yet. Please check back later.'));
+  includesAll(staticPage, [
+    "mail.removeAttribute('aria-disabled')",
+    "mail.classList.add('btn-primary')",
+    'note.textContent = cfg.supportEmail',
+    'Email support is not available yet. Please check back later.',
+  ]);
   assert.ok(!staticPage.includes('The store owner has not set a support email yet.'));
 });
 
@@ -105,8 +114,14 @@ test('asset and Explore states use factual checkout, source-sample and empty-sta
     'Get this free project to download the full source code.',
     'lines are shown in this preview.',
     'Purchases, claiming and downloads are disabled in demo.',
+    'One-time payment.',
+    '>Review <span class="small muted">(optional)</span>',
+    'What did you use it for?',
+    "toast('Review saved')",
+    "toast('Downloading')",
+    '} licence: ${esc(D.license',
   ]);
-  excludesAll(asset, ['Payments coming soon', 'Checkout is not available in this preview.', 'unlock all the code', 'You are seeing the first']);
+  excludesAll(asset, ['Payments coming soon', 'Checkout is not available in this preview.', 'unlock all the code', 'You are seeing the first', 'One payment. No subscription.', 'Thanks, your review is saved', 'Your download is starting']);
 
   const explore = read('web/assets/js/pages/explore.js');
   includesAll(explore, [
@@ -116,6 +131,8 @@ test('asset and Explore states use factual checkout, source-sample and empty-sta
     'Browse all projects to see what is available.',
   ]);
   excludesAll(explore, ['No items match that', 'New projects are added regularly. Check back soon.']);
+  assert.ok(read('web/pages/explore.html').includes('Search the catalogue by name, tag or technology.'));
+  assert.ok(read('web/layouts/_header.html').includes('href="/c/ui-components">UI components</a>'));
 });
 
 test('member and admin subtitles identify their content while demo wording stays unchanged', () => {
@@ -165,8 +182,49 @@ test('category and licence descriptions use precise wording without adding a tea
   ]);
   excludesAll(licence, ['the question is how far that goes', 'do what you want', 'team of five', 'ask us for a team license', 'Contact the store before buying']);
 
+  includesAll(licence, ['title: Licences', 'Licences in plain words', 'The licence covers']);
+  excludesAll(licence, ['title: Licenses', 'Licenses in plain words']);
+
   const terms = read('web/pages/terms.html');
-  assert.ok(terms.includes('Short version: be honest, respect the license, and we will do the same.'), 'Terms wording is reserved for separate legal review');
+  includesAll(terms, [
+    'Terms of Use',
+    'atupelegeorge81@gmail.com',
+    '[FULL LEGAL NAME OF THE OPERATOR]',
+    'the supplied release contains a mock payment adapter, not a live payment-provider integration.',
+    'Draft for review · Updated 4 November 2026 · Not ready to publish until the bracketed details below are completed',
+  ]);
+  excludesAll(terms, ['[OFFICIAL SUPPORT EMAIL]', 'Short version: be honest, respect the license']);
+
+  const privacy = read('web/pages/privacy.html');
+  includesAll(privacy, [
+    'Privacy Policy',
+    'atupelegeorge81@gmail.com',
+    'Firebase Authentication or Google',
+    'mock payment adapter for development and testing',
+    'password hash rather than a readable password',
+    '[INSERT APPROVED PERIOD AND LEGAL REASON]',
+    'Draft for review · Updated 4 November 2026 · Do not publish until the bracketed details are completed',
+  ]);
+  excludesAll(privacy, ['[PRIVACY CONTACT EMAIL]']);
+});
+
+test('concise auth, checkout and success copy does not introduce unsupported payment promises', () => {
+  includesAll(read('web/assets/js/pages/login.js'), ["title: 'Log in', sub: ''"]);
+  includesAll(read('web/pages/signup.html'), ['<div class="hint">At least 8 characters.</div>']);
+  includesAll(read('web/assets/js/pages/reset-password.js'), ["title: 'Reset password', sub: 'Choose a new password.'"]);
+  includesAll(read('web/assets/js/pages/verify-email.js'), ['Session expired. Sign up or log in again.']);
+
+  const checkout = read('web/assets/js/pages/checkout.js');
+  includesAll(checkout, [
+    'Download again from your library',
+    'Receipt available in Purchases',
+    'Test card details are validated by the test checkout. Do not use a real card.',
+    '<dt>Licence</dt>',
+  ]);
+  excludesAll(checkout, ['Lifetime access in your library', 'Full refund if the code does not match the preview']);
+  const success = read('web/assets/js/pages/success.js');
+  includesAll(success, ["'Payment received.'", 'Receipt saved in Purchases. Your code is in My library.', "toast('Downloading')"]);
+  excludesAll(success, ['Payment received. It is yours.', 'Your download is starting']);
 });
 
 test('sample previews use concrete copy and label example metrics without changing section 9.5 samples', () => {
@@ -182,9 +240,25 @@ test('sample previews use concrete copy and label example metrics without changi
   excludesAll(launchpad, ['Ship your product', 'Safe by default', 'Plays well', 'Fast everywhere']);
   assert.ok(read('seed/assets/launchpad-landing/style.css').includes('.sample-label'));
 
-  assert.ok(read('seed/assets/aurora-folio/index.html').includes('Full-stack developer in Dar es Salaam. Recent projects include a payments dashboard, a learning portal and a travel map.'));
-  assert.ok(read('seed/assets/magnetic-cursor/index.html').includes('Move your pointer over each button to see the magnetic hover effect.'));
+  const aurora = read('seed/assets/aurora-folio/index.html');
+  includesAll(aurora, [
+    'Full-stack developer in Dar es Salaam. Recent projects include a payments dashboard, a learning portal and a travel map.',
+    'Sample portfolio',
+    '<h1>Nia Kimaro builds web apps.</h1>',
+    'A classroom tool for lessons and assignments.',
+  ]);
+  excludesAll(aurora, ['Open for freelance work', 'builds fast, friendly web apps', 'teachers actually like']);
+
+  const magnetic = read('seed/assets/magnetic-cursor/index.html');
+  includesAll(magnetic, ['Move your pointer over each button to see the magnetic hover effect.', '<h1>Magnetic buttons</h1>']);
+  excludesAll(magnetic, ['<h1>Move closer.</h1>']);
   assert.ok(read('seed/assets/devtool-docs/index.html').includes('Install Pulse in a Node.js project and follow the setup example.'));
   assert.ok(read('seed/assets/auth-forms/index.html').includes('Done. This is a demo, nothing was sent.'));
-  assert.ok(read('seed/assets/scroll-reveal/index.html').includes('Elements appear as they enter the screen.'));
+
+  const scroll = read('seed/assets/scroll-reveal/index.html');
+  includesAll(scroll, ['Elements appear as they enter the screen.', 'data-count="12400"', 'data-count="320"', '% happy']);
+  includesAll(read('seed/assets/pricing-toggle/index.html'), ['<h1>Pricing plans</h1>', 'Compare monthly and yearly billing.']);
+  const terminal = read('seed/assets/terminal-folio/script.js');
+  includesAll(terminal, ['Currently: building a payments dashboard.', 'sample contact information']);
+  excludesAll(terminal, ['making payments feel simple', 'replies within a day']);
 });

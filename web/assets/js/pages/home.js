@@ -1,11 +1,11 @@
-import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261104-copy1';
-import { api as pageApi } from '../lib/api.js?v=20261104-copy1';
-import { $ as page$, esc, num, cfg } from '../lib/dom.js?v=20261104-copy1';
-import { icon } from '../lib/icons.js?v=20261104-copy1';
-import { mascot } from '../lib/mascot.js?v=20261104-copy1';
-import { previewHTML } from '../lib/preview.js?v=20261104-copy1';
-import { assetCard, categoryCard } from '../lib/cards.js?v=20261104-copy1';
-import { skeletonCards, errorState } from '../lib/ui.js?v=20261104-copy1';
+import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261104-support1';
+import { api as pageApi } from '../lib/api.js?v=20261104-support1';
+import { $ as page$, esc, num, cfg } from '../lib/dom.js?v=20261104-support1';
+import { icon } from '../lib/icons.js?v=20261104-support1';
+import { mascot } from '../lib/mascot.js?v=20261104-support1';
+import { previewHTML } from '../lib/preview.js?v=20261104-support1';
+import { assetCard, categoryCard } from '../lib/cards.js?v=20261104-support1';
+import { skeletonCards, errorState } from '../lib/ui.js?v=20261104-support1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -27,7 +27,7 @@ async function load() {
 
     // hero: big live preview inside a frame
     if (hero) $('#hero-frame').innerHTML = `<div class="frame-bar"><i></i><i></i><i></i><span>${esc(hero.title)}</span></div>${previewHTML(hero, { live: false, ratio: '16/10' })}`;
-    $('#hero-stats').innerHTML = `<div><dt>Projects</dt><dd data-count="${facets.total}">0</dd></div><div><dt>Free to start</dt><dd data-count="${facets.freeCount}">0</dd></div><div><dt>Copies owned</dt><dd data-count="${all.items.reduce((a, x) => a + x.owners, 0)}">0</dd></div>`;
+    $('#hero-stats').innerHTML = `<div><dt>Projects</dt><dd data-count="${facets.total}">0</dd></div><div><dt>Free projects</dt><dd data-count="${facets.freeCount}">0</dd></div><div><dt>Items in libraries</dt><dd data-count="${all.items.reduce((a, x) => a + x.owners, 0)}">0</dd></div>`;
 
     // categories: 3 + 2 layout, each with a sample live preview
     const by = {}; items.forEach((a) => { (by[a.category] = by[a.category] || []).push(a); });

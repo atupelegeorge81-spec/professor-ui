@@ -1,9 +1,9 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261104-copy1';
-import { api as pageApi } from '../lib/api.js?v=20261104-copy1';
-import { $ as page$, esc, money, dateTime, cfg } from '../lib/dom.js?v=20261104-copy1';
-import { icon } from '../lib/icons.js?v=20261104-copy1';
-import { mascot } from '../lib/mascot.js?v=20261104-copy1';
-import { errorState, toast as pageToast } from '../lib/ui.js?v=20261104-copy1';
+import { boot as pageBoot } from '../lib/boot.js?v=20261104-support1';
+import { api as pageApi } from '../lib/api.js?v=20261104-support1';
+import { $ as page$, esc, money, dateTime, cfg } from '../lib/dom.js?v=20261104-support1';
+import { icon } from '../lib/icons.js?v=20261104-support1';
+import { mascot } from '../lib/mascot.js?v=20261104-support1';
+import { errorState, toast as pageToast } from '../lib/ui.js?v=20261104-support1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -29,7 +29,7 @@ async function load() {
 function view(o, k) {
   scope.title(`${k === 'ok' ? 'Payment received' : 'Order'} · ${cfg.storeName}`);
   const head = {
-    ok: ['Payment received. It is yours.', `Thank you. A receipt is saved under Purchases and the code is in your library.`, 'sparkle'],
+    ok: ['Payment received.', `Receipt saved in Purchases. Your code is in My library.`, 'sparkle'],
     wait: ['Confirming your payment', 'This usually takes a few seconds. You can leave this page open.', 'think'],
     fail: ['The payment did not go through', o.failureReason ? `${o.failureReason} No money was taken.` : 'No money was taken.', 'sad'],
     refunded: ['This order was refunded', 'The item has been removed from your library.', 'sad'],
@@ -42,7 +42,7 @@ function view(o, k) {
   </section>`;
   $('#dl')?.addEventListener('click', async (e) => {
     const b = e.currentTarget; b.setAttribute('aria-busy', 'true');
-    try { const r = await api.get(`/api/assets/${encodeURIComponent(o.assetSlug)}/download-url`); const u = new URL(r.url, location.origin); location.href = u.pathname.startsWith('/storage/signed/') ? u.pathname : u.href; toast('Your download is starting'); }
+    try { const r = await api.get(`/api/assets/${encodeURIComponent(o.assetSlug)}/download-url`); const u = new URL(r.url, location.origin); location.href = u.pathname.startsWith('/storage/signed/') ? u.pathname : u.href; toast('Downloading'); }
     catch (err) { toast(err.message, 'bad'); } finally { b.removeAttribute('aria-busy'); }
   });
 }

@@ -1,8 +1,8 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261104-copy1';
-import { api as pageApi } from '../lib/api.js?v=20261104-copy1';
-import { $ as page$, params, setBusy, safeNext } from '../lib/dom.js?v=20261104-copy1';
-import { head, demoButton, googleButton, showError, fieldError, emailOk, sidePanel } from '../lib/auth-ui.js?v=20261104-copy1';
-import { signInEmail, firebaseEnabled, firebaseError, missingFirebaseUser } from '../lib/firebase-flow.js?v=20261104-copy1';
+import { boot as pageBoot } from '../lib/boot.js?v=20261104-support1';
+import { api as pageApi } from '../lib/api.js?v=20261104-support1';
+import { $ as page$, params, setBusy, safeNext } from '../lib/dom.js?v=20261104-support1';
+import { head, demoButton, googleButton, showError, fieldError, emailOk, sidePanel } from '../lib/auth-ui.js?v=20261104-support1';
+import { signInEmail, firebaseEnabled, firebaseError, missingFirebaseUser } from '../lib/firebase-flow.js?v=20261104-support1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -14,7 +14,7 @@ export function mount(scope) {
 const p = params(); const next = safeNext(p.next);
 head($('#head'), /^\/admin(?:\/|$)/.test(next)
   ? { title: 'Admin sign in', sub: 'Use your administrator email and password to open the admin dashboard.' }
-  : { title: 'Welcome back', sub: 'Log in to open your library and downloads.' });
+  : { title: 'Log in', sub: '' });
 demoButton($('#demo-slot')); googleButton($('#google-slot'), next); sidePanel($('#side'));
 $('#to-signup').href = `/signup?next=${encodeURIComponent(next)}`;
 if (p.error) showError($('#f'), p.error);

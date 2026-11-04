@@ -1,9 +1,9 @@
 const screen = document.getElementById('screen');
 const OUT = {
-  about: ['<span class="k">Baraka Mwakyusa</span> · full stack developer', 'I build APIs, dashboards and small tools.', 'Currently: making payments feel simple.'],
+  about: ['<span class="k">Baraka Mwakyusa</span> · full stack developer', 'I build APIs, dashboards and small tools.', 'Currently: building a payments dashboard.'],
   projects: ['1. <span class="k">pesa-sync</span>   mobile money reconciliation', '2. <span class="k">duka-pos</span>    offline-first point of sale', '3. <span class="k">safari-api</span>  public data for park trails'],
   stack: ['<span class="k">languages</span>  JavaScript, TypeScript, Go, SQL', '<span class="k">frontend</span>   React, Svelte, Tailwind', '<span class="k">backend</span>    Node, Postgres, Redis, Docker'],
-  contact: ['email   <span class="k">baraka@example.dev</span>', 'github  <span class="k">github.com/baraka</span>', '<span class="d">replies within a day</span>'],
+  contact: ['email   <span class="k">baraka@example.dev</span>', 'github  <span class="k">github.com/baraka</span>', '<span class="d">sample contact information</span>'],
 };
 let busy = false;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
