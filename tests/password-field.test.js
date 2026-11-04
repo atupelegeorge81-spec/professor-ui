@@ -40,6 +40,13 @@ test('static and dynamically inserted password fields share one scoped enhancer'
   assert.match(admin, /data-password-toggle-label="webhook secret"/);
 });
 
+test('forgot password link has the same underline treatment as auth switch links', () => {
+  const login = read('web/pages/login.html');
+  const css = read('web/assets/css/base.css');
+  assert.match(login, /href="\/forgot-password" style="color:var\(--accent\);text-decoration:underline;text-underline-offset:3px">Forgot password\?<\/a>/);
+  assert.match(css, /p a, \.prose a \{[^}]*text-decoration: underline; text-underline-offset: 3px;/);
+});
+
 test('toggle has a 44px mobile target, input clearance and visible keyboard focus', () => {
   const css = read('web/assets/css/base.css');
   assert.match(css, /\.password-field > \.input \{ padding-right: 58px; \}/);
