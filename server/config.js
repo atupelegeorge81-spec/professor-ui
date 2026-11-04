@@ -97,6 +97,9 @@ function build(overrides = {}) {
       apiKey: env.FIREBASE_API_KEY || '', authDomain: env.FIREBASE_AUTH_DOMAIN || '',
       projectId: env.FIREBASE_PROJECT_ID || '', appId: env.FIREBASE_APP_ID || '',
       storageBucket: env.FIREBASE_STORAGE_BUCKET || '', messagingSenderId: env.FIREBASE_MESSAGING_SENDER_ID || '',
+      // When authDomain is the website's own host (recommended), /__/auth/** is proxied to the upstream Firebase hosting domain.
+      proxyAuth: !!env.FIREBASE_AUTH_DOMAIN && !/(^|\.)(firebaseapp\.com|web\.app)$/i.test(env.FIREBASE_AUTH_DOMAIN),
+      upstream: env.FIREBASE_AUTH_PROXY_UPSTREAM || `https://${env.FIREBASE_PROJECT_ID || ''}.firebaseapp.com`,
       certUrl: env.FIREBASE_CERT_URL || 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com',
     },
     payment: {

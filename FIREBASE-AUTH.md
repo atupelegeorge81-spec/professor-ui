@@ -32,6 +32,26 @@ The web API key is public browser configuration, not an admin credential. No Fir
 - Roles and password hashes are never overwritten during Firebase/Google linking. Verified Google users are not asked to verify the same email again.
 - Legacy email/password login remains available for accounts created before Firebase.
 
+## Google sign-in says "cancelled" and no account is created
+
+Symptom: the Google window opens, you pick an account, press **Continue**, the window closes and the login page shows "Google sign-in was cancelled" (Firebase error `auth/popup-closed-by-user`). Nothing reaches `/api/auth/firebase`, so no account or session is created.
+
+Cause: `FIREBASE_AUTH_DOMAIN` was `<project>.firebaseapp.com` while the website runs on another domain. The Google popup hands its result back through a hidden iframe and a handler page on `authDomain`. Chrome (especially on Android), Safari and Firefox partition or block the storage those pages share with the website, so the result never arrives and Firebase assumes the user closed the window. Email/password is not affected, which is why verification emails work.
+
+Fix (Firebase's documented option for sites hosted outside Firebase): serve those helper pages from the website's own domain. The server now forwards `/__/auth/**` and `/__/firebase/**` to `https://<FIREBASE_PROJECT_ID>.firebaseapp.com` (code: `server/services/firebase-proxy.js`). It switches on by itself when `FIREBASE_AUTH_DOMAIN` is not a `firebaseapp.com`/`web.app` host.
+
+Steps:
+
+1. Set `FIREBASE_AUTH_DOMAIN` to the exact host people use, for example `professor-ui-professorcj-673fff41.apps.mistral.run` (no `https://`). Keep the other Firebase values. Redeploy.
+2. Google Cloud Console → APIs & Services → Credentials → the OAuth client used by Firebase (Firebase Console → Authentication → Sign-in method → Google → Web SDK configuration shows its client ID; it is usually named "Web client (auto created by Google Service)"). Add:
+   - Authorized JavaScript origin: `https://<your-host>`
+   - Authorized redirect URI: `https://<your-host>/__/auth/handler`
+   Keep the existing `firebaseapp.com` entries. Changes can take a few minutes to apply.
+3. Firebase Console → Authentication → Settings → Authorized domains must contain `<your-host>` (already required above).
+4. Check: open `https://<your-host>/__/auth/handler` in a browser. A Firebase page (a blank page or short message) means the proxy works. A Professor UI 404 means `FIREBASE_AUTH_DOMAIN` was not changed or the service was not redeployed.
+
+Use the same host in step 1 to 3 every time the website moves to a new or custom domain.
+
 ## Rebuilding the browser bundle
 
 The generated browser bundle is committed so Koyeb does not need a special build command. After editing `client/firebase-auth.js`, run:

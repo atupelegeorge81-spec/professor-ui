@@ -147,3 +147,35 @@ describe('Google browser flow regression', () => {
     assert.match(flow, /providerId === 'google\.com'/);
   });
 });
+
+describe('Firebase helper pages are served from the website\'s own domain (fixes "Google sign-in was cancelled")', () => {
+  let upstream; let seen;
+  const env = (extra = {}) => ({ FIREBASE_API_KEY: 'k', FIREBASE_PROJECT_ID: 'professorui', FIREBASE_APP_ID: 'a', FIREBASE_AUTH_DOMAIN: 'shop.example.com', FIREBASE_AUTH_PROXY_UPSTREAM: `http://127.0.0.1:${upstream.address().port}`, ...extra });
+  before(async () => {
+    upstream = http.createServer((req, res) => {
+      seen = { url: req.url, host: req.headers.host, cookie: req.headers.cookie };
+      res.writeHead(200, { 'content-type': 'text/html', 'x-from': 'firebase', 'set-cookie': 'leak=1' }); res.end('<html>handler</html>');
+    });
+    await new Promise((resolve) => upstream.listen(0, '127.0.0.1', resolve));
+  });
+  after(() => new Promise((resolve) => upstream.close(resolve)));
+
+  it('forwards /__/auth/* untouched, without our CSP, frame or opener headers, and without cookies', async () => {
+    const app = await makeApp(env());
+    try {
+      const c = app.newClient(); c.jar.pui_sid = 'should-not-leak';
+      const r = await c.get('/__/auth/handler?apiKey=k&mode=signIn');
+      assert.equal(r.status, 200); assert.equal(r.text, '<html>handler</html>'); assert.equal(r.headers.get('x-from'), 'firebase');
+      assert.equal(r.headers.get('content-security-policy'), null); assert.equal(r.headers.get('x-frame-options'), null); assert.equal(r.headers.get('cross-origin-opener-policy'), null);
+      assert.equal(r.headers.get('set-cookie'), null);
+      assert.equal(seen.url, '/__/auth/handler?apiKey=k&mode=signIn'); assert.equal(seen.cookie, undefined);
+      const login = await c.get('/login'); assert.ok(login.headers.get('content-security-policy')); assert.equal(login.headers.get('x-frame-options'), 'DENY');
+      assert.equal((await c.get('/__/other/x')).status, 404);                       // only the three Firebase prefixes
+    } finally { await app.close(); }
+  });
+
+  it('is off when authDomain is the default firebaseapp.com domain', async () => {
+    const app = await makeApp(env({ FIREBASE_AUTH_DOMAIN: 'professorui.firebaseapp.com' }));
+    try { assert.equal((await app.newClient().get('/__/auth/handler')).status, 404); } finally { await app.close(); }
+  });
+});

@@ -40,8 +40,10 @@ function createApp(overrides = {}) {
   const firebaseScript = config.firebase.enabled ? ' https://apis.google.com' : '';
   const CSP = `default-src 'self'; script-src 'self'${firebaseScript}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src 'self'${firebaseOrigin}; connect-src 'self'${firebaseConnect}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`;
 
+  const firebaseProxy = require('./services/firebase-proxy').create({ config });
   async function handle(req, res) {
     const url = new URL(req.url, config.appUrl);
+    if (firebaseProxy.matches(url.pathname)) return firebaseProxy.handle(req, res, url);   // Firebase helper pages: served as-is, outside our CSP/COOP
     const ctx = {
       req, res, url, pathname: url.pathname, method: req.method, query: Object.fromEntries(url.searchParams), params: {}, body: {}, files: [], rawBody: null,
       cookies: cookies.parse(req.headers.cookie), user: null, sessionId: null, sessionToken: null, extraHeaders: {}, config,
