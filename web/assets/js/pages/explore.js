@@ -1,11 +1,11 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-reviews1';
-import { api as pageApi, qs } from '../lib/api.js?v=20261104-reviews1';
-import { $ as page$, $$ as page$$, esc, params, debounce, on as pageOn, cfg } from '../lib/dom.js?v=20261104-reviews1';
-import { assetCard } from '../lib/cards.js?v=20261104-reviews1';
-import { ACC } from '../lib/cards.js?v=20261104-reviews1';
-import { previewHTML } from '../lib/preview.js?v=20261104-reviews1';
-import { skeletonCards, errorState, emptyState } from '../lib/ui.js?v=20261104-reviews1';
-import { scrollBehavior } from '../lib/motion.js?v=20261104-reviews1';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-copy1';
+import { api as pageApi, qs } from '../lib/api.js?v=20261104-copy1';
+import { $ as page$, $$ as page$$, esc, params, debounce, on as pageOn, cfg } from '../lib/dom.js?v=20261104-copy1';
+import { assetCard } from '../lib/cards.js?v=20261104-copy1';
+import { ACC } from '../lib/cards.js?v=20261104-copy1';
+import { previewHTML } from '../lib/preview.js?v=20261104-copy1';
+import { skeletonCards, errorState, emptyState } from '../lib/ui.js?v=20261104-copy1';
+import { scrollBehavior } from '../lib/motion.js?v=20261104-copy1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -48,7 +48,8 @@ async function load() {
     $('#result-count').textContent = r.total ? `${r.total} ${r.total === 1 ? 'item' : 'items'}` : '';
     if (!r.items.length) {
       const filtered = state.q || state.price || state.tag || (!inCat && state.category);
-      $('#results').innerHTML = `<div style="grid-column:1/-1">${emptyState({ title: filtered ? 'No items match that' : 'Nothing here yet', body: filtered ? 'Try a different word, or clear the filters to see everything.' : 'New projects are added regularly. Check back soon.', mood: 'confused', action: filtered ? '<button class="btn btn-primary" data-reset>Clear filters</button>' : '<a class="btn btn-primary" href="/explore">Browse everything</a>' })}</div>`;
+      const emptyCategory = inCat && !filtered;
+      $('#results').innerHTML = `<div style="grid-column:1/-1">${emptyState({ title: emptyCategory ? 'No projects in this category yet' : filtered ? 'No projects found' : 'Nothing here yet', body: emptyCategory ? 'Browse all projects to see what is available.' : filtered ? 'Change your search or clear a filter.' : 'There are no projects available yet.', mood: 'confused', action: filtered ? '<button class="btn btn-primary" data-reset>Clear filters</button>' : '<a class="btn btn-primary" href="/explore">Browse everything</a>' })}</div>`;
       return;
     }
     $('#results').innerHTML = r.items.map((a) => assetCard(a, { saved: saved.has(a.id), owned: owned.has(a.id) })).join('');

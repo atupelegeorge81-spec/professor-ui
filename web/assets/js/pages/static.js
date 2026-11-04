@@ -1,7 +1,7 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261104-reviews1';
-import { $ as page$, $$ as page$$, cfg, esc } from '../lib/dom.js?v=20261104-reviews1';
-import { mascot } from '../lib/mascot.js?v=20261104-reviews1';
-import { finishDisclosure } from '../lib/motion.js?v=20261104-reviews1';
+import { boot as pageBoot } from '../lib/boot.js?v=20261104-copy1';
+import { $ as page$, $$ as page$$, cfg, esc } from '../lib/dom.js?v=20261104-copy1';
+import { mascot } from '../lib/mascot.js?v=20261104-copy1';
+import { finishDisclosure } from '../lib/motion.js?v=20261104-copy1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -22,7 +22,7 @@ if (q) {
     $$('.faq-group').forEach((g) => { g.hidden = !$$('details', g).some((d) => !d.hidden); });
     $('#faq-none').hidden = any;
   });
-  const mail = $('#mail'); if (mail && cfg.supportEmail) { mail.href = `mailto:${cfg.supportEmail}`; } else if (mail) { mail.removeAttribute('href'); mail.setAttribute('aria-disabled', 'true'); mail.classList.remove('btn-primary'); mail.style.opacity = '.6'; mail.style.pointerEvents = 'none'; $('#mail-note').textContent = 'The store owner has not set a support email yet. It is added in Admin, Settings.'; }
+  const mail = $('#mail'); if (mail && cfg.supportEmail) { mail.href = `mailto:${cfg.supportEmail}`; } else if (mail) { mail.removeAttribute('href'); mail.setAttribute('aria-disabled', 'true'); mail.classList.remove('btn-primary'); mail.style.opacity = '.6'; mail.style.pointerEvents = 'none'; $('#mail-note').textContent = 'Email support is not available yet. Please check back later.'; }
 }
 
 const toc = $('.toc');

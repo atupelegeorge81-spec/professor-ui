@@ -1,6 +1,6 @@
 // Bar chart with hover tooltip and a table view (accessible). Single series, one accent colour.
-import { esc } from './dom.js?v=20261104-reviews1';
-import { enter } from './motion.js?v=20261104-reviews1';
+import { esc } from './dom.js?v=20261104-copy1';
+import { enter } from './motion.js?v=20261104-copy1';
 
 export function barChart(el, data, { fmt = (v) => String(v), label = 'Value', height = 240, color = 'var(--accent)', ticksEvery = 5, width = 720, signal } = {}) {
   const W = width, H = height, pl = 8, pr = 8, pt = 14, pb = 28;

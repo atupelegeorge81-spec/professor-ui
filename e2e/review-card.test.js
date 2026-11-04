@@ -54,6 +54,7 @@ test('stars-only reviews collapse behind Edit your review and info counts stay e
     await page.locator('label[for="r2"]').click();
     await page.fill('#rb', 'Cool');
     await page.locator('#review-form button[type="submit"]').click();
+    await page.locator('.rev-list .rev p').waitFor({ state: 'visible' });
     await page.locator('#edit-review').waitFor({ state: 'visible' });
     assert.equal(await page.locator('#review-form').isHidden(), true, 'editor closes again after update');
     assert.equal(await page.locator('.rev-list .rev p').textContent(), 'Cool');

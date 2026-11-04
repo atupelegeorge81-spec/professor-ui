@@ -1,13 +1,13 @@
 // Shared bits for the sign up / log in / verify / reset pages.
-import { $, $$, esc, cfg, setBusy } from './dom.js?v=20261104-reviews1';
-import { api } from './api.js?v=20261104-reviews1';
-import { googleG, icon } from './icons.js?v=20261104-reviews1';
-import { mascot } from './mascot.js?v=20261104-reviews1';
-import { previewHTML } from './preview.js?v=20261104-reviews1';
-import { fx } from './boot.js?v=20261104-reviews1';
-import { navigate } from './navigate.js?v=20261104-reviews1';
-import { scrollBehavior } from './motion.js?v=20261104-reviews1';
-import { signInGoogle, firebaseError } from './firebase-flow.js?v=20261104-reviews1';
+import { $, $$, esc, cfg, setBusy } from './dom.js?v=20261104-copy1';
+import { api } from './api.js?v=20261104-copy1';
+import { googleG, icon } from './icons.js?v=20261104-copy1';
+import { mascot } from './mascot.js?v=20261104-copy1';
+import { previewHTML } from './preview.js?v=20261104-copy1';
+import { fx } from './boot.js?v=20261104-copy1';
+import { navigate } from './navigate.js?v=20261104-copy1';
+import { scrollBehavior } from './motion.js?v=20261104-copy1';
+import { signInGoogle, firebaseError } from './firebase-flow.js?v=20261104-copy1';
 
 export function head(el, { title, sub, mood = 'happy' }) {
   el.innerHTML = `<div class="auth-mascot">${mascot({ size: 72, mood })}</div><h1 class="h-auth">${esc(title)}</h1><p class="auth-sub">${sub}</p>`;
@@ -62,7 +62,7 @@ export function googleButton(slot, next = '/dashboard') {
       }
     });
   } else if (cfg.google) slot.innerHTML = `<a class="btn btn-block btn-lg gbtn" href="/api/auth/google?next=${encodeURIComponent(next)}">${googleG}Continue with Google</a>`;
-  else slot.innerHTML = `<button type="button" class="btn btn-block btn-lg gbtn" disabled>${googleG}Continue with Google</button><p class="small muted center" style="margin-top:8px">Google sign-in is not configured yet.</p>`;
+  else slot.innerHTML = `<button type="button" class="btn btn-block btn-lg gbtn" disabled>${googleG}Continue with Google</button><p class="small muted center" style="margin-top:8px">Google sign-in is unavailable right now.</p>`;
 }
 export function showError(form, message) {
   let e = form.querySelector('.form-error');
@@ -97,7 +97,7 @@ export function countdown(btn, seconds, label = 'Send a new code') {
   tick();
 }
 export async function sidePanel(el) {
-  el.innerHTML = `<div class="side-card"><div class="side-pv" id="side-pv"></div><h2>Preview it, then own it</h2><ul class="list-check"><li>${icon('check')}<span>Every project has a live preview you can click through</span></li><li>${icon('check')}<span>Download clean, readable source with a license</span></li><li>${icon('check')}<span>Free items need only a free account</span></li></ul></div>`;
+  el.innerHTML = `<div class="side-card"><div class="side-pv" id="side-pv"></div><h2>Inspect a project before you buy</h2><ul class="list-check"><li>${icon('check')}<span>Open the live preview where available</span></li><li>${icon('check')}<span>Check the source-code sample and licence</span></li><li>${icon('check')}<span>Download the full project after purchase</span></li></ul></div>`;
   try {
     const r = await api.get('/api/assets?limit=12&sort=popular'); const a = r.items.find((x) => x.previewUrl && ['violet', 'blue'].includes(x.accent)) || r.items.find((x) => x.previewUrl);
     if (a && el.isConnected) { const slot = $('#side-pv', el); if (slot) { slot.innerHTML = `<div class="frame-bar"><i></i><i></i><i></i><span>${esc(a.title)}</span></div>${previewHTML(a, { ratio: '16/10' })}`; fx(el); } }

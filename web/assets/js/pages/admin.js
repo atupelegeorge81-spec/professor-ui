@@ -1,12 +1,12 @@
-import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261104-reviews1';
-import { api as pageApi, qs } from '../lib/api.js?v=20261104-reviews1';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, compact, catLabel, cfg, setBusy, debounce, params } from '../lib/dom.js?v=20261104-reviews1';
-import { icon } from '../lib/icons.js?v=20261104-reviews1';
-import { barChart } from '../lib/charts.js?v=20261104-reviews1';
-import { toast as pageToast, confirmDialog as pageConfirmDialog, emptyState, errorState, statusPill, skeletonRows, stars } from '../lib/ui.js?v=20261104-reviews1';
-import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-reviews1';
-import { previewHTML } from '../lib/preview.js?v=20261104-reviews1';
-import { retireDialog } from '../lib/motion.js?v=20261104-reviews1';
+import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261104-copy1';
+import { api as pageApi, qs } from '../lib/api.js?v=20261104-copy1';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, compact, catLabel, cfg, setBusy, debounce, params } from '../lib/dom.js?v=20261104-copy1';
+import { icon } from '../lib/icons.js?v=20261104-copy1';
+import { barChart } from '../lib/charts.js?v=20261104-copy1';
+import { toast as pageToast, confirmDialog as pageConfirmDialog, emptyState, errorState, statusPill, skeletonRows, stars } from '../lib/ui.js?v=20261104-copy1';
+import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-copy1';
+import { previewHTML } from '../lib/preview.js?v=20261104-copy1';
+import { retireDialog } from '../lib/motion.js?v=20261104-copy1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -29,7 +29,7 @@ const err = (e) => toast(e.message || 'Something went wrong', 'bad');
 
 const views = {
   async overview() {
-    root.innerHTML = head('Overview', 'How the store is doing.', '<a class="btn btn-primary" href="/admin/assets/new">Add an asset</a>') + `<div class="stats" id="k">${'<div class="stat"><div class="skel" style="height:70px"></div></div>'.repeat(4)}</div><div id="rest"></div>`;
+    root.innerHTML = head('Overview', 'Sales, downloads and recent activity.', '<a class="btn btn-primary" href="/admin/assets/new">Add an asset</a>') + `<div class="stats" id="k">${'<div class="stat"><div class="skel" style="height:70px"></div></div>'.repeat(4)}</div><div id="rest"></div>`;
     const o = await api.get('/api/admin/overview'); const k = o.kpis;
     const m = (v) => money(v);
     $('#k').innerHTML = `<div class="stat hi"><span class="k">Revenue</span><span class="v" title="${esc(m(k.revenue))}">${esc(mc(k.revenue))}</span><span class="d">${num(k.paidOrders)} paid orders</span></div>
@@ -47,7 +47,7 @@ const views = {
 
   async assets() {
     const st = { q: '', status: params().status || '', category: '', page: 1 }; let seq = 0;
-    root.innerHTML = head('Assets', 'Everything in the catalogue, drafts included.', '<a class="btn btn-primary" href="/admin/assets/new">Add an asset</a>') +
+    root.innerHTML = head('Assets', 'All catalogue items, including drafts.', '<a class="btn btn-primary" href="/admin/assets/new">Add an asset</a>') +
       `<div class="toolbar"><div class="searchbar sm">${icon('search')}<input id="q" type="search" placeholder="Search by title" aria-label="Search assets"></div>
       <select class="select" id="status" aria-label="Status"><option value="">All statuses</option><option value="published">Published</option><option value="draft">Draft</option></select>
       <select class="select" id="cat" aria-label="Category"><option value="">All categories</option>${cfg.categories.map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('')}</select></div><div id="list">${skeletonRows(5)}</div>`;
@@ -197,7 +197,7 @@ const views = {
 
   async reviews() {
     const st = { status: '', page: 1 }; let seq = 0;
-    root.innerHTML = head('Reviews', 'Hide or remove anything that does not belong.') + `<div class="toolbar"><div class="tabs" id="tabs">${[['', 'All'], ['published', 'Published'], ['pending', 'Pending'], ['hidden', 'Hidden']].map(([v, l]) => `<button data-s="${v}" aria-selected="${st.status === v}">${l}</button>`).join('')}</div></div><div id="list">${skeletonRows(4)}</div>`;
+    root.innerHTML = head('Reviews', 'Review customer feedback and manage published reviews.') + `<div class="toolbar"><div class="tabs" id="tabs">${[['', 'All'], ['published', 'Published'], ['pending', 'Pending'], ['hidden', 'Hidden']].map(([v, l]) => `<button data-s="${v}" aria-selected="${st.status === v}">${l}</button>`).join('')}</div></div><div id="list">${skeletonRows(4)}</div>`;
     const load = async () => {
       const my = ++seq;
       try {

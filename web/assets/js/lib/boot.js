@@ -1,12 +1,12 @@
 // Runs on every page: header state, mobile menu, footer year, reveals, tilt, counters, previews, save buttons.
-import { $, $$, esc, on, cfg, initials } from './dom.js?v=20261104-reviews1';
-import { api } from './api.js?v=20261104-reviews1';
-import { icon } from './icons.js?v=20261104-reviews1';
-import { hydratePreviews, cleanupPreviews } from './preview.js?v=20261104-reviews1';
-import { toast } from './ui.js?v=20261104-reviews1';
-import { navigate } from './navigate.js?v=20261104-reviews1';
-import { motionAllowed } from './motion.js?v=20261104-reviews1';
-import { watchPasswordFields } from './password-field.js?v=20261104-reviews1';
+import { $, $$, esc, on, cfg, initials } from './dom.js?v=20261104-copy1';
+import { api } from './api.js?v=20261104-copy1';
+import { icon } from './icons.js?v=20261104-copy1';
+import { hydratePreviews, cleanupPreviews } from './preview.js?v=20261104-copy1';
+import { toast } from './ui.js?v=20261104-copy1';
+import { navigate } from './navigate.js?v=20261104-copy1';
+import { motionAllowed } from './motion.js?v=20261104-copy1';
+import { watchPasswordFields } from './password-field.js?v=20261104-copy1';
 
 let userP;
 export const getUser = (force = false) => (userP && !force ? userP : (userP = api.get('/api/auth/me').then((r) => r.user).catch(() => null)));
@@ -81,7 +81,7 @@ function header(user, scope) {
   const out = async () => {
     try { await api.post('/api/auth/logout'); } catch { /* already out */ }
     if (cfg.firebase && cfg.firebase.enabled) {
-      try { const { logoutFirebase } = await import('./firebase-flow.js?v=20261104-reviews1'); await logoutFirebase(); } catch { /* backend logout is already complete */ }
+      try { const { logoutFirebase } = await import('./firebase-flow.js?v=20261104-copy1'); await logoutFirebase(); } catch { /* backend logout is already complete */ }
     }
     // Reset Firebase's popup/gapi runtime as well as the persisted user. Soft
     // navigation keeps that runtime alive and can poison the next popup attempt.
@@ -129,8 +129,8 @@ export async function boot({ requireUser = false, requireAdmin = false, scope = 
   if (cfg.env === 'production' && (cfg.signupAvailable === false || cfg.checkoutAvailable === false) && !document.getElementById('preview-notice')) {
     const notice = document.createElement('div');
     notice.id = 'preview-notice'; notice.className = 'preview-notice'; notice.setAttribute('role', 'status');
-    const unavailable = [cfg.signupAvailable === false && 'sign-ups', cfg.checkoutAvailable === false && 'payments'].filter(Boolean).join(' and ');
-    notice.textContent = `Preview mode: ${unavailable} ${unavailable.includes(' and ') ? 'are' : 'is'} not active yet.`;
+    const unavailable = [cfg.signupAvailable === false && 'account creation', cfg.checkoutAvailable === false && 'paid checkout'].filter(Boolean).join(' and ');
+    notice.textContent = `Preview mode — ${unavailable} ${unavailable.includes(' and ') ? 'are' : 'is'} unavailable. You can browse projects, open available previews and inspect code samples.`;
     document.body.prepend(notice);
   }
   const y = $('#year'); if (y) y.textContent = new Date().getFullYear();

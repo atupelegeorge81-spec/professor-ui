@@ -1,13 +1,13 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-reviews1';
-import { api as pageApi } from '../lib/api.js?v=20261104-reviews1';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, catLabel, cfg, setBusy } from '../lib/dom.js?v=20261104-reviews1';
-import { icon } from '../lib/icons.js?v=20261104-reviews1';
-import { previewHTML } from '../lib/preview.js?v=20261104-reviews1';
-import { assetCard } from '../lib/cards.js?v=20261104-reviews1';
-import { barChart } from '../lib/charts.js?v=20261104-reviews1';
-import { toast as pageToast, confirmDialog, emptyState, errorState, statusPill, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261104-reviews1';
-import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-reviews1';
-import { retireDialog } from '../lib/motion.js?v=20261104-reviews1';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-copy1';
+import { api as pageApi } from '../lib/api.js?v=20261104-copy1';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, catLabel, cfg, setBusy } from '../lib/dom.js?v=20261104-copy1';
+import { icon } from '../lib/icons.js?v=20261104-copy1';
+import { previewHTML } from '../lib/preview.js?v=20261104-copy1';
+import { assetCard } from '../lib/cards.js?v=20261104-copy1';
+import { barChart } from '../lib/charts.js?v=20261104-copy1';
+import { toast as pageToast, confirmDialog, emptyState, errorState, statusPill, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261104-copy1';
+import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-copy1';
+import { retireDialog } from '../lib/motion.js?v=20261104-copy1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -45,7 +45,7 @@ const views = {
     $('#stats').innerHTML = `<div class="stat hi"><span class="k">${user.readOnlyDemo ? 'Sample library' : 'In your library'}</span><span class="v" data-count="${lib.items.length}">${lib.items.length}</span><span class="d">${user.readOnlyDemo ? 'For preview only' : lib.items.length ? 'Ready to download' : 'Nothing yet'}</span></div>
       <div class="stat"><span class="k">Total spent</span><span class="v">${esc(money(spent))}</span><span class="d">${paid.length} paid ${paid.length === 1 ? 'order' : 'orders'}</span></div>
       <div class="stat"><span class="k">Free items claimed</span><span class="v">${lib.items.filter((i) => i.source === 'free').length}</span><span class="d">No payment needed</span></div>
-      <div class="stat hi2"><span class="k">Saved for later</span><span class="v">${sav.items.length}</span><span class="d">${user.readOnlyDemo ? 'Saving disabled in demo' : sav.items.length ? 'Waiting for you' : 'Tap the bookmark on any item'}</span></div>`;
+      <div class="stat hi2"><span class="k">Saved for later</span><span class="v">${sav.items.length}</span><span class="d">${user.readOnlyDemo ? 'Saving disabled in demo' : sav.items.length ? 'Saved projects' : 'Tap the bookmark on any item'}</span></div>`;
     const days = Array.from({ length: 30 }, (_, i) => { const d = new Date(Date.now() - (29 - i) * 864e5); return { key: d.toISOString().slice(0, 10), label: d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), full: d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }), value: 0 }; });
     lib.items.forEach((i) => { const k = String(i.addedAt).slice(0, 10); const d = days.find((x) => x.key === k); if (d) d.value++; });
     const recent = lib.items.slice(0, 3);
@@ -53,9 +53,9 @@ const views = {
     $('#ov-rest').innerHTML = `<div class="ov-grid">
       <section class="panel"><h3>${user.readOnlyDemo ? 'Sample item dates, last 30 days' : 'Added to your library, last 30 days'}</h3><div id="chart" class="chart-slot"></div></section>
       <section class="panel"><div class="row spread" style="margin-bottom:18px"><h3>Recent orders</h3><a class="small" href="/dashboard/purchases" style="color:var(--accent)">All orders</a></div>${ord.orders.length ? `<ul class="olist">${ord.orders.slice(0, 4).map((o) => `<li><div class="grow"><b>${esc(o.assetTitle)}</b><span>${esc(ago(o.createdAt))} · ${esc(o.number)}</span></div><div class="r"><b>${esc(money(o.amount))}</b>${statusPill(o.status)}</div></li>`).join('')}</ul>` : `<p class="muted">No orders yet. Free items never create one.</p>`}</section></div>
-      <section style="margin-top:56px"><div class="section-head" style="margin-bottom:24px"><h2>${user.readOnlyDemo ? 'Sample library' : recent.length ? 'Jump back in' : 'Start your library'}</h2><a class="btn btn-sm" href="${recent.length ? '/dashboard/library' : '/explore?price=free'}">${recent.length ? 'Open library' : 'Browse free items'}</a></div>
+      <section style="margin-top:56px"><div class="section-head" style="margin-bottom:24px"><h2>${user.readOnlyDemo ? 'Sample library' : recent.length ? 'Recently added to your library' : 'Start your library'}</h2><a class="btn btn-sm" href="${recent.length ? '/dashboard/library' : '/explore?price=free'}">${recent.length ? 'Open library' : 'Browse free items'}</a></div>
       <div class="grid grid-3">${recent.length ? recent.map(libCard).join('') : more.slice(0, 3).map((a) => assetCard(a)).join('')}</div></section>
-      ${recent.length && more.length ? `<section style="margin-top:56px"><div class="section-head" style="margin-bottom:24px"><h2>Popular right now</h2><a class="btn btn-sm" href="/explore?sort=popular">See more</a></div><div class="grid grid-4">${more.map((a) => assetCard(a)).join('')}</div></section>` : ''}`;
+      ${recent.length && more.length ? `<section style="margin-top:56px"><div class="section-head" style="margin-bottom:24px"><h2>Popular projects</h2><a class="btn btn-sm" href="/explore?sort=popular">See more</a></div><div class="grid grid-4">${more.map((a) => assetCard(a)).join('')}</div></section>` : ''}`;
     barChart($('#chart'), days, { label: 'Items added', fmt: (v) => String(v), height: 300, width: 480, ticksEvery: 6, signal: scope.signal });
     fx(root);
   },
@@ -81,7 +81,7 @@ const views = {
   },
 
   async saved() {
-    root.innerHTML = head('Saved items', 'Projects you bookmarked to look at later.') + `<div id="sv" class="grid grid-3" style="margin-top:32px">${skeletonCards(3)}</div>`;
+    root.innerHTML = head('Saved items', 'Projects you have saved for later.') + `<div id="sv" class="grid grid-3" style="margin-top:32px">${skeletonCards(3)}</div>`;
     const { items } = await api.get('/api/me/saved');
     const draw = (list) => { $('#sv').className = list.length ? 'grid grid-3' : ''; $('#sv').innerHTML = list.length ? list.map((a) => assetCard(a, { saved: true, owned: a.owned })).join('') : emptyState({ title: 'Nothing saved yet', body: 'Tap the bookmark on any card to keep it here.', action: '<a class="btn btn-primary" href="/explore">Browse the library</a>' }); fx($('#sv')); };
     let list = items; draw(list);
@@ -89,7 +89,7 @@ const views = {
   },
 
   async billing() {
-    root.innerHTML = head('Billing', 'What you have paid and how.') + `<div id="bl" style="margin-top:32px">${skeletonRows(3)}</div>`;
+    root.innerHTML = head('Billing', 'Your payment history and receipts.') + `<div id="bl" style="margin-top:32px">${skeletonRows(3)}</div>`;
     const { orders } = await api.get('/api/me/orders'); const paid = orders.filter((o) => o.status === 'paid'); const last = paid[0];
     const refunded = orders.filter((o) => o.status === 'refunded').reduce((s, o) => s + o.amount, 0);
     $('#bl').innerHTML = `<div class="stats stats-3"><div class="stat hi"><span class="k">Total paid</span><span class="v">${esc(money(paid.reduce((s, o) => s + o.amount, 0)))}</span><span class="d">${paid.length} ${paid.length === 1 ? 'order' : 'orders'}</span></div>

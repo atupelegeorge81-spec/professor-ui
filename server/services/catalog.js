@@ -9,8 +9,8 @@ const CATEGORIES = [
   { id: 'portfolios', label: 'Portfolios', blurb: 'Personal sites that show your work.' },
   { id: 'websites', label: 'Websites', blurb: 'Landing pages and full sites.' },
   { id: 'dashboards', label: 'Dashboards', blurb: 'Admin panels, charts and data screens.' },
-  { id: 'ui-components', label: 'UI components', blurb: 'Cards, forms, navs and more.' },
-  { id: 'buttons-animations', label: 'Buttons and animations', blurb: 'Small effects that feel good.' },
+  { id: 'ui-components', label: 'UI components', blurb: 'Cards, forms and navigation components.' },
+  { id: 'buttons-animations', label: 'Buttons and animations', blurb: 'Buttons, hover effects and CSS animations.' },
 ];
 const LICENSES = [
   { id: 'standard', label: 'Standard', blurb: 'Use in personal and client projects. No reselling the source.' },

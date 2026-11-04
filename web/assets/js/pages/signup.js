@@ -1,8 +1,8 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261104-reviews1';
-import { api as pageApi } from '../lib/api.js?v=20261104-reviews1';
-import { $ as page$, params, setBusy, safeNext, cfg } from '../lib/dom.js?v=20261104-reviews1';
-import { head, demoButton, googleButton, showError, fieldError, emailOk, sidePanel } from '../lib/auth-ui.js?v=20261104-reviews1';
-import { signUpEmail, firebaseEnabled, firebaseError } from '../lib/firebase-flow.js?v=20261104-reviews1';
+import { boot as pageBoot } from '../lib/boot.js?v=20261104-copy1';
+import { api as pageApi } from '../lib/api.js?v=20261104-copy1';
+import { $ as page$, params, setBusy, safeNext, cfg } from '../lib/dom.js?v=20261104-copy1';
+import { head, demoButton, googleButton, showError, fieldError, emailOk, sidePanel } from '../lib/auth-ui.js?v=20261104-copy1';
+import { signUpEmail, firebaseEnabled, firebaseError } from '../lib/firebase-flow.js?v=20261104-copy1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -12,12 +12,12 @@ export function mount(scope) {
 
 (async () => { const u = await boot(); if (u) scope.go(safeNext(params().next), { replace: true }); })();
 const next = safeNext(params().next);
-head($('#head'), { title: 'Create your account', sub: 'Free to join. Buy code or grab the free items right away.' });
+head($('#head'), { title: 'Create your account', sub: 'Free to join. Save projects and download free items.' });
 demoButton($('#demo-slot')); googleButton($('#google-slot'), next); sidePanel($('#side'));
 $('#to-login').href = `/login?next=${encodeURIComponent(next)}`;
 if (cfg.signupAvailable === false) {
   const notice = document.createElement('p');
-  notice.className = 'banner warn'; notice.textContent = 'Sign-up is temporarily unavailable while email delivery is being set up.';
+  notice.className = 'banner warn'; notice.textContent = 'Account creation is unavailable in preview mode. You can still browse projects and inspect available previews and code samples.';
   $('#f').before(notice);
   $('#f').querySelectorAll('input, button').forEach((field) => { field.disabled = true; });
 }
