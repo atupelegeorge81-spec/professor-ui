@@ -1,11 +1,11 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-googlefix4';
-import { api as pageApi, qs } from '../lib/api.js?v=20261104-googlefix4';
-import { $ as page$, $$ as page$$, esc, params, debounce, on as pageOn, cfg } from '../lib/dom.js?v=20261104-googlefix4';
-import { assetCard } from '../lib/cards.js?v=20261104-googlefix4';
-import { ACC } from '../lib/cards.js?v=20261104-googlefix4';
-import { previewHTML } from '../lib/preview.js?v=20261104-googlefix4';
-import { skeletonCards, errorState, emptyState } from '../lib/ui.js?v=20261104-googlefix4';
-import { scrollBehavior } from '../lib/motion.js?v=20261104-googlefix4';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-whitefix1';
+import { api as pageApi, qs } from '../lib/api.js?v=20261104-whitefix1';
+import { $ as page$, $$ as page$$, esc, params, debounce, on as pageOn, cfg } from '../lib/dom.js?v=20261104-whitefix1';
+import { assetCard } from '../lib/cards.js?v=20261104-whitefix1';
+import { ACC } from '../lib/cards.js?v=20261104-whitefix1';
+import { previewHTML } from '../lib/preview.js?v=20261104-whitefix1';
+import { skeletonCards, errorState, emptyState } from '../lib/ui.js?v=20261104-whitefix1';
+import { scrollBehavior } from '../lib/motion.js?v=20261104-whitefix1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

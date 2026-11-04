@@ -1,5 +1,5 @@
-import { configure } from './firebase-auth.js?v=20261104-googlefix4';
-import { cfg, safeNext } from './dom.js?v=20261104-googlefix4';
+import { configure } from './firebase-auth.js?v=20261104-whitefix1';
+import { cfg, safeNext } from './dom.js?v=20261104-whitefix1';
 
 let sdk;
 function firebase() {

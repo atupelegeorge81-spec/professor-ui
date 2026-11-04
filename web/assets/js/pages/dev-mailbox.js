@@ -1,7 +1,7 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261104-googlefix4';
-import { api as pageApi } from '../lib/api.js?v=20261104-googlefix4';
-import { $ as page$, esc, ago } from '../lib/dom.js?v=20261104-googlefix4';
-import { emptyState, toast as pageToast, errorState } from '../lib/ui.js?v=20261104-googlefix4';
+import { boot as pageBoot } from '../lib/boot.js?v=20261104-whitefix1';
+import { api as pageApi } from '../lib/api.js?v=20261104-whitefix1';
+import { $ as page$, esc, ago } from '../lib/dom.js?v=20261104-whitefix1';
+import { emptyState, toast as pageToast, errorState } from '../lib/ui.js?v=20261104-whitefix1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

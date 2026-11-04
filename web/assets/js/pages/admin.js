@@ -1,12 +1,12 @@
-import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261104-googlefix4';
-import { api as pageApi, qs } from '../lib/api.js?v=20261104-googlefix4';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, compact, catLabel, cfg, setBusy, debounce, params } from '../lib/dom.js?v=20261104-googlefix4';
-import { icon } from '../lib/icons.js?v=20261104-googlefix4';
-import { barChart } from '../lib/charts.js?v=20261104-googlefix4';
-import { toast as pageToast, confirmDialog as pageConfirmDialog, emptyState, errorState, statusPill, skeletonRows, stars } from '../lib/ui.js?v=20261104-googlefix4';
-import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-googlefix4';
-import { previewHTML } from '../lib/preview.js?v=20261104-googlefix4';
-import { retireDialog } from '../lib/motion.js?v=20261104-googlefix4';
+import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261104-whitefix1';
+import { api as pageApi, qs } from '../lib/api.js?v=20261104-whitefix1';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, compact, catLabel, cfg, setBusy, debounce, params } from '../lib/dom.js?v=20261104-whitefix1';
+import { icon } from '../lib/icons.js?v=20261104-whitefix1';
+import { barChart } from '../lib/charts.js?v=20261104-whitefix1';
+import { toast as pageToast, confirmDialog as pageConfirmDialog, emptyState, errorState, statusPill, skeletonRows, stars } from '../lib/ui.js?v=20261104-whitefix1';
+import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-whitefix1';
+import { previewHTML } from '../lib/preview.js?v=20261104-whitefix1';
+import { retireDialog } from '../lib/motion.js?v=20261104-whitefix1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

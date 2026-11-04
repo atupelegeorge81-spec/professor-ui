@@ -1,11 +1,11 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-googlefix4';
-import { api as pageApi } from '../lib/api.js?v=20261104-googlefix4';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, catLabel, cfg, bytes, num } from '../lib/dom.js?v=20261104-googlefix4';
-import { icon } from '../lib/icons.js?v=20261104-googlefix4';
-import { previewHTML, fitPreview } from '../lib/preview.js?v=20261104-googlefix4';
-import { swapPanel } from '../lib/motion.js?v=20261104-googlefix4';
-import { assetCard } from '../lib/cards.js?v=20261104-googlefix4';
-import { toast as pageToast, stars, emptyState, errorState } from '../lib/ui.js?v=20261104-googlefix4';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261104-whitefix1';
+import { api as pageApi } from '../lib/api.js?v=20261104-whitefix1';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, catLabel, cfg, bytes, num } from '../lib/dom.js?v=20261104-whitefix1';
+import { icon } from '../lib/icons.js?v=20261104-whitefix1';
+import { previewHTML, fitPreview } from '../lib/preview.js?v=20261104-whitefix1';
+import { swapPanel } from '../lib/motion.js?v=20261104-whitefix1';
+import { assetCard } from '../lib/cards.js?v=20261104-whitefix1';
+import { toast as pageToast, stars, emptyState, errorState } from '../lib/ui.js?v=20261104-whitefix1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
