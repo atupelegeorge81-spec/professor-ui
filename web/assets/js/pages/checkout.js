@@ -1,11 +1,11 @@
-import { boot as pageBoot, getUser } from '../lib/boot.js?v=20261104-googlefix3';
-import { api as pageApi } from '../lib/api.js?v=20261104-googlefix3';
-import { $ as page$, esc, money, cfg, catLabel, setBusy } from '../lib/dom.js?v=20261104-googlefix3';
-import { icon } from '../lib/icons.js?v=20261104-googlefix3';
-import { previewHTML } from '../lib/preview.js?v=20261104-googlefix3';
-import { emptyState, errorState } from '../lib/ui.js?v=20261104-googlefix3';
-import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-googlefix3';
-import { fx as pageFx } from '../lib/boot.js?v=20261104-googlefix3';
+import { boot as pageBoot, getUser } from '../lib/boot.js?v=20261104-googlefix4';
+import { api as pageApi } from '../lib/api.js?v=20261104-googlefix4';
+import { $ as page$, esc, money, cfg, catLabel, setBusy } from '../lib/dom.js?v=20261104-googlefix4';
+import { icon } from '../lib/icons.js?v=20261104-googlefix4';
+import { previewHTML } from '../lib/preview.js?v=20261104-googlefix4';
+import { emptyState, errorState } from '../lib/ui.js?v=20261104-googlefix4';
+import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-googlefix4';
+import { fx as pageFx } from '../lib/boot.js?v=20261104-googlefix4';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

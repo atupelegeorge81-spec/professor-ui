@@ -1,8 +1,8 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261104-googlefix3';
-import { api as pageApi } from '../lib/api.js?v=20261104-googlefix3';
-import { $ as page$, params, setBusy, safeNext, cfg } from '../lib/dom.js?v=20261104-googlefix3';
-import { head, demoButton, googleButton, showError, fieldError, emailOk, sidePanel } from '../lib/auth-ui.js?v=20261104-googlefix3';
-import { signUpEmail, completeGoogleRedirect, firebaseEnabled, firebaseError } from '../lib/firebase-flow.js?v=20261104-googlefix3';
+import { boot as pageBoot } from '../lib/boot.js?v=20261104-googlefix4';
+import { api as pageApi } from '../lib/api.js?v=20261104-googlefix4';
+import { $ as page$, params, setBusy, safeNext, cfg } from '../lib/dom.js?v=20261104-googlefix4';
+import { head, demoButton, googleButton, showError, fieldError, emailOk, sidePanel } from '../lib/auth-ui.js?v=20261104-googlefix4';
+import { signUpEmail, firebaseEnabled, firebaseError } from '../lib/firebase-flow.js?v=20261104-googlefix4';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -21,11 +21,6 @@ if (cfg.signupAvailable === false) {
   $('#f').before(notice);
   $('#f').querySelectorAll('input, button').forEach((field) => { field.disabled = true; });
 }
-if (firebaseEnabled()) completeGoogleRedirect(api).then((out) => {
-  if (!out) return;
-  if (out.needsVerification) scope.go(`/verify-email?${new URLSearchParams({ firebase: '1', email: out.email || '', next: out.next })}`, { replace: true });
-  else scope.go(out.next, { replace: true });
-}).catch((err) => showError($('#f'), firebaseError(err)));
 $('#f').addEventListener('submit', async (e) => {
   e.preventDefault(); const f = e.target; showError(f, '');
   const name = $('#name'), email = $('#email'), pw = $('#pw');

@@ -1,7 +1,6 @@
-import { configure } from './firebase-auth.js?v=20261104-googlefix3';
-import { cfg, safeNext } from './dom.js?v=20261104-googlefix3';
+import { configure } from './firebase-auth.js?v=20261104-googlefix4';
+import { cfg, safeNext } from './dom.js?v=20261104-googlefix4';
 
-const GOOGLE_PENDING = 'pui_firebase_google_pending';
 let sdk;
 function firebase() {
   if (!cfg.firebase || !cfg.firebase.enabled) throw new Error('Firebase Authentication is not configured.');
@@ -52,17 +51,34 @@ export async function signInEmail({ email, password }, api) {
   return exchange(credential.user, api, { intent: 'login' });
 }
 
+async function credentialWithLateRecovery(popup, authState, graceMs = 5000) {
+  try {
+    return await Promise.race([popup, authState]);
+  } catch (error) {
+    if (!['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(error && error.code)) throw error;
+    // Firebase issue #10407: on a slow mobile connection the popup can report
+    // cancellation while its credential exchange is still completing. Keep
+    // listening briefly for that real user instead of losing a valid sign-in.
+    let timer;
+    try {
+      return await Promise.race([
+        authState,
+        new Promise((_, reject) => { timer = setTimeout(() => reject(error), graceMs); }),
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+}
+
 export async function signInGoogle(next, api) {
   const f = firebase();
   const provider = new f.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
-  sessionStorage.setItem('pui_firebase_next', safeNext(next));
-  sessionStorage.setItem(GOOGLE_PENDING, '1');
-  // With a cross-origin Firebase authDomain, redirect results depend on
-  // third-party storage that current Chrome/Safari versions may block. Popup
-  // returns the UserCredential directly and is Firebase's recommended option
-  // for apps hosted outside Firebase. Keep this call synchronous in the click
-  // handler so mobile browsers do not block the Google window.
+  // Remove state left by the retired redirect implementation. Popup sign-in
+  // itself needs no pending marker in sessionStorage.
+  sessionStorage.removeItem('pui_firebase_next');
+  sessionStorage.removeItem('pui_firebase_google_pending');
   const initialUid = f.auth.currentUser && f.auth.currentUser.uid;
   let unsubscribe = () => {};
   const authState = new Promise((resolve) => {
@@ -73,36 +89,14 @@ export async function signInGoogle(next, api) {
     });
   });
   try {
-    // The auth-state race also completes if a browser delivers the Firebase
-    // user but leaves the popup promise hanging on window.closed polling.
-    const credential = await Promise.race([f.signInWithPopup(f.auth, provider), authState]);
-    const out = await exchange(credential.user, api, { intent: 'google' });
-    sessionStorage.removeItem('pui_firebase_next');
-    sessionStorage.removeItem(GOOGLE_PENDING);
-    return out;
+    // Do not await anything before opening the popup: mobile browsers require
+    // this call to remain synchronous with the user's click.
+    const popup = f.signInWithPopup(f.auth, provider);
+    const credential = await credentialWithLateRecovery(popup, authState);
+    return await exchange(credential.user, api, { intent: 'google' });
   } finally {
     unsubscribe();
   }
-}
-
-export async function completeGoogleRedirect(api) {
-  if (!firebaseEnabled()) return null;
-  const f = firebase();
-  let credential = await f.getRedirectResult(f.auth);
-  if ((!credential || !credential.user) && sessionStorage.getItem(GOOGLE_PENDING) === '1') {
-    // Some browsers persist the Firebase user but lose the redirect result.
-    // Recover only an explicit Google attempt, never an unrelated auth state.
-    if (f.auth.authStateReady) await f.auth.authStateReady();
-    const user = f.auth.currentUser;
-    if (user && user.providerData.some((item) => item.providerId === 'google.com')) credential = { user };
-  }
-  if (!credential || !credential.user) return null;
-  const stored = sessionStorage.getItem('pui_firebase_next');
-  const next = safeNext(stored);
-  const out = await exchange(credential.user, api, { intent: 'google' });
-  sessionStorage.removeItem('pui_firebase_next');
-  sessionStorage.removeItem(GOOGLE_PENDING);
-  return { ...out, next };
 }
 
 async function currentUser() {
@@ -136,6 +130,8 @@ export async function sendReset(email) {
 }
 
 export async function logoutFirebase() {
+  sessionStorage.removeItem('pui_firebase_next');
+  sessionStorage.removeItem('pui_firebase_google_pending');
   if (!firebaseEnabled()) return;
   const f = firebase();
   await f.signOut(f.auth).catch(() => {});

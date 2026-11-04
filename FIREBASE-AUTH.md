@@ -23,8 +23,9 @@ The web API key is public browser configuration, not an admin credential. No Fir
 ## How authentication works
 
 - The browser uses the local Firebase Auth bundle for email/password and Google.
-- Google Sign-In uses `signInWithPopup()` on desktop and mobile. This is Firebase's recommended option for an app hosted outside Firebase with a cross-origin `authDomain`: the popup returns `UserCredential` directly and does not depend on third-party storage to recover a redirect result. Login and signup responses use COOP `unsafe-none` so the opener reference stays usable; other pages retain `same-origin-allow-popups`. A Firebase auth-state race also completes the exchange if a browser delivers the signed-in user but leaves the popup promise hanging.
-- The redirect-result handler remains for legacy in-flight attempts. An explicit pending-attempt marker can recover a persisted Google user if a browser loses the redirect result. New sign-ins do not start the storage-dependent redirect flow.
+- Google Sign-In uses `signInWithPopup()` on desktop and mobile and the same-origin auth proxy below. Login and signup responses use COOP `unsafe-none` so the opener reference stays usable; other pages retain `same-origin-allow-popups`.
+- A Firebase auth-state race completes the exchange if the browser delivers the signed-in user but leaves the popup promise hanging. For Firebase issue `#10407`, a popup-cancellation rejection gets an additional five-second auth-state grace period because slow mobile credential exchange can finish after the rejection.
+- Logout awaits Firebase `signOut()` and then performs full page navigation, resetting the popup/gapi runtime. The retired redirect-result and session-pending recovery no longer runs on login/signup, so it cannot compete with a new popup.
 - The browser sends a short-lived Firebase ID token to `POST /api/auth/firebase` over the same origin with the existing CSRF protection.
 - The backend verifies RS256 signature, expiry, audience and issuer against Google's Firebase certificates before creating a Professor UI session.
 - Migration `003_firebase_auth` adds a unique nullable `firebase_uid` to the existing users table. It runs automatically at application startup.
@@ -51,6 +52,10 @@ Steps:
 4. Check: open `https://<your-host>/__/auth/handler` in a browser. A Firebase page (a blank page or short message) means the proxy works. A Professor UI 404 means `FIREBASE_AUTH_DOMAIN` was not changed or the service was not redeployed.
 
 Use the same host in step 1 to 3 every time the website moves to a new or custom domain.
+
+## Google is cancelled when signing in again after logout
+
+Firebase Auth `1.13.6` can reject a popup before a slow credential exchange has finished (`auth/popup-closed-by-user`), even though the Firebase user arrives shortly afterwards. The app now keeps its auth-state listener alive during that grace period instead of showing cancellation and abandoning the exchange. The bundle uses `@firebase/auth` `1.13.9`, logout resets the popup runtime with full navigation, and obsolete redirect/pending markers are removed rather than requiring the user to clear browsing data.
 
 ## Rebuilding the browser bundle
 

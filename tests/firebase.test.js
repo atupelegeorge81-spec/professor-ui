@@ -131,20 +131,49 @@ describe('Firebase Authentication with real JWT verification', () => {
 });
 
 describe('Google browser flow regression', () => {
-  it('uses direct popup credentials instead of storage-dependent redirect and recovers legacy pending attempts', () => {
-    const fs = require('node:fs');
-    const path = require('node:path');
-    const flow = fs.readFileSync(path.join(__dirname, '..', 'web/assets/js/lib/firebase-flow.js'), 'utf8');
-    const start = flow.indexOf('export async function signInGoogle');
-    const end = flow.indexOf('export async function completeGoogleRedirect');
-    const signIn = flow.slice(start, end);
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const vm = require('node:vm');
+  const root = path.join(__dirname, '..');
+  const flow = fs.readFileSync(path.join(root, 'web/assets/js/lib/firebase-flow.js'), 'utf8');
+  const recovery = () => {
+    const source = flow.slice(flow.indexOf('async function credentialWithLateRecovery'), flow.indexOf('export async function signInGoogle'));
+    return vm.runInNewContext(`(${source})`, { setTimeout, clearTimeout });
+  };
+
+  it('uses popup only, resets logout runtime and patches the Firebase SDK', () => {
+    const signIn = flow.slice(flow.indexOf('export async function signInGoogle'), flow.indexOf('async function currentUser'));
     assert.match(signIn, /signInWithPopup/);
     assert.match(signIn, /onIdTokenChanged/);
-    assert.match(signIn, /Promise\.race/);
-    assert.doesNotMatch(signIn, /signInWithRedirect/);
-    assert.match(signIn, /GOOGLE_PENDING/);
-    assert.match(flow, /getRedirectResult/);
-    assert.match(flow, /providerId === 'google\.com'/);
+    assert.match(signIn, /credentialWithLateRecovery/);
+    assert.doesNotMatch(flow, /getRedirectResult|completeGoogleRedirect|GOOGLE_PENDING/);
+    for (const page of ['login', 'signup']) {
+      const source = fs.readFileSync(path.join(root, `web/assets/js/pages/${page}.js`), 'utf8');
+      assert.doesNotMatch(source, /completeGoogleRedirect/);
+    }
+    const boot = fs.readFileSync(path.join(root, 'web/assets/js/lib/boot.js'), 'utf8');
+    const logout = boot.slice(boot.indexOf('const out = async'), boot.indexOf("$('#logout')"));
+    assert.match(logout, /logoutFirebase/);
+    assert.match(logout, /location\.assign\('\/'\)/);
+    assert.doesNotMatch(logout, /navigate\('\/'\)/);
+    const lock = JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8'));
+    assert.equal(lock.packages['node_modules/@firebase/auth'].version, '1.13.9');
+  });
+
+  it('recovers a delayed Google user after a false popup cancellation', async () => {
+    const late = { user: { uid: 'late-google-user' } };
+    const error = Object.assign(new Error('popup closed'), { code: 'auth/popup-closed-by-user' });
+    const authState = new Promise((resolve) => setTimeout(() => resolve(late), 15));
+    assert.equal(await recovery()(Promise.reject(error), authState, 100), late);
+    const immediate = { user: { uid: 'immediate-google-user' } };
+    assert.equal(await recovery()(Promise.resolve(immediate), new Promise(() => {}), 10), immediate);
+  });
+
+  it('keeps genuine cancellation and does not delay unrelated errors', async () => {
+    const cancelled = Object.assign(new Error('really closed'), { code: 'auth/popup-closed-by-user' });
+    await assert.rejects(recovery()(Promise.reject(cancelled), new Promise(() => {}), 15), (error) => error === cancelled);
+    const unauthorized = Object.assign(new Error('bad domain'), { code: 'auth/unauthorized-domain' });
+    await assert.rejects(recovery()(Promise.reject(unauthorized), new Promise(() => {}), 1000), (error) => error === unauthorized);
   });
 });
 
