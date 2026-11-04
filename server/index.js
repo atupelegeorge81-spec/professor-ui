@@ -4,6 +4,13 @@ const { createApp } = require('./app');
 (async () => {
   const app = createApp();
   await app.init();
+  try {
+    const copySync = await require('../seed/sync-copy').syncSeedCopy(app);
+    if (copySync.updated.length) console.log(`  sample copy updated: ${copySync.updated.join(', ')}`);
+  } catch (e) {
+    // A content refresh must not prevent the application itself from starting.
+    console.error(`  sample copy sync failed: ${e.message}`);
+  }
   const host = process.env.HOST || (app.config.production ? '0.0.0.0' : '127.0.0.1');
   const port = await app.listen(app.config.port, host);
   console.log(`\n  ${app.config.store.name} is running at ${app.config.appUrl.replace(/:\d+$/, '')}:${port}`);
