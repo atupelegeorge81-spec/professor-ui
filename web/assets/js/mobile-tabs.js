@@ -26,12 +26,5 @@
   // A synchronous reveal lets the next dashboard pill be measured before an
   // optional shared view-transition snapshot is taken.
   document.addEventListener('pui:beforetransition', revealCurrentTab);
-  // Mobile browser chrome or the software keyboard may resize only the height;
-  // that must not pull a manually swiped strip back to the selected link.
-  let lastViewportWidth = window.innerWidth;
-  window.addEventListener('resize', () => {
-    if (window.innerWidth === lastViewportWidth) return;
-    lastViewportWidth = window.innerWidth;
-    schedule();
-  }, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
 })();

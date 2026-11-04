@@ -112,9 +112,6 @@ export function initMotion() {
   });
   observer.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-selected', 'aria-current', 'aria-pressed'] });
   addEventListener('resize', () => navs.forEach(queue), { passive: true });
-  // Press feedback changes a tab's measured rectangle briefly. Re-align the
-  // highlight without pretending the viewport resized or moving the strip.
-  addEventListener('pui:tabs-release', () => navs.forEach(queue));
   document.addEventListener('keydown', tabKeyboard);
   document.addEventListener('click', disclosureClick);
   reduceMotion.addEventListener?.('change', (event) => {

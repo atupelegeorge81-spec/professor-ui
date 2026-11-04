@@ -55,17 +55,6 @@
 
   // pointercancel fires when a touch turns into a scroll, which is the right moment to let go.
   ['pointerup', 'pointercancel', 'dragstart', 'contextmenu'].forEach((type) => document.addEventListener(type, release, { passive: true, capture: true }));
-
-  // A released tab returns from a brief press scale. Ask only the pill layer
-  // to remeasure: a synthetic resize also made the dashboard tab strip reveal
-  // its selected link and pulled the strip away from the user's swipe.
-  document.addEventListener('transitionend', (e) => {
-    const el = e.target;
-    if (e.propertyName === 'transform' && el instanceof Element && el.isConnected && !el.hasAttribute('data-pressed') &&
-        el.matches('.tabs > a, .tabs > button, .seg > button')) {
-      window.dispatchEvent(new Event('pui:tabs-release'));
-    }
-  });
   addEventListener('blur', release);
   addEventListener('pagehide', release);
 })();

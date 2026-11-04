@@ -1,0 +1,185 @@
+/* Theme button (both themes) and the light theme ("Pearl Glass"). Loaded after glass.css and touch.css.
+   Light theme = html[data-theme="light"]. Dark stays the default and is untouched: everything below the button rules only applies to light.
+   Pearl Glass: a warm pearl-white canvas with soft gold, mint and peach light pools, frosted white glass cards, gold buttons. */
+
+/* ---------- The header icon: sun in dark (tap for light), moon in light (tap for dark) ---------- */
+.theme-btn { flex: none; }
+.theme-btn .ti { position: relative; display: block; width: 22px; height: 22px; }
+.theme-btn svg { position: absolute; inset: 0; width: 22px; height: 22px; transition: opacity 0.3s, transform 0.55s cubic-bezier(0.34, 1.4, 0.5, 1); }
+.theme-btn .i-sun { color: var(--accent); }
+:root:not([data-theme="light"]) .theme-btn .i-moon { opacity: 0; transform: rotate(-80deg) scale(0.4); }
+:root[data-theme="light"] .theme-btn .i-sun { opacity: 0; transform: rotate(80deg) scale(0.4); }
+.theme-btn.spin .ti { animation: theme-spin 0.75s cubic-bezier(0.4, 0, 0.2, 1); }
+@keyframes theme-spin { to { transform: rotate(360deg); } }
+html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-vt::view-transition-old(root) { z-index: 1; } html.theme-vt::view-transition-new(root) { z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .theme-btn.spin .ti { animation: none; } .theme-btn svg { transition: none; } }
+
+/* The account menu lives inside the glass header pill, where the browser cannot blur what is behind it, so it needs a (nearly) solid fill. */
+.menu-pop { background-color: rgba(14, 20, 17, 0.95); }
+[data-theme="light"] .menu-pop { background-color: rgba(255, 255, 255, 0.98); }
+
+/* ---------- Small phones: the extra icon must fit in the pill without wrapping the name or clipping the menu button ---------- */
+.site-header .brand { white-space: nowrap; }
+@media (max-width: 480px) {
+  .header-actions { gap: 6px; }
+  .site-header .brand { font-size: 19px; gap: 7px; }
+  .site-header .brand svg { width: 31px; height: 31px; }
+  .header-actions .icon-btn { width: 40px; height: 40px; }
+  .header-actions .icon-btn svg { width: 19px; height: 19px; }
+  .theme-btn svg, .theme-btn .ti { width: 21px; height: 21px; }
+  #hdr-actions .btn { padding-inline: 14px; min-height: 40px; font-size: 15.5px; }
+}
+@media (max-width: 340px) { #hdr-actions .btn { display: none; } } /* 320px phones: Sign up / Log in stay in the menu */
+@media (max-width: 370px) { .site-header .brand { font-size: 17.5px; } #hdr-actions .btn { padding-inline: 11px; } .site-header .bar { padding-inline: 8px 6px; } }
+
+/* ---------- Light theme: tokens ---------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f2e9; --bg-raised: #fbf9f4;
+  --surface: rgba(255, 255, 255, 0.58); --surface-2: rgba(255, 255, 255, 0.72); --surface-3: rgba(255, 255, 255, 0.9);
+  --glass-strong: rgba(255, 255, 255, 0.9);
+  --border: rgba(70, 55, 20, 0.13); --border-soft: rgba(70, 55, 20, 0.08);
+  --highlight: inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  --text: #1d1a12; --text-2: #4a4638; --text-3: #6a6555;
+  --accent: #a15e08; --accent-2: #0f9d6c; --accent-rgb: 161, 94, 8; --on-accent: #1b1405;
+  --focus: #b7790f;
+  --glow-shadow: 0 10px 24px rgba(214, 150, 40, 0.34);
+  --nav-active: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.78));
+  --bad: #d23f3f; --good: #1f9d57; --warn: #f1a51f;
+  --violet: #c4602c; --blue: #149668; --teal: #18b07a; --amber: #ecac3e; --emerald: #14a874;
+  --shadow: 0 12px 32px rgba(90, 70, 30, 0.12); --shadow-up: 0 30px 60px -22px rgba(90, 70, 30, 0.3);
+  --sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.18) 34%, transparent 62%);
+  --glass-blur: blur(20px) saturate(185%);
+  --glass-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.85), inset 0 1px 1px #fff, inset 0 -1px 1px rgba(120, 95, 40, 0.1), 0 0 0 1px rgba(90, 70, 30, 0.08);
+  --press-img: radial-gradient(circle at var(--rx, 50%) var(--ry, 50%), rgba(214, 140, 20, var(--ra)) 0, rgba(214, 140, 20, calc(var(--ra) * 0.55)) calc(var(--rr) * 0.55), rgba(214, 140, 20, 0) var(--rr));
+}
+
+/* ---------- Light theme: canvas ---------- */
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(circle var(--blob) at 0% 3%, rgba(248, 196, 96, 0.55), rgba(248, 196, 96, 0) 100%),
+    radial-gradient(circle calc(var(--blob) * 1.1) at 100% 30%, rgba(110, 222, 184, 0.45), rgba(110, 222, 184, 0) 100%),
+    radial-gradient(circle calc(var(--blob) * 1.05) at 0% 62%, rgba(255, 214, 150, 0.45), rgba(255, 214, 150, 0) 100%),
+    radial-gradient(circle var(--blob) at 100% 88%, rgba(248, 170, 130, 0.38), rgba(248, 170, 130, 0) 100%);
+}
+[data-theme="light"] body::after { opacity: 0.25; mix-blend-mode: multiply; }
+[data-theme="light"] .section-raised { background: rgba(255, 255, 255, 0.35); }
+[data-theme="light"] .glow { background: radial-gradient(closest-side, rgba(20, 168, 116, 0.2), rgba(20, 168, 116, 0.07) 55%, rgba(20, 168, 116, 0) 100%); }
+[data-theme="light"] .glow-b { background: radial-gradient(closest-side, rgba(236, 172, 62, 0.3), rgba(236, 172, 62, 0.1) 55%, rgba(236, 172, 62, 0) 100%); }
+[data-theme="light"] .hl { color: #a15e08; }
+[data-theme="light"] ::selection { background: #f2c45e; color: #1b1405; }
+
+/* ---------- Light theme: glass surfaces ---------- */
+[data-theme="light"] .card-2 { background-color: rgba(255, 255, 255, 0.5); }
+[data-theme="light"] .tabs, [data-theme="light"] .seg, [data-theme="light"] .searchbar { box-shadow: var(--glass-edge), 0 8px 24px rgba(90, 70, 30, 0.1); }
+[data-theme="light"] .searchbar:focus-within { box-shadow: var(--glass-edge), 0 0 0 2px var(--focus), 0 0 24px -4px rgba(214, 150, 40, 0.4); }
+[data-theme="light"] .acard:hover { background-color: rgba(255, 255, 255, 0.82); box-shadow: var(--glass-edge), 0 30px 60px -26px var(--a1, var(--emerald)), var(--shadow-up); }
+[data-theme="light"] .hero-frame { box-shadow: var(--glass-edge), 0 40px 80px -30px rgba(90, 70, 30, 0.4); }
+[data-theme="light"] .pv-loading, [data-theme="light"] .skel { background: linear-gradient(100deg, rgba(70, 55, 20, 0.05) 30%, rgba(70, 55, 20, 0.12) 50%, rgba(70, 55, 20, 0.05) 70%); background-size: 200% 100%; }
+[data-theme="light"] .paycard, [data-theme="light"] .sys, [data-theme="light"] .bigcode, [data-theme="light"] .filelist li, [data-theme="light"] .co-pv, [data-theme="light"] .mb-item {
+  background-color: rgba(255, 255, 255, 0.55); box-shadow: inset 0 0 0 1px var(--border-soft), inset 0 1px 1px #fff;
+}
+[data-theme="light"] .hero-mascot { filter: drop-shadow(0 14px 16px rgba(90, 70, 30, 0.35)); }
+[data-theme="light"] .olist li + li, [data-theme="light"] .table td { box-shadow: inset 0 1px 1px rgba(70, 55, 20, 0.08); }
+[data-theme="light"] .table tr:hover td { background: rgba(255, 255, 255, 0.5); }
+[data-theme="light"] .table th { color: var(--text-3); }
+
+/* ---------- Light theme: header, footer, menus ---------- */
+[data-theme="light"] .nav a:hover { background-color: rgba(255, 255, 255, 0.75); }
+[data-theme="light"] .nav a[aria-current="page"] { background-color: rgba(255, 255, 255, 0.95); box-shadow: 0 2px 10px rgba(90, 70, 30, 0.14), inset 0 1px 1px #fff; color: var(--text); }
+[data-theme="light"] .site-footer { background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.15)); box-shadow: inset 0 1px 1px #fff; }
+[data-theme="light"] .menu-pop, [data-theme="light"] .toast, [data-theme="light"] dialog.modal { box-shadow: var(--glass-edge), 0 24px 60px -18px rgba(90, 70, 30, 0.35); }
+[data-theme="light"] .menu-pop hr, [data-theme="light"] .side .sep { background: rgba(70, 55, 20, 0.12); }
+[data-theme="light"] .toast.ok { background-color: #dff7ea; color: #0b5a37; } [data-theme="light"] .toast.bad { background-color: #fde3e3; color: #8e2020; }
+[data-theme="light"] dialog.modal::backdrop, [data-theme="light"] dialog.modal[open]::backdrop { background: rgba(60, 48, 18, 0.36); }
+[data-theme="light"] .mobile-nav { background: rgba(250, 247, 240, 0.96); }
+[data-theme="light"] .demo-notice { background: rgba(236, 172, 62, 0.24); }
+[data-theme="light"] .preview-notice { background: #fff3cf; color: #5c4300; }
+
+/* ---------- Light theme: buttons, tabs, pills ---------- */
+[data-theme="light"] .btn, [data-theme="light"] .icon-btn, [data-theme="light"] .chip, [data-theme="light"] .pagination button { box-shadow: var(--glass-edge), 0 6px 18px rgba(90, 70, 30, 0.12); }
+[data-theme="light"] .btn:hover, [data-theme="light"] .icon-btn:hover, [data-theme="light"] .chip:hover, [data-theme="light"] .pagination button:hover { background-color: rgba(255, 255, 255, 0.92); }
+[data-theme="light"] .btn-primary, [data-theme="light"] .chip.on, [data-theme="light"] .chip[aria-pressed="true"], [data-theme="light"] .pagination button[aria-current="page"], [data-theme="light"] .pill-accent, [data-theme="light"] .mobile-nav .btn-primary {
+  box-shadow: var(--gold-edge), var(--glow-shadow);
+}
+[data-theme="light"] .btn-ghost { box-shadow: inset 0 0 0 1px rgba(70, 55, 20, 0.28); }
+[data-theme="light"] .btn-ghost:hover { background-color: rgba(255, 255, 255, 0.55); }
+[data-theme="light"] .chip .n { color: var(--text-3); }
+[data-theme="light"] .tabs a, [data-theme="light"] .tabs button, [data-theme="light"] .seg button { color: #5a5546; }
+[data-theme="light"] .tabs a:hover, [data-theme="light"] .tabs button:hover { color: var(--text); }
+[data-theme="light"] .tabs [aria-current="page"], [data-theme="light"] .tabs [aria-selected="true"], [data-theme="light"] .tabs [aria-current="page"]:hover, [data-theme="light"] .tabs [aria-selected="true"]:hover,
+[data-theme="light"] .seg button[aria-pressed="true"], [data-theme="light"] .side a[aria-current="page"] {
+  color: var(--text); box-shadow: inset 0 1px 1px #fff, 0 4px 14px rgba(90, 70, 30, 0.18), 0 0 0 1px rgba(90, 70, 30, 0.06);
+}
+@media (forced-colors: none) {
+  [data-theme="light"] .pui-motion-pill { background: var(--nav-active); box-shadow: inset 0 1px 1px #fff, 0 4px 14px rgba(90, 70, 30, 0.2), 0 0 0 1px rgba(90, 70, 30, 0.06); }
+  [data-theme="light"] .tabs.pui-pill-ready > [aria-current="page"], [data-theme="light"] .tabs.pui-pill-ready > [aria-selected="true"],
+  [data-theme="light"] .tabs.pui-pill-ready > [aria-current="page"]:hover, [data-theme="light"] .tabs.pui-pill-ready > [aria-selected="true"]:hover,
+  [data-theme="light"] .seg.pui-pill-ready > [aria-pressed="true"] { color: var(--text); }
+}
+[data-theme="light"] .pill { background-color: rgba(70, 55, 20, 0.07); box-shadow: inset 0 0 0 1px rgba(70, 55, 20, 0.13), inset 0 1px 1px rgba(255, 255, 255, 0.7); }
+[data-theme="light"] .pill-free, [data-theme="light"] .pill-good { background-color: rgba(15, 157, 108, 0.14); color: #0a6b49; box-shadow: inset 0 0 0 1px rgba(15, 157, 108, 0.4); }
+[data-theme="light"] .pill-warn { background-color: rgba(220, 140, 0, 0.16); color: #7d4a00; box-shadow: inset 0 0 0 1px rgba(200, 125, 0, 0.45); }
+[data-theme="light"] .pill-bad { background-color: rgba(214, 64, 63, 0.12); color: #a02424; box-shadow: inset 0 0 0 1px rgba(214, 64, 63, 0.4); }
+[data-theme="light"] .pill-info, [data-theme="light"] .pill-draft { background-color: rgba(70, 55, 20, 0.07); color: var(--text); }
+[data-theme="light"] .pill-accent { background-color: #e2ad4c; color: #1b1405; }
+[data-theme="light"] .acard .price { color: #a15e08; }
+[data-theme="light"] .acard .price.free { color: #0a6b49; background-color: rgba(15, 157, 108, 0.14); box-shadow: inset 0 0 0 1px rgba(15, 157, 108, 0.4); }
+[data-theme="light"] .acard .save { background-color: rgba(255, 255, 255, 0.78); color: var(--text); box-shadow: inset 0 0 0 1px rgba(70, 55, 20, 0.16), inset 0 1px 1px #fff; }
+[data-theme="light"] .acard .save[aria-pressed="true"] { background-color: #e2ad4c; color: #1b1405; }
+
+/* ---------- Light theme: forms ---------- */
+[data-theme="light"] .input, [data-theme="light"] .select, [data-theme="light"] .textarea, [data-theme="light"] .code-input input {
+  background-color: rgba(255, 255, 255, 0.72); color: var(--text); box-shadow: inset 0 0 0 1px rgba(70, 55, 20, 0.16), inset 0 1px 1px #fff;
+}
+[data-theme="light"] .input:hover, [data-theme="light"] .select:hover, [data-theme="light"] .textarea:hover, [data-theme="light"] .input:focus, [data-theme="light"] .select:focus, [data-theme="light"] .textarea:focus, [data-theme="light"] .code-input input:focus { background-color: #fff; }
+[data-theme="light"] .input:focus, [data-theme="light"] .select:focus, [data-theme="light"] .textarea:focus, [data-theme="light"] .code-input input:focus { box-shadow: 0 0 0 2px var(--focus), 0 0 22px -6px rgba(214, 150, 40, 0.5); }
+[data-theme="light"] .input::placeholder, [data-theme="light"] .textarea::placeholder { color: #8a8472; }
+[data-theme="light"] .select option { background: #fff; color: #1d1a12; }
+[data-theme="light"] .searchbar input.input, [data-theme="light"] .searchbar input.input:hover, [data-theme="light"] .searchbar input.input:focus { background-color: transparent; box-shadow: none; }
+[data-theme="light"] .switch { background: rgba(70, 55, 20, 0.22); }
+[data-theme="light"] .switch:checked { background: var(--grad); }
+[data-theme="light"] .err { color: #c23a3a; }
+[data-theme="light"] .form-error { background: #fde3e3; color: #8e2020; } [data-theme="light"] .form-ok { background: #dff7ea; color: #0b5a37; }
+
+/* ---------- Light theme: dashboards ---------- */
+[data-theme="light"] .side a:hover { background-color: rgba(255, 255, 255, 0.65); }
+[data-theme="light"] .stat.hi2 { background-color: rgba(15, 157, 108, 0.14); background-image: linear-gradient(140deg, rgba(47, 209, 154, 0.38), rgba(47, 209, 154, 0.06) 60%); }
+[data-theme="light"] .stat.hi2 .k, [data-theme="light"] .stat.hi2 .d { color: #0b5a3d; }
+[data-theme="light"] .chart .gl { stroke: rgba(70, 55, 20, 0.12); }
+[data-theme="light"] .chart .bar { fill: #14a874; }
+
+/* ---------- Light theme: category cards and home tiles (light glass tinted by the item's colour, dark text) ---------- */
+[data-theme="light"] .ccard, [data-theme="light"] .ccard.acc-lime, [data-theme="light"] .ccard.acc-amber, [data-theme="light"] .ccard.acc-teal {
+  color: var(--text); background-color: rgba(255, 255, 255, 0.55);
+  background-image: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--a1, var(--blue)) 42%, transparent), transparent 64%), var(--sheen);
+}
+[data-theme="light"] .ccard h3, [data-theme="light"] .ccard p, [data-theme="light"] .ccard.acc-lime h3, [data-theme="light"] .ccard.acc-lime p,
+[data-theme="light"] .ccard.acc-amber h3, [data-theme="light"] .ccard.acc-amber p, [data-theme="light"] .ccard.acc-teal h3, [data-theme="light"] .ccard.acc-teal p { color: var(--text); }
+[data-theme="light"] .ccard .art .pv { box-shadow: 0 -6px 24px rgba(90, 70, 30, 0.22); }
+[data-theme="light"] .bento .b-a { color: var(--text); background-color: rgba(255, 255, 255, 0.55); background-image: radial-gradient(120% 100% at 0% 0%, rgba(47, 209, 154, 0.42), transparent 62%), var(--sheen); box-shadow: var(--glass-edge), 0 22px 54px -26px rgba(20, 168, 116, 0.55); }
+[data-theme="light"] .bento .b-d { color: var(--text); background-color: rgba(255, 255, 255, 0.55); background-image: radial-gradient(120% 100% at 100% 0%, rgba(236, 172, 62, 0.42), transparent 62%), var(--sheen); }
+[data-theme="light"] .bento .b-a h3, [data-theme="light"] .bento .b-a p, [data-theme="light"] .bento .b-d h3, [data-theme="light"] .bento .b-d p { color: var(--text); }
+
+/* ---------- Light theme: the code viewer stays dark (code reads best on dark), just more solid ---------- */
+[data-theme="light"] .viewer { background-color: rgba(18, 24, 21, 0.94); }
+[data-theme="light"] .viewer .lock-cta { background-color: rgba(18, 24, 21, 0.96); }
+[data-theme="light"] .viewer, [data-theme="light"] .viewer h3, [data-theme="light"] .viewer p { color: #efe9d8; }
+
+/* ---------- Light theme: the mascot's floating marks need darker ink on a light page ---------- */
+[data-theme="light"] .mascot .fx-z, [data-theme="light"] .mascot .fx-q { fill: #3b3626; }
+[data-theme="light"] .mascot .fx-star { fill: #e0a010; } [data-theme="light"] .mascot .fx-dot { fill: #b9770e; }
+
+/* ---------- Fallbacks ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  [data-theme="light"] .card, [data-theme="light"] .acard, [data-theme="light"] .panel, [data-theme="light"] .stat, [data-theme="light"] .side, [data-theme="light"] .state, [data-theme="light"] .rev, [data-theme="light"] details,
+  [data-theme="light"] .skel-card, [data-theme="light"] .hero-frame, [data-theme="light"] .side-pv, [data-theme="light"] .banner, [data-theme="light"] .tabs, [data-theme="light"] .searchbar, [data-theme="light"] .auth-card, [data-theme="light"] .seg,
+  [data-theme="light"] .site-header .bar, [data-theme="light"] .btn, [data-theme="light"] .icon-btn, [data-theme="light"] .chip, [data-theme="light"] .pagination button { background-color: rgba(255, 255, 255, 0.92); }
+  [data-theme="light"] .menu-pop, [data-theme="light"] .toast, [data-theme="light"] dialog.modal, [data-theme="light"] .mobile-nav { background-color: #fff; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="light"] .card, [data-theme="light"] .acard, [data-theme="light"] .panel, [data-theme="light"] .stat, [data-theme="light"] .side, [data-theme="light"] .state, [data-theme="light"] .rev, [data-theme="light"] details,
+  [data-theme="light"] .skel-card, [data-theme="light"] .hero-frame, [data-theme="light"] .side-pv, [data-theme="light"] .banner, [data-theme="light"] .tabs, [data-theme="light"] .searchbar, [data-theme="light"] .auth-card, [data-theme="light"] .seg,
+  [data-theme="light"] .site-header .bar, [data-theme="light"] .btn, [data-theme="light"] .icon-btn, [data-theme="light"] .chip, [data-theme="light"] .pagination button, [data-theme="light"] .ccard { background-color: rgba(255, 255, 255, 0.95); }
+}

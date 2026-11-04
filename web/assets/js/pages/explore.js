@@ -1,11 +1,11 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261103-mobilefix1';
-import { api as pageApi, qs } from '../lib/api.js?v=20261103-mobilefix1';
-import { $ as page$, $$ as page$$, esc, params, debounce, on as pageOn, cfg } from '../lib/dom.js?v=20261103-mobilefix1';
-import { assetCard } from '../lib/cards.js?v=20261103-mobilefix1';
-import { ACC } from '../lib/cards.js?v=20261103-mobilefix1';
-import { previewHTML } from '../lib/preview.js?v=20261103-mobilefix1';
-import { skeletonCards, errorState, emptyState } from '../lib/ui.js?v=20261103-mobilefix1';
-import { scrollBehavior } from '../lib/motion.js?v=20261103-mobilefix1';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261103-mascot2';
+import { api as pageApi, qs } from '../lib/api.js?v=20261103-mascot2';
+import { $ as page$, $$ as page$$, esc, params, debounce, on as pageOn, cfg } from '../lib/dom.js?v=20261103-mascot2';
+import { assetCard } from '../lib/cards.js?v=20261103-mascot2';
+import { ACC } from '../lib/cards.js?v=20261103-mascot2';
+import { previewHTML } from '../lib/preview.js?v=20261103-mascot2';
+import { skeletonCards, errorState, emptyState } from '../lib/ui.js?v=20261103-mascot2';
+import { scrollBehavior } from '../lib/motion.js?v=20261103-mascot2';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -40,7 +40,6 @@ function controls() {
 async function load() {
   if (scope.signal.aborted) return;
   const my = ++seq; sync(); controls(); chips();
-  $('#results').setAttribute('aria-busy', 'true');
   $('#results').innerHTML = skeletonCards(8); $('#pager').innerHTML = '';
   try {
     const r = await api.get('/api/assets' + qs({ q: state.q, category: state.category, price: state.price, sort: state.sort, tag: state.tag, page: state.page, limit: 12 }));
@@ -57,8 +56,6 @@ async function load() {
   } catch (e) {
     if (my !== seq) return;
     $('#results').innerHTML = `<div style="grid-column:1/-1">${errorState({ title: 'We could not load the library', body: e.message })}</div>`;
-  } finally {
-    if (my === seq && !scope.signal.aborted) $('#results')?.setAttribute('aria-busy', 'false');
   }
 }
 function pager(r) {
@@ -89,20 +86,13 @@ async function init() {
 }
 on(document, 'click', '[data-cat]', (e, b) => { state.category = b.dataset.cat; state.page = 1; load(); });
 on(document, 'click', '#price-tabs button', (e, b) => { state.price = b.dataset.price; state.page = 1; load(); });
-// The body also has data-page for routing; only pagination buttons should reload results.
-on(document, 'click', '#pager button[data-page]', (e, b) => { state.page = Number(b.dataset.page); load(); scrollTo({ top: $('.list-wrap').offsetTop - 80, behavior: scrollBehavior() }); });
+on(document, 'click', '[data-page]', (e, b) => { state.page = Number(b.dataset.page); load(); scrollTo({ top: $('.list-wrap').offsetTop - 80, behavior: scrollBehavior() }); });
 on(document, 'click', '[data-clear-tag]', () => { state.tag = ''; state.page = 1; load(); });
 on(document, 'click', '[data-reset]', () => { state.q = ''; state.price = ''; state.tag = ''; if (!inCat) state.category = ''; state.page = 1; load(); });
 on(document, 'click', '[data-retry]', () => load());
 $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; state.page = 1; load(); });
 const form = $('#search-form');
-if (form) {
-  form.addEventListener('submit', (e) => { e.preventDefault(); state.q = $('#q').value.trim(); state.page = 1; load(); });
-  const queueSearch = debounce(() => { state.q = $('#q').value.trim(); state.page = 1; load(); }, 350);
-  // Keep new input in state immediately. Otherwise the initial facets request
-  // can finish during the debounce window and overwrite what the visitor typed.
-  $('#q').addEventListener('input', (e) => { state.q = e.target.value; state.page = 1; queueSearch(); });
-}
+if (form) { form.addEventListener('submit', (e) => { e.preventDefault(); state.q = $('#q').value.trim(); state.page = 1; load(); }); $('#q').addEventListener('input', debounce(() => { state.q = $('#q').value.trim(); state.page = 1; load(); }, 350)); }
 init();
 
 }

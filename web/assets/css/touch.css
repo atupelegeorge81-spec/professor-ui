@@ -45,8 +45,7 @@ a, button, summary, label, [role="button"], .acard, .ccard, .chip, .btn, .icon-b
 .chip.on, .chip[aria-pressed="true"], .pagination button[aria-current="page"], .side a[aria-current="page"], .mobile-nav .btn-primary, .pill-accent {
   background-image: var(--press-img), var(--img, none); /* base rules reset the background shorthand on hover and selected states; put the images back */
 }
-/* Scaling from the contact point keeps a native edge tap inside the control. */
-[data-pressed] { --ra: 0.3; --rr: var(--rt, 220px); transform-origin: var(--rx, 50%) var(--ry, 50%); }
+[data-pressed] { --ra: 0.3; --rr: var(--rt, 220px); }
 .btn[data-pressed], .icon-btn[data-pressed], .chip[data-pressed], .tabs > [data-pressed], .seg > [data-pressed], .pagination button[data-pressed],
 .nav a[data-pressed], .side a[data-pressed], .menu-pop [data-pressed], .mobile-nav [data-pressed], .toc a[data-pressed], .mb-item[data-pressed],
 .viewer .files button[data-pressed], .gbtn[data-pressed], .avatar[data-pressed], summary[data-pressed], .linklike[data-pressed] {
@@ -73,9 +72,7 @@ details > summary { border-radius: var(--r-md); }
 p a:active, .prose a:active, .linklike[data-pressed] { opacity: 0.65; }
 
 /* Cards: press down, brighten the edge, glow with the item's own colour */
-/* Preserve staggered card reveals alongside the new press transition. */
-.acard, .ccard { transition: transform var(--press-out), box-shadow 0.3s var(--ease), background 0.2s, filter 0.2s, opacity 440ms var(--motion-in); }
-.acard.reveal, .ccard.reveal { transition-delay: 0s, 0s, 0s, 0s, var(--d, 0ms); }
+.acard, .ccard { transition: transform var(--press-out), box-shadow 0.3s var(--ease), background 0.2s, filter 0.2s; }
 .acard[data-pressed], .ccard[data-pressed] {
   transform: scale(0.972); filter: brightness(1.07); transition-duration: 0.1s;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.26), inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 14px 44px -18px var(--a1, var(--emerald));

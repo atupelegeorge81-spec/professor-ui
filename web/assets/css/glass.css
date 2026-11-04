@@ -68,27 +68,6 @@ h1, h2, h3, h4 { font-weight: 800; letter-spacing: -0.02em; }
   padding-inline: 12px 8px; border-radius: 999px; background-color: var(--surface); background-image: var(--sheen);
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--glass-edge), var(--shadow);
 }
-/* The wider liquid-font navigation needs the compact menu a little earlier. */
-@media (max-width: 1120px) {
-  .nav { display: none; }
-  .menu-btn { display: inline-grid; }
-  /* Keep the floating pill away from both screen edges on phones/tablets. */
-  .site-header .bar { width: calc(100% - 24px); width: calc(100% - clamp(24px, 8vw, 32px)); }
-}
-/* Keep the wider liquid-font brand on one line beside the mobile actions. */
-@media (max-width: 640px) {
-  .site-header .bar { gap: 8px; }
-  .site-header .brand { gap: 8px; font-size: 19px; white-space: nowrap; flex-shrink: 0; }
-  .site-header .brand svg { width: 32px; height: 32px; flex: none; }
-  .header-actions { gap: 6px; }
-  .site-header .header-actions .btn { padding-inline: 12px; font-size: 15px; }
-}
-/* A signed-out 320px header has three controls; keep all of them inside the pill
-   without shrinking the 32px mascot or the 44px menu touch target. */
-@media (max-width: 350px) {
-  .site-header .brand { font-size: 17px; }
-  .site-header .header-actions .btn { padding-inline: 8px; }
-}
 .nav a:hover, .nav a[aria-current="page"] { background-color: rgba(255, 255, 255, 0.1); }
 .nav a[aria-current="page"] { box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35); color: var(--text); }
 .site-footer { background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18); }
