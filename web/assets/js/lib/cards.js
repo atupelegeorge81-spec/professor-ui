@@ -1,8 +1,8 @@
 // Asset card + category card markup.
-import { esc, money, compact } from './dom.js?v=20261104-googlecancel1';
-import { icon } from './icons.js?v=20261104-googlecancel1';
-import { previewHTML } from './preview.js?v=20261104-googlecancel1';
-import { stars } from './ui.js?v=20261104-googlecancel1';
+import { esc, money, compact } from './dom.js?v=20261104-password1';
+import { icon } from './icons.js?v=20261104-password1';
+import { previewHTML } from './preview.js?v=20261104-password1';
+import { stars } from './ui.js?v=20261104-password1';
 
 export const ACC = { portfolios: 'violet', websites: 'blue', dashboards: 'teal', 'ui-components': 'amber', 'buttons-animations': 'lime' };
 

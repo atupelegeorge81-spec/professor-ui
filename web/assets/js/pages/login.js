@@ -1,8 +1,8 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261104-googlecancel1';
-import { api as pageApi } from '../lib/api.js?v=20261104-googlecancel1';
-import { $ as page$, params, setBusy, safeNext } from '../lib/dom.js?v=20261104-googlecancel1';
-import { head, demoButton, googleButton, showError, fieldError, emailOk, sidePanel } from '../lib/auth-ui.js?v=20261104-googlecancel1';
-import { signInEmail, firebaseEnabled, firebaseError, missingFirebaseUser } from '../lib/firebase-flow.js?v=20261104-googlecancel1';
+import { boot as pageBoot } from '../lib/boot.js?v=20261104-password1';
+import { api as pageApi } from '../lib/api.js?v=20261104-password1';
+import { $ as page$, params, setBusy, safeNext } from '../lib/dom.js?v=20261104-password1';
+import { head, demoButton, googleButton, showError, fieldError, emailOk, sidePanel } from '../lib/auth-ui.js?v=20261104-password1';
+import { signInEmail, firebaseEnabled, firebaseError, missingFirebaseUser } from '../lib/firebase-flow.js?v=20261104-password1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

@@ -1,12 +1,12 @@
-import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261104-googlecancel1';
-import { api as pageApi, qs } from '../lib/api.js?v=20261104-googlecancel1';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, compact, catLabel, cfg, setBusy, debounce, params } from '../lib/dom.js?v=20261104-googlecancel1';
-import { icon } from '../lib/icons.js?v=20261104-googlecancel1';
-import { barChart } from '../lib/charts.js?v=20261104-googlecancel1';
-import { toast as pageToast, confirmDialog as pageConfirmDialog, emptyState, errorState, statusPill, skeletonRows, stars } from '../lib/ui.js?v=20261104-googlecancel1';
-import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-googlecancel1';
-import { previewHTML } from '../lib/preview.js?v=20261104-googlecancel1';
-import { retireDialog } from '../lib/motion.js?v=20261104-googlecancel1';
+import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261104-password1';
+import { api as pageApi, qs } from '../lib/api.js?v=20261104-password1';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, compact, catLabel, cfg, setBusy, debounce, params } from '../lib/dom.js?v=20261104-password1';
+import { icon } from '../lib/icons.js?v=20261104-password1';
+import { barChart } from '../lib/charts.js?v=20261104-password1';
+import { toast as pageToast, confirmDialog as pageConfirmDialog, emptyState, errorState, statusPill, skeletonRows, stars } from '../lib/ui.js?v=20261104-password1';
+import { showError, fieldError } from '../lib/auth-ui.js?v=20261104-password1';
+import { previewHTML } from '../lib/preview.js?v=20261104-password1';
+import { retireDialog } from '../lib/motion.js?v=20261104-password1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -223,8 +223,8 @@ const views = {
         <label class="check"><input type="checkbox" class="switch" id="ra" ${s.reviews.requireApproval ? 'checked' : ''}><span>Hold new reviews until I approve them</span></label><button class="btn btn-primary" type="submit">Save store</button></form></section>
       <section class="panel"><h3>Payments</h3><form id="pf" class="stack" novalidate><p class="small muted">Provider: <b style="color:var(--text)">${esc(s.payment.provider)}</b>${s.payment.provider === 'mock' ? '. Test mode: no real money moves.' : ''}</p>
         <div class="field"><label for="pk">Public key</label><input class="input" id="pk" value="${esc(s.payment.publicKey)}" autocomplete="off"></div>
-        <div class="field"><label for="sk">Secret key</label><input class="input" id="sk" type="password" value="${esc(s.payment.secretKey)}" autocomplete="off" placeholder="${s.payment.hasSecretKey ? '' : 'Not set'}"></div>
-        <div class="field"><label for="wk">Webhook signing secret</label><input class="input" id="wk" type="password" value="${esc(s.payment.webhookSecret)}" autocomplete="off" placeholder="${s.payment.hasWebhookSecret ? '' : 'Not set'}"></div>
+        <div class="field"><label for="sk">Secret key</label><input class="input" id="sk" type="password" data-password-toggle-label="secret key" value="${esc(s.payment.secretKey)}" autocomplete="off" placeholder="${s.payment.hasSecretKey ? '' : 'Not set'}"></div>
+        <div class="field"><label for="wk">Webhook signing secret</label><input class="input" id="wk" type="password" data-password-toggle-label="webhook secret" value="${esc(s.payment.webhookSecret)}" autocomplete="off" placeholder="${s.payment.hasWebhookSecret ? '' : 'Not set'}"></div>
         <div class="field"><label>Webhook URL</label><div class="row"><input class="input mono" readonly aria-label="Webhook URL" value="${esc(s.payment.webhookUrl)}" id="wu"><button type="button" class="btn" id="cp">Copy</button></div></div><button class="btn btn-primary" type="submit">Save payments</button></form></section>
       <section class="panel wide"><div class="row spread" style="margin-bottom:18px"><h3>System status</h3><button class="btn btn-sm" id="rf">${icon('refresh')}Re-check</button></div>
         <div class="sys-grid">${sc('Database', sys.database)}${sc('File storage', sys.storage)}${sc('Email', { ...sys.email, ok: true }, '')}${sc('Payments', sys.payment)}${sc('Google sign-in', sys.google)}

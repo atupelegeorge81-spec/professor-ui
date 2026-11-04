@@ -1,5 +1,5 @@
-import { configure } from './firebase-auth.js?v=20261104-googlecancel1';
-import { cfg, safeNext } from './dom.js?v=20261104-googlecancel1';
+import { configure } from './firebase-auth.js?v=20261104-password1';
+import { cfg, safeNext } from './dom.js?v=20261104-password1';
 
 let sdk;
 function firebase() {
