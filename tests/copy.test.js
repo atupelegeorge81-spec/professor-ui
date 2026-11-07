@@ -270,11 +270,19 @@ test('signup consent links to Terms and Privacy are visibly styled as links', ()
     '<a class="legal-link" href="/privacy" target="_blank" rel="noopener">Privacy policy</a>',
   ]);
   const head = read('web/layouts/_head.html');
-  includesAll(head, ['/assets/css/pages.css?v=20261105-legal1']);
+  includesAll(head, ['/assets/css/pages.css?v=20261107-cards1']);
   const pages = read('web/assets/css/pages.css');
   includesAll(pages, [
     '.check .legal-link, a.legal-link { color: var(--accent); font-weight: 600; text-decoration: underline;',
     '.check .legal-link:hover, a.legal-link:hover { color: var(--text); text-decoration-color: var(--accent); }',
     '.check .legal-link:focus-visible, a.legal-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }',
   ]);
+});
+
+test('asset cards show a plain rating and a downloads count instead of bracketed reviews and members', () => {
+  const cards = read('web/assets/js/lib/cards.js');
+  includesAll(cards, ["${stars(a.ratingAvg)}", "${compact(a.downloads || 0)} ${(a.downloads || 0) === 1 ? 'download' : 'downloads'}"]);
+  excludesAll(cards, ['stars(a.ratingAvg, a.ratingCount)', 'members', "'member'"]);
+  const ui = read('web/assets/js/lib/ui.js');
+  includesAll(ui, ['export const stars = (avg, count)']);
 });

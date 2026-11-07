@@ -1,8 +1,8 @@
 // Asset card + category card markup.
-import { esc, money, compact } from './dom.js?v=20261105-legal1';
-import { icon } from './icons.js?v=20261105-legal1';
-import { previewHTML } from './preview.js?v=20261105-legal1';
-import { stars } from './ui.js?v=20261105-legal1';
+import { esc, money, compact } from './dom.js?v=20261107-cards1';
+import { icon } from './icons.js?v=20261107-cards1';
+import { previewHTML } from './preview.js?v=20261107-cards1';
+import { stars } from './ui.js?v=20261107-cards1';
 
 export const ACC = { portfolios: 'violet', websites: 'blue', dashboards: 'teal', 'ui-components': 'amber', 'buttons-animations': 'lime' };
 
@@ -14,7 +14,7 @@ export function assetCard(a, { saved = false, owned = false, showSave = true } =
       <div class="meta">
         <div class="top"><h3>${esc(a.title)}</h3>${owned ? '<span class="pill pill-good">Owned</span>' : price}</div>
         <p class="sub">${esc(a.summary)}</p>
-        <div class="foot">${stars(a.ratingAvg, a.ratingCount)}<span>${compact(a.owners)} ${a.owners === 1 ? 'member' : 'members'}</span></div>
+        <div class="foot">${stars(a.ratingAvg)}<span>${compact(a.downloads || 0)} ${(a.downloads || 0) === 1 ? 'download' : 'downloads'}</span></div>
       </div>
     </a>
     ${showSave ? `<button class="save" type="button" data-save="${esc(a.slug)}" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save for later'}">${icon('bookmark')}</button>` : ''}
