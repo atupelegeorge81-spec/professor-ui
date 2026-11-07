@@ -1,26 +1,26 @@
 // Progressive same-origin navigation. Each request still reaches the server so
 // its page-level auth checks, redirects and cache policy remain authoritative.
-import { updateConfig } from './dom.js?v=20261107-save1';
-import { cleanupFX } from './boot.js?v=20261107-save1';
-import { installNavigator, navigate } from './navigate.js?v=20261107-save1';
-import { initMotion, syncMotion, transitionPage, captureDashboardPill, slideDashboardPill } from './motion.js?v=20261107-save1';
+import { updateConfig } from './dom.js?v=20261107-menu1';
+import { cleanupFX } from './boot.js?v=20261107-menu1';
+import { installNavigator, navigate } from './navigate.js?v=20261107-menu1';
+import { initMotion, syncMotion, transitionPage, captureDashboardPill, slideDashboardPill } from './motion.js?v=20261107-menu1';
 
 const modules = {
-  home: () => import('../pages/home.js?v=20261107-save1'),
-  explore: () => import('../pages/explore.js?v=20261107-save1'),
-  asset: () => import('../pages/asset.js?v=20261107-save1'),
-  login: () => import('../pages/login.js?v=20261107-save1'),
-  signup: () => import('../pages/signup.js?v=20261107-save1'),
-  'verify-email': () => import('../pages/verify-email.js?v=20261107-save1'),
-  'forgot-password': () => import('../pages/forgot-password.js?v=20261107-save1'),
-  'reset-password': () => import('../pages/reset-password.js?v=20261107-save1'),
-  checkout: () => import('../pages/checkout.js?v=20261107-save1'),
-  success: () => import('../pages/success.js?v=20261107-save1'),
-  member: () => import('../pages/member.js?v=20261107-save1'),
-  admin: () => import('../pages/admin.js?v=20261107-save1'),
-  static: () => import('../pages/static.js?v=20261107-save1'),
-  'dev-mailbox': () => import('../pages/dev-mailbox.js?v=20261107-save1'),
-  'dev-states': () => import('../pages/dev-states.js?v=20261107-save1'),
+  home: () => import('../pages/home.js?v=20261107-menu1'),
+  explore: () => import('../pages/explore.js?v=20261107-menu1'),
+  asset: () => import('../pages/asset.js?v=20261107-menu1'),
+  login: () => import('../pages/login.js?v=20261107-menu1'),
+  signup: () => import('../pages/signup.js?v=20261107-menu1'),
+  'verify-email': () => import('../pages/verify-email.js?v=20261107-menu1'),
+  'forgot-password': () => import('../pages/forgot-password.js?v=20261107-menu1'),
+  'reset-password': () => import('../pages/reset-password.js?v=20261107-menu1'),
+  checkout: () => import('../pages/checkout.js?v=20261107-menu1'),
+  success: () => import('../pages/success.js?v=20261107-menu1'),
+  member: () => import('../pages/member.js?v=20261107-menu1'),
+  admin: () => import('../pages/admin.js?v=20261107-menu1'),
+  static: () => import('../pages/static.js?v=20261107-menu1'),
+  'dev-mailbox': () => import('../pages/dev-mailbox.js?v=20261107-menu1'),
+  'dev-states': () => import('../pages/dev-states.js?v=20261107-menu1'),
 };
 
 let current = null;

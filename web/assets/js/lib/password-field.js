@@ -1,6 +1,6 @@
 // Progressive show/hide support for every password-type input. The native input
 // stays in place, so ids, names, validation and password managers keep working.
-import { icon } from './icons.js?v=20261107-save1';
+import { icon } from './icons.js?v=20261107-menu1';
 
 let serial = 0;
 

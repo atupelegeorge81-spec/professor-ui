@@ -93,7 +93,7 @@ html.theme-vt::view-transition-old(root) { z-index: 1; } html.theme-vt::view-tra
 [data-theme="light"] .menu-pop hr, [data-theme="light"] .side .sep { background: rgba(70, 55, 20, 0.12); }
 [data-theme="light"] .toast.ok { background-color: #dff7ea; color: #0b5a37; } [data-theme="light"] .toast.bad { background-color: #fde3e3; color: #8e2020; }
 [data-theme="light"] dialog.modal::backdrop, [data-theme="light"] dialog.modal[open]::backdrop { background: rgba(60, 48, 18, 0.36); }
-[data-theme="light"] .mobile-nav { background: rgba(250, 247, 240, 0.96); }
+[data-theme="light"] .mobile-nav { background: rgba(250, 247, 240, 0.98); }
 [data-theme="light"] .demo-notice { background: rgba(236, 172, 62, 0.24); }
 [data-theme="light"] .preview-notice { background: #fff3cf; color: #5c4300; }
 

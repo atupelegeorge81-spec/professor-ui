@@ -270,7 +270,7 @@ test('signup consent links to Terms and Privacy are visibly styled as links', ()
     '<a class="legal-link" href="/privacy" target="_blank" rel="noopener">Privacy policy</a>',
   ]);
   const head = read('web/layouts/_head.html');
-  includesAll(head, ['/assets/css/pages.css?v=20261107-save1']);
+  includesAll(head, ['/assets/css/pages.css?v=20261107-menu1']);
   const pages = read('web/assets/css/pages.css');
   includesAll(pages, [
     '.check .legal-link, a.legal-link { color: var(--accent); font-weight: 600; text-decoration: underline;',
@@ -314,4 +314,11 @@ test('cards never mark an item as owned, and the item Save button turns gold onc
     '.buy [data-act="save"][aria-pressed="true"] svg { color: var(--accent); fill: color-mix(in srgb, var(--accent) 22%, transparent); }',
   ]);
   excludesAll(components, ['.buy [data-act="save"][aria-pressed="true"] { background-color: #e2ad4c;']);
+});
+
+test('the mobile menu starts exactly below the floating header pill, with no gap that shows page content', () => {
+  const glass = read('web/assets/css/glass.css');
+  includesAll(glass, ['.mobile-nav { top: calc(10px + 62px); }', '.site-header { top: 10px; height: 62px;']);
+  includesAll(glass, ['background: rgba(6, 8, 7, 0.98); -webkit-backdrop-filter: blur(24px)']);
+  includesAll(read('web/assets/css/theme.css'), ['[data-theme="light"] .mobile-nav { background: rgba(250, 247, 240, 0.98); }']);
 });

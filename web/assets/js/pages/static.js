@@ -1,7 +1,7 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261107-save1';
-import { $ as page$, $$ as page$$, cfg, esc } from '../lib/dom.js?v=20261107-save1';
-import { mascot } from '../lib/mascot.js?v=20261107-save1';
-import { finishDisclosure } from '../lib/motion.js?v=20261107-save1';
+import { boot as pageBoot } from '../lib/boot.js?v=20261107-menu1';
+import { $ as page$, $$ as page$$, cfg, esc } from '../lib/dom.js?v=20261107-menu1';
+import { mascot } from '../lib/mascot.js?v=20261107-menu1';
+import { finishDisclosure } from '../lib/motion.js?v=20261107-menu1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
