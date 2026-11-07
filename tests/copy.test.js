@@ -269,6 +269,8 @@ test('signup consent links to Terms and Privacy are visibly styled as links', ()
     '<a class="legal-link" href="/terms" target="_blank" rel="noopener">Terms of use</a>',
     '<a class="legal-link" href="/privacy" target="_blank" rel="noopener">Privacy policy</a>',
   ]);
+  const head = read('web/layouts/_head.html');
+  includesAll(head, ['/assets/css/pages.css?v=20261105-legal1']);
   const pages = read('web/assets/css/pages.css');
   includesAll(pages, [
     '.check .legal-link, a.legal-link { color: var(--accent); font-weight: 600; text-decoration: underline;',
