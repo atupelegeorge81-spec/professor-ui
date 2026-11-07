@@ -1,11 +1,11 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261107-menu2';
-import { api as pageApi, qs } from '../lib/api.js?v=20261107-menu2';
-import { $ as page$, $$ as page$$, esc, params, debounce, on as pageOn, cfg } from '../lib/dom.js?v=20261107-menu2';
-import { assetCard } from '../lib/cards.js?v=20261107-menu2';
-import { ACC } from '../lib/cards.js?v=20261107-menu2';
-import { previewHTML } from '../lib/preview.js?v=20261107-menu2';
-import { skeletonCards, errorState, emptyState } from '../lib/ui.js?v=20261107-menu2';
-import { scrollBehavior } from '../lib/motion.js?v=20261107-menu2';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261107-pack2';
+import { api as pageApi, qs } from '../lib/api.js?v=20261107-pack2';
+import { $ as page$, $$ as page$$, esc, params, debounce, on as pageOn, cfg } from '../lib/dom.js?v=20261107-pack2';
+import { assetCard } from '../lib/cards.js?v=20261107-pack2';
+import { ACC } from '../lib/cards.js?v=20261107-pack2';
+import { previewHTML } from '../lib/preview.js?v=20261107-pack2';
+import { skeletonCards, errorState, emptyState } from '../lib/ui.js?v=20261107-pack2';
+import { scrollBehavior } from '../lib/motion.js?v=20261107-pack2';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -21,7 +21,7 @@ const inCat = location.pathname.startsWith('/c/');
 const fixedCat = inCat ? decodeURIComponent(location.pathname.split('/')[2] || '') : '';
 const p = params();
 const state = { q: p.q || '', category: fixedCat || p.category || '', price: p.price || '', sort: p.sort || 'newest', tag: p.tag || '', page: Number(p.page) || 1 };
-let facets = null; let saved = new Set(); let seq = 0;
+let isAdmin = false; let facets = null; let saved = new Set(); let seq = 0;
 
 function sync() {
   const q = qs({ q: state.q, category: inCat ? '' : state.category, price: state.price, sort: state.sort === 'newest' ? '' : state.sort, tag: state.tag, page: state.page > 1 ? state.page : '' });
@@ -43,7 +43,7 @@ async function load() {
   $('#results').setAttribute('aria-busy', 'true');
   $('#results').innerHTML = skeletonCards(8); $('#pager').innerHTML = '';
   try {
-    const r = await api.get('/api/assets' + qs({ q: state.q, category: state.category, price: state.price, sort: state.sort, tag: state.tag, page: state.page, limit: 12 }));
+    const r = await api.get('/api/assets' + qs({ drafts: isAdmin ? '1' : '', q: state.q, category: state.category, price: state.price, sort: state.sort, tag: state.tag, page: state.page, limit: 12 }));
     if (my !== seq) return;
     $('#result-count').textContent = r.total ? `${r.total} ${r.total === 1 ? 'item' : 'items'}` : '';
     if (!r.items.length) {
@@ -52,7 +52,7 @@ async function load() {
       $('#results').innerHTML = `<div style="grid-column:1/-1">${emptyState({ title: emptyCategory ? 'No projects in this category yet' : filtered ? 'No projects found' : 'Nothing here yet', body: emptyCategory ? 'Browse all projects to see what is available.' : filtered ? 'Change your search or clear a filter.' : 'There are no projects available yet.', mood: 'confused', action: filtered ? '<button class="btn btn-primary" data-reset>Clear filters</button>' : '<a class="btn btn-primary" href="/explore">Browse everything</a>' })}</div>`;
       return;
     }
-    $('#results').innerHTML = r.items.map((a) => assetCard(a, { saved: saved.has(a.id) })).join('');
+    $('#results').innerHTML = r.items.map((a) => assetCard(a, { saved: saved.has(a.id), admin: isAdmin })).join('');
     fx($('#results'));
     pager(r);
   } catch (e) {
@@ -74,8 +74,8 @@ function pager(r) {
 async function init() {
   const [f, user] = await Promise.all([api.get('/api/assets/facets').catch(() => null), getUser()]);
   if (scope.signal.aborted) return;
-  facets = f;
-  if (user) { const s = await api.get('/api/me/saved').catch(() => ({ items: [] })); if (scope.signal.aborted) return; saved = new Set(s.items.map((a) => a.id)); }
+  facets = f; isAdmin = !!(user && user.role === 'admin' && !user.readOnlyDemo);
+  if (user && !isAdmin) { const s = await api.get('/api/me/saved').catch(() => ({ items: [] })); if (scope.signal.aborted) return; saved = new Set(s.items.map((a) => a.id)); }
   if (inCat) {
     const c = facets && facets.categories.find((x) => x.id === fixedCat);
     if (!c) { scope.go('/404-category', { replace: true }); return; }

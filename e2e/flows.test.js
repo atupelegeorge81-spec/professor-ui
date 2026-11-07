@@ -129,14 +129,29 @@ test('admin: create an asset, it appears on the public site, a member cannot ope
   await page.waitForURL(/\/dashboard/);
   await page.goto(`${BASE}/admin/assets/new`);
   const title = `E2E Kit ${stamp}`;
-  const zipPath = path.join(tmp, 'kit.zip'); fs.writeFileSync(zipPath, createZip([{ name: 'index.html', data: Buffer.from('<h1>kit</h1>') }, { name: 'src/app.js', data: Buffer.from('console.log("hello from the kit")') }]));
-  const prevPath = path.join(tmp, 'preview.html'); fs.writeFileSync(prevPath, '<!doctype html><html><body style="background:#123;color:#fff;font:700 40px sans-serif;display:grid;place-items:center;height:100vh">E2E preview</body></html>');
-  await page.fill('#title', title); await page.selectOption('#category', 'ui-components'); await page.fill('#summary', 'Made by the browser test.'); await page.fill('#description', 'A kit created through the admin form.');
-  await page.fill('#price', '15000'); await page.selectOption('#status', 'published');
-  await page.setInputFiles('#code', zipPath); await page.setInputFiles('#preview', prevPath);
+  // One pack: the demo, the code, a license and a cover all live inside it.
+  const zipPath = path.join(tmp, 'kit.zip');
+  fs.writeFileSync(zipPath, createZip([
+    { name: 'index.html', data: Buffer.from('<!doctype html><html><body style="background:#123;color:#fff;font:700 40px sans-serif;display:grid;place-items:center;height:100vh">E2E preview</body></html>') },
+    { name: 'src/app.js', data: Buffer.from('console.log("hello from the kit")') },
+    { name: 'LICENSE', data: Buffer.from('MIT License\n\nCopyright (c) 2026 Professor UI') },
+    { name: 'pack.json', data: Buffer.from(JSON.stringify({ title, summary: 'Made by the browser test.', description: 'A kit created through the admin form.', demo: 'index.html' })) },
+  ]));
+  await page.setInputFiles('#pack', zipPath);
+  await page.selectOption('#category', 'ui-components');
+  await page.fill('#price', '15000');
   await page.click('button[type=submit]');
-  await page.waitForURL(/\/admin\/assets\/[^/]+\/edit/, { timeout: 15000 });
+  // Upload succeeds; the item stays a DRAFT until the cover is in place and Publish is pressed.
+  await page.waitForURL(/\/admin\/assets\/[^/]+\/edit/, { timeout: 30000 });
+  await page.waitForSelector('#st');                       // the live status checklist
   const slug = (await page.inputValue('#slug')); assert.ok(slug.includes('e2e-kit'));
+  assert.ok((await page.textContent('#st')).includes('Pack read'), 'the checklist reports the pack');
+  // Publish is only unlocked with a cover. Give it a picture cover, then publish.
+  const coverPath = path.join(tmp, 'cover.png');
+  fs.writeFileSync(coverPath, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==', 'base64'));
+  await page.setInputFiles('#cover', coverPath);
+  const publishBtn = page.locator('button:has-text("Publish")').first();
+  if (await publishBtn.count()) { await publishBtn.click(); await page.waitForTimeout(2500); }
   // public site, signed out
   const anon = await browser.newContext(); const pub = await anon.newPage();
   await pub.goto(`${BASE}/explore?q=${encodeURIComponent(title)}`);

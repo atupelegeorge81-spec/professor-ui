@@ -28,7 +28,8 @@ function createApp(overrides = {}) {
   const commerce = require('./services/commerce').create({ config, repos, payments, mailer });
   const downloads = require('./services/downloads').create({ config, repos, storage });
   const admin = require('./services/admin').create({ config, repos, storage, catalog, db });
-  const services = { auth, catalog, commerce, downloads, admin };
+  const cover = require('./services/cover').create({ config, repos, storage });
+  const services = { auth, catalog, commerce, downloads, admin, cover };
 
   const router = new Router();
   const deps = { config, db, repos, storage, mailer, payments, sessions, services, firebase, limiter: rl.limiter, limiterStore: rl.store };

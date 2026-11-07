@@ -31,7 +31,7 @@ test('dashboard tab scrollbar is hidden without disabling overflow', () => {
   assert.match(css, /\.dash-tabs::-webkit-scrollbar\s*\{[^}]*display:\s*none/);
   const head = read('web/layouts/_head.html');
   assert.match(head, /components\.css\?v=20261102-mobile2/);
-  assert.match(head, /mobile-tabs\.js\?v=20261107-menu2/);
+  assert.match(head, /mobile-tabs\.js\?v=20261107-pack2/);
   assert.match(css, /\.tabs \[aria-current="page"\]:hover[^}]*color:\s*#000/);
 });
 

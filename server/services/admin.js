@@ -33,7 +33,7 @@ function create({ config, repos, storage, catalog, db }) {
       const a = await repos.assets.byId(id);
       if (!a) throw notFound('That item does not exist.');
       const [stats, owners, code] = await Promise.all([repos.orders.perAsset(id), repos.entitlements.forAsset(id), repos.assets.latestFile(id, 'code')]);
-      return { asset: { ...catalog.present(a, { admin: true }), license: a.license, tags: a.tags, techStack: a.techStack }, stats: { ...stats, owners: owners.length, downloads: a.downloads, views: a.views, ratingAvg: a.ratingAvg, ratingCount: a.ratingCount }, owners, code: code ? { filename: code.filename, size: code.size, sha256: code.sha256, uploadedAt: code.created_at } : null };
+      return { asset: { ...catalog.present(a, { admin: true }), license: a.license, tags: a.tags, techStack: a.techStack }, stats: { ...stats, owners: owners.length, downloads: a.downloads, views: a.views, ratingAvg: a.ratingAvg, ratingCount: a.ratingCount }, owners, pack: (() => { try { return a.packReport ? JSON.parse(a.packReport) : null; } catch { return null; } })(), code: code ? { filename: code.filename, size: code.size, sha256: code.sha256, uploadedAt: code.created_at } : null };
     },
 
     async settings() {

@@ -1,12 +1,12 @@
 // Runs on every page: header state, mobile menu, footer year, reveals, tilt, counters, previews, save buttons.
-import { $, $$, esc, on, cfg, initials } from './dom.js?v=20261107-menu2';
-import { api } from './api.js?v=20261107-menu2';
-import { icon } from './icons.js?v=20261107-menu2';
-import { hydratePreviews, cleanupPreviews } from './preview.js?v=20261107-menu2';
-import { toast } from './ui.js?v=20261107-menu2';
-import { navigate } from './navigate.js?v=20261107-menu2';
-import { motionAllowed } from './motion.js?v=20261107-menu2';
-import { watchPasswordFields } from './password-field.js?v=20261107-menu2';
+import { $, $$, esc, on, cfg, initials } from './dom.js?v=20261107-pack2';
+import { api } from './api.js?v=20261107-pack2';
+import { icon } from './icons.js?v=20261107-pack2';
+import { hydratePreviews, cleanupPreviews } from './preview.js?v=20261107-pack2';
+import { toast } from './ui.js?v=20261107-pack2';
+import { navigate } from './navigate.js?v=20261107-pack2';
+import { motionAllowed } from './motion.js?v=20261107-pack2';
+import { watchPasswordFields } from './password-field.js?v=20261107-pack2';
 
 let userP;
 export const getUser = (force = false) => (userP && !force ? userP : (userP = api.get('/api/auth/me').then((r) => r.user).catch(() => null)));
@@ -66,11 +66,18 @@ function header(user, scope) {
     slot.innerHTML = `<a class="btn btn-ghost" href="/login">Log in</a><a class="btn btn-primary" href="/signup">Sign up</a>`;
     if (mobile) mobile.insertAdjacentHTML('beforeend', `<a class="btn btn-primary btn-block" href="/signup">Create account</a><a class="btn btn-block" href="/login">Log in</a>`);
   } else {
-    const admin = user.role === 'admin';
+    const admin = user.role === 'admin' && !user.readOnlyDemo;
+    // The admin is the store owner: they never buy, so the member screens (library, purchases, saved, dashboard) and Help are not shown to them.
+    const items = admin
+      ? `<a href="/admin" role="menuitem">Admin dashboard</a><a href="/admin/assets/new" role="menuitem">Add an asset</a><a href="/explore" role="menuitem">View the store</a><a href="/dashboard/settings" role="menuitem">Settings</a>`
+      : `<a href="/dashboard/library" role="menuitem">My library</a><a href="/dashboard/purchases" role="menuitem">Purchases</a><a href="/dashboard/saved" role="menuitem">Saved</a><a href="/dashboard/settings" role="menuitem">Settings</a>${user.role === 'admin' ? '<hr><a href="/admin" role="menuitem">Admin dashboard</a>' : ''}`;
     slot.innerHTML = `<div class="user-menu"><button class="avatar" id="um-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu">${esc(initials(user.name))}</button>
       <div class="menu-pop" id="um-pop" role="menu" hidden><div class="who"><b>${esc(user.name)}</b><span>${user.readOnlyDemo ? 'Shared read-only demo' : esc(user.email)}</span></div>
-      <a href="/dashboard/library" role="menuitem">My library</a><a href="/dashboard/purchases" role="menuitem">Purchases</a><a href="/dashboard/saved" role="menuitem">Saved</a><a href="/dashboard/settings" role="menuitem">Settings</a>${admin ? '<hr><a href="/admin" role="menuitem">Admin dashboard</a>' : ''}<hr><button id="logout" role="menuitem">Log out</button></div></div>`;
-    if (mobile) mobile.insertAdjacentHTML('beforeend', `<a href="/dashboard/library">My library</a><a href="/dashboard">Dashboard</a>${admin ? '<a href="/admin">Admin</a>' : ''}<button class="btn btn-block" id="logout-m">Log out</button>`);
+      ${items}<hr><button id="logout" role="menuitem">Log out</button></div></div>`;
+    if (mobile) { mobile.querySelectorAll('[data-who]').forEach((n) => n.remove()); mobile.insertAdjacentHTML('beforeend', admin
+      ? `<a href="/admin" data-who>Admin dashboard</a><a href="/admin/assets/new" data-who>Add an asset</a><button class="btn btn-block" id="logout-m" data-who>Log out</button>`
+      : `<a href="/dashboard/library" data-who>My library</a><a href="/dashboard" data-who>Dashboard</a>${user.role === 'admin' ? '<a href="/admin" data-who>Admin</a>' : ''}<button class="btn btn-block" id="logout-m" data-who>Log out</button>`); }
+    if (admin) document.querySelectorAll('a[href="/help"], a[href="/dashboard/library"][data-foot], .foot-member').forEach((n) => n.remove());
     const btn = $('#um-btn'), pop = $('#um-pop');
     const close = () => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
     btn.addEventListener('click', (e) => { e.stopPropagation(); const open = pop.hidden; pop.hidden = !open; btn.setAttribute('aria-expanded', String(open)); });
@@ -81,7 +88,7 @@ function header(user, scope) {
   const out = async () => {
     try { await api.post('/api/auth/logout'); } catch { /* already out */ }
     if (cfg.firebase && cfg.firebase.enabled) {
-      try { const { logoutFirebase } = await import('./firebase-flow.js?v=20261107-menu2'); await logoutFirebase(); } catch { /* backend logout is already complete */ }
+      try { const { logoutFirebase } = await import('./firebase-flow.js?v=20261107-pack2'); await logoutFirebase(); } catch { /* backend logout is already complete */ }
     }
     // Reset Firebase's popup/gapi runtime as well as the persisted user. Soft
     // navigation keeps that runtime alive and can poison the next popup attempt.
@@ -153,6 +160,7 @@ export async function boot({ requireUser = false, requireAdmin = false, scope = 
   const user = await getUser(true);
   if (scope?.signal.aborted || !page.isConnected) return null;
   demoNotice(user); header(user, scope); markNav(user);
+  if (user && user.role === 'admin' && !user.readOnlyDemo && /^\/dashboard(\/(library|purchases|saved|billing))?\/?$/.test(location.pathname)) { navigate('/admin', { replace: true }); return null; }
   if (requireUser && !user) { navigate(`/login?next=${encodeURIComponent(location.pathname + location.search)}`, { replace: true }); return null; }
   if (requireAdmin && (!user || user.readOnlyDemo || user.role !== 'admin')) { navigate('/login', { replace: true }); return null; }
   return user;

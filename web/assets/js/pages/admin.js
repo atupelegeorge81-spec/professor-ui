@@ -1,12 +1,12 @@
-import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261107-menu2';
-import { api as pageApi, qs } from '../lib/api.js?v=20261107-menu2';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, compact, catLabel, cfg, setBusy, debounce, params } from '../lib/dom.js?v=20261107-menu2';
-import { icon } from '../lib/icons.js?v=20261107-menu2';
-import { barChart } from '../lib/charts.js?v=20261107-menu2';
-import { toast as pageToast, confirmDialog as pageConfirmDialog, emptyState, errorState, statusPill, skeletonRows, stars } from '../lib/ui.js?v=20261107-menu2';
-import { showError, fieldError } from '../lib/auth-ui.js?v=20261107-menu2';
-import { previewHTML } from '../lib/preview.js?v=20261107-menu2';
-import { retireDialog } from '../lib/motion.js?v=20261107-menu2';
+import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261107-pack2';
+import { api as pageApi, qs } from '../lib/api.js?v=20261107-pack2';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, compact, catLabel, cfg, setBusy, debounce, params } from '../lib/dom.js?v=20261107-pack2';
+import { icon } from '../lib/icons.js?v=20261107-pack2';
+import { barChart } from '../lib/charts.js?v=20261107-pack2';
+import { toast as pageToast, confirmDialog as pageConfirmDialog, emptyState, errorState, statusPill, skeletonRows, stars } from '../lib/ui.js?v=20261107-pack2';
+import { showError, fieldError } from '../lib/auth-ui.js?v=20261107-pack2';
+import { previewHTML } from '../lib/preview.js?v=20261107-pack2';
+import { retireDialog } from '../lib/motion.js?v=20261107-pack2';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -73,62 +73,125 @@ const views = {
   async 'asset-form'() {
     const id = location.pathname.match(/\/assets\/([^/]+)\/edit/)?.[1]; let D = null;
     if (id) { try { D = await api.get(`/api/admin/assets/${id}`); } catch (e) { root.innerHTML = e.status === 404 ? emptyState({ title: 'Item not found', body: 'It may have been deleted.', mood: 'sad', action: '<a class="btn btn-primary" href="/admin/assets">Back to assets</a>' }) : errorState({ body: e.message }); return; } }
-    const a = D ? D.asset : { title: '', slug: '', category: '', summary: '', description: '', tags: [], techStack: [], license: 'standard', accent: 'violet', isFree: false, price: '', featured: false, status: 'draft' };
     scope.title(`${D ? 'Edit' : 'Add'} asset · ${cfg.storeName}`);
+    const minor = 10 ** (cfg.minorUnits || 0);
+    const ok = (t) => `<span class="pk-i good" aria-hidden="true">✓</span>${t}`; const warn = (t) => `<span class="pk-i warn" aria-hidden="true">!</span>${t}`; const bad = (t) => `<span class="pk-i bad" aria-hidden="true">×</span>${t}`; const wait = (t) => `<span class="pk-i wait" aria-hidden="true"></span>${t}`;
+    const kb = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+
+    // ---------- NEW: one zip, three small choices ----------
+    if (!D) {
+      root.innerHTML = head('Add an asset', 'Drop one ZIP. The demo, code, license and cover are found inside it, and the details are read from it.') + `
+      <form id="f" class="pk-new panel stack" novalidate>
+        <label class="pk-drop" id="drop" for="pack"><span class="pk-ico">${icon('upload')}</span><b id="pack-t">Choose the pack (.zip)</b><span class="muted small" id="pack-s">or drop it here. Demo + code + license in one file; a cover.mp4 or cover.png inside is used as the card cover.</span></label>
+        <input id="pack" name="pack" type="file" accept=".zip,application/zip" hidden>
+        <div class="two"><div class="field"><label for="category">Category</label><select class="select" id="category"><option value="">Pick for me (you can change it)</option>${cfg.categories.map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('')}</select></div>
+          <div class="field"><label for="price">Price (${esc(cfg.currency)})</label><input class="input" id="price" inputmode="numeric" placeholder="e.g. 15000"><label class="check" style="margin-top:8px"><input type="checkbox" class="switch" id="isFree"><span>This item is free</span></label></div></div>
+        <div class="banner warn" id="err" hidden></div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit" id="go">Upload and check</button>
+        <p class="hint">After the upload you see what was found and whether the cover is ready. Nothing is public until you press Publish.</p>
+      </form>`;
+      const f = $('#f'); const input = $('#pack'); const drop = $('#drop'); const free = $('#isFree');
+      const show = (file) => { $('#pack-t').textContent = file ? file.name : 'Choose the pack (.zip)'; $('#pack-s').textContent = file ? `${kb(file.size)} ready to upload` : 'or drop it here.'; drop.classList.toggle('has', !!file); };
+      input.addEventListener('change', () => show(input.files[0]));
+      ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+      ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
+      drop.addEventListener('drop', (e) => { const file = e.dataTransfer?.files?.[0]; if (file) { const dt = new DataTransfer(); dt.items.add(file); input.files = dt.files; show(file); } });
+      free.addEventListener('change', () => { $('#price').disabled = free.checked; if (free.checked) $('#price').value = ''; });
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault(); const er = $('#err'); er.hidden = true; const file = input.files[0];
+        const fail = (m) => { er.textContent = m; er.hidden = false; er.scrollIntoView({ block: 'nearest' }); };
+        if (!file) return fail('Choose the ZIP pack first.');
+        if (!free.checked && !(Number($('#price').value) > 0)) return fail('Enter a price above 0, or tick "This item is free".');
+        const fd = new FormData(); fd.append('pack', file, file.name); fd.append('isFree', free.checked ? 'true' : 'false');
+        if (!free.checked) fd.append('price', String(Math.round(Number($('#price').value) * minor))); if ($('#category').value) fd.append('category', $('#category').value);
+        const btn = $('#go'); setBusy(btn, true, 'Uploading and checking');
+        try { const r = await api.form('POST', '/api/admin/assets', fd); toast('Pack uploaded'); scope.go(`/admin/assets/${r.asset.id}/edit`); }
+        catch (x) { setBusy(btn, false); fail(x.message); }
+      });
+      return;
+    }
+
+    // ---------- EDIT: status first, details below ----------
     const acc = { violet: '#c4602c', blue: '#149668', teal: '#18b07a', lime: '#d7f50a', amber: '#ecac3e' };
-    root.innerHTML = head(D ? `Edit ${a.title}` : 'Add an asset', `<a href="/admin/assets" style="color:var(--accent)">Back to assets</a>`, D ? `<a class="btn" href="/asset/${esc(a.slug)}" target="_blank" rel="noopener">View public page</a>` : '') + `
+    let poll = 0;
+    const checks = () => {
+      const a = D.asset; const p = D.pack; const rows = [];
+      if (p) {
+        rows.push(`<li>${ok(`Pack read: <b>${num(p.code.files)} file${p.code.files === 1 ? '' : 's'}</b> for customers (${kb(p.code.bytes)})${p.code.top?.length ? `<small class="sub2">${p.code.top.slice(0, 6).map((t) => `${esc(t.name)} ${t.files}`).join(' · ')}</small>` : ''}`)}</li>`);
+        rows.push(`<li>${p.demo.found ? ok(`Demo found: <b>${esc(p.demo.dir + p.demo.entry)}</b> (${esc(p.demo.how)}), ${num(p.demo.files)} file${p.demo.files === 1 ? '' : 's'}. ${p.demo.partOfDownload ? 'It is part of the project, so customers get it too.' : 'Kept out of the customer download.'}`) : warn('No demo page. The card shows the cover only.')}</li>`);
+        rows.push(`<li>${p.license.found ? ok(`License file: <b>${esc(p.license.path)}</b>`) : warn('No LICENSE file in the pack (the store license you pick still applies).')}</li>`);
+      } else rows.push(`<li>${D.code ? ok(`Code: <b>${esc(D.code.filename)}</b> (${kb(D.code.size)})`) : bad('No code uploaded yet')}</li><li>${a.previewUrl ? ok('Live demo uploaded') : warn('No live demo')}</li>`);
+      const cs = a.coverStatus;
+      if (a.coverUrl || a.coverVideoUrl) rows.push(`<li>${ok(`Cover ready${a.coverVideoUrl ? ' (looping video)' : ' (picture)'}${a.coverNote === 'auto' ? ', made from your demo' : a.coverNote === 'pack' ? ', from your pack' : a.coverNote === 'manual' ? ', uploaded by you' : ''}`)}${a.coverNote && a.coverNote.startsWith('auto (') ? `<small class="sub2">${esc(a.coverNote)}</small>` : ''}</li>`);
+      else if (cs === 'pending') rows.push(`<li>${wait('Making the cover from your demo… this takes about 15 seconds. You can keep this page open.')}</li>`);
+      else rows.push(`<li>${bad(`No cover yet. ${esc(a.coverNote || 'Put cover.png or cover.mp4 in the pack, or upload a cover below.')}`)}</li>`);
+      (p?.warnings || []).forEach((w) => rows.push(`<li>${warn(esc(w))}</li>`));
+      return rows.join('');
+    };
+    const coverBox = () => { const a = D.asset; return a.coverVideoUrl ? `<video class="pk-cover" src="${esc(a.coverVideoUrl)}" ${a.coverUrl ? `poster="${esc(a.coverUrl)}"` : ''} muted loop playsinline autoplay></video>` : a.coverUrl ? `<img class="pk-cover" src="${esc(a.coverUrl)}" alt="Cover">` : `<div class="pk-cover none">${a.coverStatus === 'pending' ? '<i class="spin"></i>' : 'No cover'}</div>`; };
+    const live = () => D.asset.status === 'published';
+    const canPublish = () => !!(D.code && (D.asset.coverUrl || D.asset.coverVideoUrl));
+    const paint = () => {
+      const a = D.asset;
+      $('#st').innerHTML = `<div class="row spread"><h3>${live() ? 'Live in the store' : 'Draft: not public yet'}</h3>${statusPill(a.status)}</div>
+        <div class="pk-grid"><div>${coverBox()}</div><ul class="pk-list">${checks()}</ul></div>
+        <div class="row pk-actions">
+          ${live() ? '<button class="btn" id="unpub" type="button">Unpublish</button>' : `<button class="btn btn-primary" id="pub" type="button" ${canPublish() ? '' : 'disabled'}>Publish</button>`}
+          <a class="btn" href="/explore" target="_blank" rel="noopener">See it on Explore</a><a class="btn" href="/asset/${esc(a.slug)}" target="_blank" rel="noopener">Open its page</a>
+          ${D.asset.previewUrl ? `<button class="btn" id="regen" type="button" ${a.coverStatus === 'pending' ? 'disabled' : ''}>Make the cover again</button>` : ''}
+          <label class="btn" for="newpack" role="button">Replace the pack</label><input id="newpack" type="file" accept=".zip,application/zip" hidden>
+        </div>${!canPublish() && !live() ? '<p class="hint">Publish unlocks when the code is in and the cover is ready.</p>' : ''}`;
+      if (a.coverStatus === 'pending' && !poll) poll = setInterval(refresh, 2000);
+      if (a.coverStatus !== 'pending' && poll) { clearInterval(poll); poll = 0; }
+    };
+    const refresh = async () => { if (scope.signal.aborted) { clearInterval(poll); return; } try { D = await api.get(`/api/admin/assets/${id}`); paint(); } catch { /* try again on the next tick */ } };
+    scope.signal.addEventListener('abort', () => clearInterval(poll));
+    const a = D.asset;
+    root.innerHTML = head(`Edit ${a.title}`, `<a href="/admin/assets" style="color:var(--accent)">Back to assets</a>`) + `
+    <section class="panel stack pk-status" id="st" aria-live="polite"></section>
     <form id="f" class="af" data-unsaved-guard novalidate>
-      <div class="af-main">
-        <section class="panel stack"><h3>Details</h3>
-          <div class="field"><label for="title">Title</label><input class="input" id="title" name="title" maxlength="80" value="${esc(a.title)}" required></div>
-          <div class="two"><div class="field"><label for="slug">Web address</label><input class="input" id="slug" name="slug" value="${esc(a.slug)}" placeholder="auto from title"><div class="hint">/asset/<span id="slug-p">${esc(a.slug || 'your-title')}</span></div></div>
-          <div class="field"><label for="category">Category</label><select class="select" id="category" name="category" required><option value="">Choose</option>${cfg.categories.map((c) => `<option value="${esc(c.id)}" ${a.category === c.id ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}</select></div></div>
-          <div class="field"><label for="summary">Short summary</label><input class="input" id="summary" name="summary" maxlength="160" value="${esc(a.summary)}"><div class="hint"><span id="sc">${(a.summary || '').length}</span> of 160. Shown on the card.</div></div>
-          <div class="field"><label for="description">Description</label><textarea class="textarea" id="description" name="description" rows="7" maxlength="5000">${esc(a.description)}</textarea></div>
-          <div class="two"><div class="field"><label for="tags">Tags</label><input class="input" id="tags" name="tags" value="${esc((a.tags || []).join(', '))}" placeholder="react, tailwind, dark"></div>
-          <div class="field"><label for="techStack">Tech stack</label><input class="input" id="techStack" name="techStack" value="${esc((a.techStack || []).join(', '))}" placeholder="HTML, CSS, JS"></div></div>
-        </section>
-        <section class="panel stack"><h3>Files</h3>
-          <div class="field"><label for="code">Code (ZIP)</label><input class="input file" id="code" name="code" type="file" accept=".zip"><div class="hint">${D && D.code ? `Current: <b>${esc(D.code.filename)}</b> · ${esc((D.code.size / 1024).toFixed(0))} KB. Choose a file only to replace it.` : 'The private source buyers download. Never shown publicly.'}</div></div>
-          <div class="field"><label for="preview">Live preview (HTML or ZIP)</label><input class="input file" id="preview" name="preview" type="file" accept=".html,.htm,.zip"><div class="hint">Runs in a sandbox on the item page and cards. A single HTML file or a ZIP with index.html.</div></div>
-          <div class="field"><label for="cover">Cover image (optional)</label><input class="input file" id="cover" name="cover" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Used when there is no live preview.</div></div>
-        </section>
-      </div>
-      <aside class="af-side">
-        <section class="panel stack"><h3>Publish</h3>
-          <div class="field"><label for="status">Status</label><select class="select" id="status" name="status"><option value="draft" ${a.status !== 'published' ? 'selected' : ''}>Draft (hidden)</option><option value="published" ${a.status === 'published' ? 'selected' : ''}>Published</option></select></div>
-          <label class="check"><input type="checkbox" class="switch" id="featured" ${a.featured ? 'checked' : ''}><span>Feature on the home page</span></label>
-          <button class="btn btn-primary btn-lg btn-block" type="submit">${D ? 'Save changes' : 'Create asset'}</button>
-        </section>
-        <section class="panel stack"><h3>Price</h3>
-          <label class="check"><input type="checkbox" class="switch" id="isFree" ${a.isFree ? 'checked' : ''}><span>This item is free</span></label>
-          <div class="field" id="price-f"><label for="price">Price (${esc(cfg.currency)})</label><input class="input" id="price" name="price" inputmode="numeric" value="${a.isFree || !a.price ? '' : esc(String(a.price / (10 ** (cfg.minorUnits || 0))))}" placeholder="e.g. 25000"></div>
-          <div class="field"><label for="license">Licence</label><select class="select" id="license" name="license">${cfg.licenses.map((l) => `<option value="${esc(l.id)}" ${a.license === l.id ? 'selected' : ''}>${esc(l.label)}</option>`).join('')}</select></div>
-        </section>
-        <section class="panel stack"><h3>Card colour</h3><div class="swatches" role="radiogroup" aria-label="Card colour">${Object.entries(acc).map(([k, c]) => `<label class="sw"><input type="radio" name="accent" value="${k}" ${a.accent === k ? 'checked' : ''}><span style="background:${c}" title="${k}"></span><em class="sr">${k}</em></label>`).join('')}</div></section>
-        ${D ? `<section class="panel"><h3>Stats</h3><dl class="kv"><div><dt>Sales</dt><dd>${num(D.stats.sales)}</dd></div><div><dt>Revenue</dt><dd>${esc(money(D.stats.revenue))}</dd></div><div><dt>Members</dt><dd>${num(D.stats.owners)}</dd></div><div><dt>Views</dt><dd>${num(D.stats.views)}</dd></div><div><dt>Downloads</dt><dd>${num(D.stats.downloads)}</dd></div></dl></section>` : ''}
-      </aside>
+      <div class="af-main"><section class="panel stack"><h3>Details</h3>
+        <div class="field"><label for="title">Title</label><input class="input" id="title" name="title" maxlength="80" value="${esc(a.title)}" required></div>
+        <div class="field"><label for="category">Category</label><select class="select" id="category" required>${cfg.categories.map((c) => `<option value="${esc(c.id)}" ${a.category === c.id ? 'selected' : ''}>${esc(c.label)}</option>`).join('')}</select></div>
+        <div class="field"><label for="summary">Short summary</label><input class="input" id="summary" maxlength="160" value="${esc(a.summary)}"><div class="hint">Shown on the card. <span id="sc">${(a.summary || '').length}</span> of 160.</div></div>
+        <div class="field"><label for="description">Description</label><textarea class="textarea" id="description" rows="6" maxlength="5000">${esc(a.description)}</textarea></div>
+        <div class="two"><div class="field"><label for="tags">Tags</label><input class="input" id="tags" value="${esc((a.tags || []).join(', '))}"></div><div class="field"><label for="techStack">Tech stack</label><input class="input" id="techStack" value="${esc((a.techStack || []).join(', '))}"></div></div>
+      </section>
+      <details class="panel more"><summary>More options</summary><div class="stack" style="margin-top:16px">
+        <div class="field"><label for="slug">Web address</label><input class="input" id="slug" value="${esc(a.slug)}"><div class="hint">/asset/${esc(a.slug)}</div></div>
+        <div class="field"><label for="license">License</label><select class="select" id="license">${cfg.licenses.map((l) => `<option value="${esc(l.id)}" ${a.license === l.id ? 'selected' : ''}>${esc(l.label)}</option>`).join('')}</select></div>
+        <div class="field"><label>Card colour</label><div class="swatches" role="radiogroup">${Object.entries(acc).map(([k, c]) => `<label class="sw"><input type="radio" name="accent" value="${k}" ${a.accent === k ? 'checked' : ''}><i style="background:${c}"></i><span class="sr">${k}</span></label>`).join('')}</div></div>
+        <label class="check"><input type="checkbox" class="switch" id="featured" ${a.featured ? 'checked' : ''}><span>Feature on the home page</span></label>
+        <div class="field"><label for="cover">Upload a cover yourself (picture or short MP4/WebM)</label><input class="input file" id="cover" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm"><div class="hint">Replaces the automatic cover. Video: 4 MB at most, about 6 seconds, no sound.</div></div>
+      </div></details></div>
+      <aside class="af-side"><section class="panel stack"><h3>Price</h3>
+        <label class="check"><input type="checkbox" class="switch" id="isFree" ${a.isFree ? 'checked' : ''}><span>This item is free</span></label>
+        <div class="field" id="price-f"><label for="price">Price (${esc(cfg.currency)})</label><input class="input" id="price" inputmode="numeric" value="${a.isFree || !a.price ? '' : esc(String(a.price / minor))}"></div>
+        <div class="banner warn" id="ferr" hidden></div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Save changes</button></section>
+        <section class="panel"><h3>Stats</h3><dl class="kv"><div><dt>Sales</dt><dd>${num(D.stats.sales)}</dd></div><div><dt>Revenue</dt><dd>${esc(money(D.stats.revenue))}</dd></div><div><dt>Members</dt><dd>${num(D.stats.owners)}</dd></div><div><dt>Views</dt><dd>${num(D.stats.views)}</dd></div><div><dt>Downloads</dt><dd>${num(D.stats.downloads)}</dd></div></dl></section></aside>
     </form>`;
-    const f = $('#f'); const free = $('#isFree');
+    const f = $('#f'); const free = $('#isFree'); const fe = (m) => { const e = $('#ferr'); e.textContent = m; e.hidden = !m; };
     const sync = () => { $('#price-f').hidden = free.checked; }; free.addEventListener('change', sync); sync();
     $('#summary').addEventListener('input', (e) => { $('#sc').textContent = e.target.value.length; });
-    let slugTouched = !!a.slug; $('#slug').addEventListener('input', () => { slugTouched = true; $('#slug-p').textContent = $('#slug').value || 'your-title'; });
-    $('#title').addEventListener('input', (e) => { if (!slugTouched) { const s = e.target.value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); $('#slug').value = s; $('#slug-p').textContent = s || 'your-title'; } });
+    paint();
+    const send = async (fd, msg) => { try { const r = await api.form('PATCH', `/api/admin/assets/${id}`, fd); toast(msg); await refresh(); return r; } catch (x) { toast(x.message, 'bad'); return null; } };
+    on(root, 'click', '#pub', async (e, b) => { setBusy(b, true, 'Publishing'); const fd = new FormData(); fd.append('status', 'published'); const r = await send(fd, 'Published. It is live in the store now.'); if (!r) setBusy(b, false); });
+    on(root, 'click', '#unpub', async (e, b) => { const fd = new FormData(); fd.append('status', 'draft'); await send(fd, 'Back to draft'); });
+    on(root, 'click', '#regen', async (e, b) => { setBusy(b, true, 'Starting'); try { const r = await api.post(`/api/admin/assets/${id}/cover/regenerate`, {}); D.asset = { ...D.asset, ...r.asset }; await refresh(); } catch (x) { toast(x.message, 'bad'); setBusy(b, false); } });
+    root.addEventListener('change', async (e) => { if (e.target.id !== 'newpack' || !e.target.files[0]) return; const fd = new FormData(); fd.append('pack', e.target.files[0], e.target.files[0].name); toast('Uploading the new pack…'); await send(fd, 'Pack replaced'); e.target.value = ''; }, { signal: scope.signal });
     f.addEventListener('submit', async (e) => {
-      e.preventDefault(); showError(f, ''); let bad = false;
-      const t = $('#title'), c = $('#category'), p = $('#price');
-      if (t.value.trim().length < 3) { fieldError(t, 'The title needs at least 3 characters.'); bad = true; } else fieldError(t, '');
-      if (!c.value) { fieldError(c, 'Pick a category.'); bad = true; } else fieldError(c, '');
-      if (!free.checked && !(Number(p.value) > 0)) { fieldError(p, 'Enter a price above 0.'); bad = true; } else fieldError(p, '');
-      if (bad) { f.querySelector('[aria-invalid]')?.focus(); return; }
+      e.preventDefault(); fe('');
+      if ($('#title').value.trim().length < 3) return fe('The title needs at least 3 characters.');
+      if (!free.checked && !(Number($('#price').value) > 0)) return fe('Enter a price above 0, or tick "This item is free".');
       const fd = new FormData();
-      ['title', 'slug', 'category', 'summary', 'description', 'tags', 'techStack', 'license', 'status'].forEach((k) => fd.append(k, $(`#${k}`).value));
+      [['title', 'title'], ['slug', 'slug'], ['category', 'category'], ['summary', 'summary'], ['description', 'description'], ['tags', 'tags'], ['techStack', 'techStack'], ['license', 'license']].forEach(([k, i]) => fd.append(k, $(`#${i}`).value));
       fd.append('accent', f.querySelector('[name=accent]:checked')?.value || 'violet'); fd.append('featured', $('#featured').checked ? 'true' : 'false'); fd.append('isFree', free.checked ? 'true' : 'false');
-      if (!free.checked) fd.append('price', String(Math.round(Number(p.value) * (10 ** (cfg.minorUnits || 0)))));
-      ['code', 'preview', 'cover'].forEach((k) => { const file = $(`#${k}`).files[0]; if (file) fd.append(k, file, file.name); });
+      if (!free.checked) fd.append('price', String(Math.round(Number($('#price').value) * minor)));
+      const cv = $('#cover').files[0]; if (cv) fd.append('cover', cv, cv.name);
       const btn = f.querySelector('[type=submit]'); setBusy(btn, true, 'Saving');
-      try { const r = await api.form(D ? 'PATCH' : 'POST', D ? `/api/admin/assets/${id}` : '/api/admin/assets', fd); delete f.dataset.unsaved; toast(D ? 'Changes saved' : 'Asset created'); if (!D) scope.go(`/admin/assets/${r.asset.id}/edit`); else { setBusy(btn, false); scope.go(location.href, { replace: true }); } }
-      catch (x) { setBusy(btn, false); showError(f, x.message); }
+      try { await api.form('PATCH', `/api/admin/assets/${id}`, fd); delete f.dataset.unsaved; toast('Changes saved'); await refresh(); $('#cover').value = ''; } catch (x) { fe(x.message); }
+      setBusy(btn, false);
     });
   },
 

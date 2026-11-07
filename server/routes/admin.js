@@ -3,7 +3,7 @@ const { bad, notFound, forbidden } = require('../util/errors');
 const { requireAdmin } = require('../http/middleware');
 
 module.exports = function register(r, d) {
-  const { config, repos, services: { catalog, commerce, admin }, sessions } = d;
+  const { config, repos, services: { catalog, commerce, admin, cover }, sessions } = d;
   const A = requireAdmin;
   const pageOf = (q) => ({ page: Math.max(1, parseInt(q.page, 10) || 1), limit: Math.min(100, Math.max(1, parseInt(q.limit, 10) || 20)) });
 
@@ -16,11 +16,16 @@ module.exports = function register(r, d) {
     ctx.json({ items: rs.rows.map((a) => catalog.present(a, { admin: true })), total: rs.total, page, pages: Math.max(1, Math.ceil(rs.total / limit)) });
   });
   r.get('/api/admin/assets/:id', A, async (ctx) => ctx.json(await admin.assetDetail(ctx.params.id)));
+  const origin = (ctx) => `http://127.0.0.1:${ctx.req.socket.localPort}`;
   r.post('/api/admin/assets', A, async (ctx) => {
-    const a = await catalog.createAsset(ctx.body, ctx.files);
+    const a = await cover.afterSave(await catalog.createAsset(ctx.body, ctx.files), origin(ctx));
     ctx.json({ ok: true, asset: catalog.present(a, { admin: true }) }, 201);
   });
-  const update = async (ctx) => { const a = await catalog.updateAsset(ctx.params.id, ctx.body, ctx.files); ctx.json({ ok: true, asset: catalog.present(a, { admin: true }) }); };
+  const update = async (ctx) => { const a = await cover.afterSave(await catalog.updateAsset(ctx.params.id, ctx.body, ctx.files), origin(ctx)); ctx.json({ ok: true, asset: catalog.present(a, { admin: true }) }); };
+  r.post('/api/admin/assets/:id/cover/regenerate', A, async (ctx) => {
+    const a = await cover.regenerate(ctx.params.id, origin(ctx)); if (!a) throw notFound('That item does not exist.');
+    ctx.json({ ok: true, asset: catalog.present(a, { admin: true }) });
+  });
   r.patch('/api/admin/assets/:id', A, update);
   r.put('/api/admin/assets/:id', A, update);
   r.delete('/api/admin/assets/:id', A, async (ctx) => {

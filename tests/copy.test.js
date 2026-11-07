@@ -270,7 +270,7 @@ test('signup consent links to Terms and Privacy are visibly styled as links', ()
     '<a class="legal-link" href="/privacy" target="_blank" rel="noopener">Privacy policy</a>',
   ]);
   const head = read('web/layouts/_head.html');
-  includesAll(head, ['/assets/css/pages.css?v=20261107-menu2']);
+  includesAll(head, ['/assets/css/pages.css?v=20261107-pack2']);
   const pages = read('web/assets/css/pages.css');
   includesAll(pages, [
     '.check .legal-link, a.legal-link { color: var(--accent); font-weight: 600; text-decoration: underline;',
@@ -305,8 +305,9 @@ test('footer no longer states the currency, and the light theme renders the code
 
 test('cards never mark an item as owned, and the item Save button turns gold once saved', () => {
   const cards = read('web/assets/js/lib/cards.js');
-  excludesAll(cards, ['Owned', 'pill-good']);
-  includesAll(cards, ['<div class="top"><h3>${esc(a.title)}</h3>${price}</div>']);
+  // The only pill allowed on a card is the admin Draft/Live badge; items are never marked as owned.
+  excludesAll(cards, ['Owned', 'owned']);
+  includesAll(cards, ["${admin ? `<span class=\"pill ${a.status === 'draft' ? 'pill-warn' : 'pill-good'}\">${a.status === 'draft' ? 'Draft' : 'Live'}</span>` : price}</div>"]);
 
   const components = read('web/assets/css/components.css');
   includesAll(components, [

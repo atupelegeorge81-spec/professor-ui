@@ -1,11 +1,11 @@
-import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261107-menu2';
-import { api as pageApi } from '../lib/api.js?v=20261107-menu2';
-import { $ as page$, esc, num, cfg } from '../lib/dom.js?v=20261107-menu2';
-import { icon } from '../lib/icons.js?v=20261107-menu2';
-import { mascot } from '../lib/mascot.js?v=20261107-menu2';
-import { previewHTML } from '../lib/preview.js?v=20261107-menu2';
-import { assetCard, categoryCard } from '../lib/cards.js?v=20261107-menu2';
-import { skeletonCards, errorState } from '../lib/ui.js?v=20261107-menu2';
+import { boot as pageBoot, fx as pageFx } from '../lib/boot.js?v=20261107-pack2';
+import { api as pageApi } from '../lib/api.js?v=20261107-pack2';
+import { $ as page$, esc, num, cfg } from '../lib/dom.js?v=20261107-pack2';
+import { icon } from '../lib/icons.js?v=20261107-pack2';
+import { mascot } from '../lib/mascot.js?v=20261107-pack2';
+import { previewHTML } from '../lib/preview.js?v=20261107-pack2';
+import { assetCard, categoryCard } from '../lib/cards.js?v=20261107-pack2';
+import { skeletonCards, errorState } from '../lib/ui.js?v=20261107-pack2';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

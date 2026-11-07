@@ -1,4 +1,5 @@
 'use strict';
+const pack = require('./pack');
 const path = require('node:path');
 const zip = require('../util/zip');
 const { uuid, sha256 } = require('../util/crypto');
@@ -33,16 +34,17 @@ const list = (v, max, len) => {
 function create({ config, repos, storage }) {
   const urls = {
     cover: (a) => (a.coverKey ? `/m/${a.id}/${a.coverKey.split('/').pop()}` : null),
+    coverVideo: (a) => (a.coverVideoKey ? `/m/${a.id}/${a.coverVideoKey.split('/').pop()}` : null),
     preview: (a) => (a.previewEntry ? `/p/${a.id}/${a.previewEntry}` : null),
   };
 
   function present(a, { admin = false } = {}) {
     const o = {
       id: a.id, slug: a.slug, title: a.title, summary: a.summary, description: a.description, category: a.category, tags: a.tags, techStack: a.techStack,
-      license: a.license, isFree: a.isFree, price: a.price, accent: a.accent, featured: a.featured, coverUrl: urls.cover(a), previewUrl: urls.preview(a),
+      license: a.license, isFree: a.isFree, price: a.price, accent: a.accent, featured: a.featured, coverUrl: urls.cover(a), coverVideoUrl: urls.coverVideo(a), previewUrl: urls.preview(a),
       owners: a.owners, downloads: a.downloads, ratingAvg: a.ratingAvg, ratingCount: a.ratingCount, publishedAt: a.publishedAt, createdAt: a.createdAt,
     };
-    if (admin) Object.assign(o, { status: a.status, views: a.views, isDemo: a.isDemo, updatedAt: a.updatedAt });
+    if (admin) Object.assign(o, { coverStatus: a.coverStatus, coverNote: a.coverNote, status: a.status, views: a.views, downloads: a.downloads, isDemo: a.isDemo, updatedAt: a.updatedAt });
     return o;
   }
 
@@ -100,10 +102,17 @@ function create({ config, repos, storage }) {
     for (const e of files) { if (zip.safeName(e.name) === null) throw bad('invalid_code_file', `The ZIP contains an unsafe path: ${e.name}`); if (e.encrypted) throw bad('invalid_code_file', 'Encrypted ZIPs are not supported.'); }
     return { count: files.length };
   }
+  const isMp4 = (b) => b.length > 12 && b.toString('ascii', 4, 8) === 'ftyp';
+  const isWebm = (b) => b.length > 4 && b.readUInt32BE(0) === 0x1a45dfa3;
   function checkCover(file) {
+    const video = isMp4(file.data) ? '.mp4' : isWebm(file.data) ? '.webm' : null;
+    if (video) {
+      if (file.data.length > 4 * 1048576) throw bad('cover_too_large', 'The cover video is too large (4 MB max). Use a shorter, smaller clip.');
+      return { ext: video, video: true };
+    }
     if (file.data.length > config.limits.coverBytes) throw bad('cover_too_large', 'The cover image is too large (3 MB max).');
     const ext = isPng(file.data) ? '.png' : isJpg(file.data) ? '.jpg' : isWebp(file.data) ? '.webp' : null;
-    if (!ext) throw bad('invalid_cover', 'The cover must be a PNG, JPG or WebP image.');
+    if (!ext) throw bad('invalid_cover', 'The cover must be a PNG, JPG or WebP image, or a short MP4/WebM video.');
     return { ext };
   }
   function checkPreview(file) {
@@ -161,12 +170,13 @@ function create({ config, repos, storage }) {
       for (const r of old) { try { await storage.delete(r.storage_key); } catch { /* ignore */ } await repos.assets.deleteFileRow(r.id); }
     }
     if (parsed.cover) {
-      await dropFiles(asset.id, 'cover');
+      await dropFiles(asset.id, 'cover'); await dropFiles(asset.id, 'cover_video');
       const key = `public/covers/${asset.id}/${uuid()}${parsed.cover.ext}`;
       const mime = mimeOf(key);
       await storage.put(key, files.cover.data, { contentType: mime });
-      await repos.assets.addFile({ assetId: asset.id, kind: 'cover', storageKey: key, filename: path.basename(key), size: files.cover.data.length, mime, sha256: sha256(files.cover.data) });
-      patch.cover_key = key;
+      await repos.assets.addFile({ assetId: asset.id, kind: parsed.cover.video ? 'cover_video' : 'cover', storageKey: key, filename: path.basename(key), size: files.cover.data.length, mime, sha256: sha256(files.cover.data) });
+      if (parsed.cover.video) { patch.cover_video_key = key; patch.cover_key = null; } else { patch.cover_key = key; patch.cover_video_key = null; }
+      patch.cover_status = 'ready'; patch.cover_note = parsed.packCover ? 'pack' : 'manual';
     }
     if (parsed.preview) {
       await dropFiles(asset.id, 'preview');
@@ -177,15 +187,31 @@ function create({ config, repos, storage }) {
         await storage.put(key, f.data, { contentType: mime });
         await repos.assets.addFile({ assetId: asset.id, kind: 'preview', storageKey: key, filename: f.name, size: f.data.length, mime });
       }
-      patch.preview_entry = `${ver}/index.html`;
+      patch.preview_entry = `${ver}/${parsed.preview.entry || 'index.html'}`;
+      if (!parsed.cover) { const was = asset.coverStatus === 'ready' && asset.coverNote !== 'auto' && (asset.coverKey || asset.coverVideoKey); if (!was) { patch.cover_status = 'pending'; patch.cover_note = ''; } }
     }
+    if (parsed.report) patch.pack_report = JSON.stringify(parsed.report);
     return patch;
   }
 
   function parseUploads(files) {
     const by = (f) => files.find((x) => x.field === f);
-    const out = { files: {}, parsed: {} };
-    const code = by('code'); const cover = by('cover'); const preview = by('preview');
+    const out = { files: {}, parsed: {}, meta: null };
+    const code = by('code'); const cover = by('cover'); const preview = by('preview'); const pk = by('pack');
+    if (pk) {
+      if (!/\.zip$/i.test(pk.filename)) throw bad('invalid_pack', 'The pack must be a .zip file.');
+      if (pk.data.length > config.limits.codeZipBytes) throw bad('pack_too_large', `The pack is too large (limit ${Math.round(config.limits.codeZipBytes / 1048576)} MB).`);
+      let sc; try { sc = pack.scan(pk.data, { filename: pk.filename }); } catch (e) { if (e.packError) throw bad('invalid_pack', e.message); throw e; }
+      if (sc.report.errors.length) { const err = bad('invalid_pack', sc.report.errors[0]); err.report = sc.report; throw err; }
+      let b; try { b = pack.build(sc.plan); } catch (e) { if (e.packError) throw bad('invalid_pack', e.message); throw e; }
+      const codeFile = { field: 'code', filename: `${slugify(sc.report.meta.title) || 'code'}.zip`, data: b.code };
+      out.parsed.code = checkCode(codeFile); out.files.code = codeFile;
+      if (b.preview) { out.parsed.preview = { kind: 'bundle', entry: b.preview.entry, files: b.preview.files }; out.files.preview = true; }
+      if (b.cover) { const cf = { field: 'cover', filename: `cover${b.cover.ext}`, data: b.cover.data }; out.parsed.cover = checkCover(cf); out.parsed.packCover = true; out.files.cover = cf; }
+      out.parsed.report = { ...sc.report, scannedAt: new Date().toISOString(), packName: pk.filename.slice(0, 120) };
+      out.meta = sc.report.meta;
+      return out;
+    }
     if (code) { out.parsed.code = checkCode(code); out.files.code = code; }
     if (cover) { out.parsed.cover = checkCover(cover); out.files.cover = cover; }
     if (preview) { out.parsed.preview = checkPreview(preview); out.files.preview = preview; }
@@ -194,21 +220,28 @@ function create({ config, repos, storage }) {
 
   async function ensurePublishable(asset, incoming) {
     const hasCode = incoming.code || (await repos.assets.latestFile(asset.id, 'code'));
-    const hasLook = incoming.preview || incoming.cover || asset.previewEntry || asset.coverKey;
+    const hasLook = incoming.preview || incoming.cover || asset.previewEntry || asset.coverKey || asset.coverVideoKey;
     if (!hasCode) throw bad('publish_needs_code', 'Upload the code ZIP before publishing.');
     if (!hasLook) throw bad('publish_needs_preview', 'Add a live preview (HTML) or a cover image before publishing.');
+    const hasCover = incoming.cover || asset.coverKey || asset.coverVideoKey;
+    if (!hasCover) {
+      if (asset.coverStatus === 'pending' && !incoming.preview) throw bad('publish_needs_cover', 'The cover is still being made. Wait a few seconds, then publish.');
+      throw bad('publish_needs_cover', 'Every item needs a cover. Put a cover.png or cover.mp4 in the pack, upload a cover, or press "Make the cover again".');
+    }
   }
 
   return {
     CATEGORIES, LICENSES, ACCENTS, present, urls,
 
     async createAsset(body, uploads) {
-      const f = parseFields(body, null);
       const up = parseUploads(uploads);
+      if (up.meta) { const m = up.meta; body = { title: m.title, summary: m.summary, description: m.description, tags: m.tags, techStack: m.techStack, category: m.category, license: 'standard', ...Object.fromEntries(Object.entries(body).filter(([, v]) => v !== undefined && v !== '')) }; }
+      const f = parseFields(body, null);
       if (await repos.assets.slugExists(f.slug)) throw conflict('slug_taken', 'Another item already uses that slug.');
       if ((f.status || 'draft') === 'published') {
         if (!up.parsed.code) throw bad('publish_needs_code', 'Upload the code ZIP before publishing.');
         if (!up.parsed.preview && !up.parsed.cover) throw bad('publish_needs_preview', 'Add a live preview (HTML) or a cover image before publishing.');
+        if (!up.parsed.cover) throw bad('publish_needs_cover', 'Every item needs a cover. Add a cover image/video, or create it as a draft and publish once the cover is ready.');
       }
       const asset = await repos.assets.create({
         slug: f.slug, title: f.title, summary: f.summary, description: f.description, category: f.category, tags: f.tags, techStack: f.tech_stack,
@@ -218,7 +251,9 @@ function create({ config, repos, storage }) {
         const patch = await storeFiles(asset, up.files, up.parsed);
         if (Object.keys(patch).length) await repos.assets.update(asset.id, patch);
       } catch (e) { await this.deleteAsset(asset.id).catch(() => {}); throw e; }
-      return repos.assets.byId(asset.id);
+      const made = await repos.assets.byId(asset.id);
+      if (made.status === 'published' && !(made.coverKey || made.coverVideoKey)) { await repos.assets.update(made.id, { status: 'draft', published_at: null }); made.status = 'draft'; made.demotedNoCover = true; }
+      return made;
     },
 
     async updateAsset(id, body, uploads) {
@@ -241,12 +276,12 @@ function create({ config, repos, storage }) {
     },
 
     /** Public shape for lists: only published assets. */
-    async listPublic(q) {
+    async listPublic(q, { admin = false } = {}) {
       const page = Math.max(1, parseInt(q.page, 10) || 1);
       const limit = Math.min(48, Math.max(1, parseInt(q.limit, 10) || 12));
       const price = q.price === 'free' ? true : q.price === 'paid' ? false : undefined;
-      const r = await repos.assets.list({ status: 'published', category: q.category || undefined, q: (q.q || '').trim() || undefined, free: price, tag: q.tag || undefined, featured: q.featured === '1', sort: q.sort, limit, offset: (page - 1) * limit });
-      return { items: r.rows.map((a) => present(a)), total: r.total, page, pages: Math.max(1, Math.ceil(r.total / limit)) };
+      const r = await repos.assets.list({ status: admin && q.drafts === '1' ? undefined : 'published', category: q.category || undefined, q: (q.q || '').trim() || undefined, free: price, tag: q.tag || undefined, featured: q.featured === '1', sort: q.sort, limit, offset: (page - 1) * limit });
+      return { items: r.rows.map((a) => present(a, { admin: admin && q.drafts === '1' })), total: r.total, page, pages: Math.max(1, Math.ceil(r.total / limit)) };
     },
   };
 }

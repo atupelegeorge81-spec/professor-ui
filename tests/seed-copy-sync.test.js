@@ -2,7 +2,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { makeApp, newAdmin, newMember } = require('./helpers/harness');
+const { makeApp, newAdmin, newMember, PNG_1X1 } = require('./helpers/harness');
 const { createZip, listEntries, readEntry } = require('../server/util/zip');
 const { SEED_COPY_EDITS, applyEdits, updateCodeZip, syncSeedCopy } = require('../seed/sync-copy');
 
@@ -27,6 +27,7 @@ async function magneticAsset(app, admin, { demo = true } = {}) {
   for (const [key, value] of Object.entries(fields)) form.append(key, typeof value === 'object' ? JSON.stringify(value) : String(value));
   form.append('code', new Blob([code]), 'magnetic-cursor.zip');
   form.append('preview', new Blob([preview]), 'index.html');
+  form.append('cover', new Blob([PNG_1X1]), 'cover.png');   // every published item needs a cover
   const response = await admin.req('POST', '/api/admin/assets', { form });
   assert.equal(response.status, 201, response.text);
   const asset = response.json.asset;
