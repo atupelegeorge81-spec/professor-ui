@@ -1,18 +1,18 @@
 // Asset card + category card markup.
-import { esc, money, compact } from './dom.js?v=20261107-theme1';
-import { icon } from './icons.js?v=20261107-theme1';
-import { previewHTML } from './preview.js?v=20261107-theme1';
-import { stars } from './ui.js?v=20261107-theme1';
+import { esc, money, compact } from './dom.js?v=20261107-save1';
+import { icon } from './icons.js?v=20261107-save1';
+import { previewHTML } from './preview.js?v=20261107-save1';
+import { stars } from './ui.js?v=20261107-save1';
 
 export const ACC = { portfolios: 'violet', websites: 'blue', dashboards: 'teal', 'ui-components': 'amber', 'buttons-animations': 'lime' };
 
-export function assetCard(a, { saved = false, owned = false, showSave = true } = {}) {
+export function assetCard(a, { saved = false, showSave = true } = {}) {
   const price = a.isFree ? '<span class="price free">Free</span>' : `<span class="price">${esc(money(a.price))}</span>`;
   return `<article class="acard acc-${esc(a.accent)} reveal" data-tilt>
     <a href="/asset/${esc(a.slug)}" class="stretch" aria-label="${esc(a.title)}">
       ${previewHTML(a)}
       <div class="meta">
-        <div class="top"><h3>${esc(a.title)}</h3>${owned ? '<span class="pill pill-good">Owned</span>' : price}</div>
+        <div class="top"><h3>${esc(a.title)}</h3>${price}</div>
         <p class="sub">${esc(a.summary)}</p>
         <div class="foot">${stars(a.ratingAvg)}<span>${compact(a.downloads || 0)} ${(a.downloads || 0) === 1 ? 'download' : 'downloads'}</span></div>
       </div>

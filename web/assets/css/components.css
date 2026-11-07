@@ -231,3 +231,10 @@ dialog.modal .acts { display: flex; gap: 10px; justify-content: flex-end; margin
   .site-header .btn-ghost { display: none; }
   .dash-head .searchbar.sm { width: 100%; }
 }
+
+/* ---------- Saved state on the item page's Save button: the bookmark icon and label turn gold, the surface stays neutral so it never reads as the main action ---------- */
+.buy [data-act="save"] { transition: background 0.18s, box-shadow 0.18s, color 0.18s; }
+.buy [data-act="save"] svg { transition: color 0.15s, fill 0.15s; }
+.buy [data-act="save"][aria-pressed="true"] { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.buy [data-act="save"][aria-pressed="true"] svg { color: var(--accent); fill: color-mix(in srgb, var(--accent) 22%, transparent); }
+.buy [data-act="save"][aria-pressed="true"]:hover { background: var(--surface-2); color: var(--accent); }

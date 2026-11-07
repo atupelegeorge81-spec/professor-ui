@@ -270,7 +270,7 @@ test('signup consent links to Terms and Privacy are visibly styled as links', ()
     '<a class="legal-link" href="/privacy" target="_blank" rel="noopener">Privacy policy</a>',
   ]);
   const head = read('web/layouts/_head.html');
-  includesAll(head, ['/assets/css/pages.css?v=20261107-theme1']);
+  includesAll(head, ['/assets/css/pages.css?v=20261107-save1']);
   const pages = read('web/assets/css/pages.css');
   includesAll(pages, [
     '.check .legal-link, a.legal-link { color: var(--accent); font-weight: 600; text-decoration: underline;',
@@ -301,4 +301,17 @@ test('footer no longer states the currency, and the light theme renders the code
     '[data-theme="light"] .viewer .wm span { color: rgba(70, 55, 20, 0.09); }',
   ]);
   excludesAll(theme, ['the code viewer stays dark', '[data-theme="light"] .viewer { background-color: rgba(18, 24, 21, 0.94); }']);
+});
+
+test('cards never mark an item as owned, and the item Save button turns gold once saved', () => {
+  const cards = read('web/assets/js/lib/cards.js');
+  excludesAll(cards, ['Owned', 'pill-good']);
+  includesAll(cards, ['<div class="top"><h3>${esc(a.title)}</h3>${price}</div>']);
+
+  const components = read('web/assets/css/components.css');
+  includesAll(components, [
+    '.buy [data-act="save"][aria-pressed="true"] { color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }',
+    '.buy [data-act="save"][aria-pressed="true"] svg { color: var(--accent); fill: color-mix(in srgb, var(--accent) 22%, transparent); }',
+  ]);
+  excludesAll(components, ['.buy [data-act="save"][aria-pressed="true"] { background-color: #e2ad4c;']);
 });

@@ -1,13 +1,13 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261107-theme1';
-import { api as pageApi } from '../lib/api.js?v=20261107-theme1';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, catLabel, cfg, setBusy } from '../lib/dom.js?v=20261107-theme1';
-import { icon } from '../lib/icons.js?v=20261107-theme1';
-import { previewHTML } from '../lib/preview.js?v=20261107-theme1';
-import { assetCard } from '../lib/cards.js?v=20261107-theme1';
-import { barChart } from '../lib/charts.js?v=20261107-theme1';
-import { toast as pageToast, confirmDialog, emptyState, errorState, statusPill, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261107-theme1';
-import { showError, fieldError } from '../lib/auth-ui.js?v=20261107-theme1';
-import { retireDialog } from '../lib/motion.js?v=20261107-theme1';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261107-save1';
+import { api as pageApi } from '../lib/api.js?v=20261107-save1';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, dateTime, ago, num, catLabel, cfg, setBusy } from '../lib/dom.js?v=20261107-save1';
+import { icon } from '../lib/icons.js?v=20261107-save1';
+import { previewHTML } from '../lib/preview.js?v=20261107-save1';
+import { assetCard } from '../lib/cards.js?v=20261107-save1';
+import { barChart } from '../lib/charts.js?v=20261107-save1';
+import { toast as pageToast, confirmDialog, emptyState, errorState, statusPill, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261107-save1';
+import { showError, fieldError } from '../lib/auth-ui.js?v=20261107-save1';
+import { retireDialog } from '../lib/motion.js?v=20261107-save1';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -83,7 +83,7 @@ const views = {
   async saved() {
     root.innerHTML = head('Saved items', 'Projects you have saved for later.') + `<div id="sv" class="grid grid-3" style="margin-top:32px">${skeletonCards(3)}</div>`;
     const { items } = await api.get('/api/me/saved');
-    const draw = (list) => { $('#sv').className = list.length ? 'grid grid-3' : ''; $('#sv').innerHTML = list.length ? list.map((a) => assetCard(a, { saved: true, owned: a.owned })).join('') : emptyState({ title: 'Nothing saved yet', body: 'Tap the bookmark on any card to keep it here.', action: '<a class="btn btn-primary" href="/explore">Browse the library</a>' }); fx($('#sv')); };
+    const draw = (list) => { $('#sv').className = list.length ? 'grid grid-3' : ''; $('#sv').innerHTML = list.length ? list.map((a) => assetCard(a, { saved: true })).join('') : emptyState({ title: 'Nothing saved yet', body: 'Tap the bookmark on any card to keep it here.', action: '<a class="btn btn-primary" href="/explore">Browse the library</a>' }); fx($('#sv')); };
     let list = items; draw(list);
     $('#sv').addEventListener('saved-change', (e) => { if (!e.detail.saved) { list = list.filter((a) => a.slug !== e.detail.slug); setTimeout(() => draw(list), 250); } });
   },

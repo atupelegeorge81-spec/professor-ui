@@ -1,6 +1,6 @@
 // Live previews: sandboxed iframes scaled to fit their frame, loaded only when they scroll near the viewport.
-import { esc } from './dom.js?v=20261107-theme1';
-import { mascot } from './mascot.js?v=20261107-theme1';
+import { esc } from './dom.js?v=20261107-save1';
+import { mascot } from './mascot.js?v=20261107-save1';
 
 const W0 = 1280;
 export function previewHTML(a, { live = false, ratio = '', w = W0 } = {}) {
