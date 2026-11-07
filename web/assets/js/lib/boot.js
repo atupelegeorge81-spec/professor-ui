@@ -1,12 +1,12 @@
 // Runs on every page: header state, mobile menu, footer year, reveals, tilt, counters, previews, save buttons.
-import { $, $$, esc, on, cfg, initials } from './dom.js?v=20261107-menu1';
-import { api } from './api.js?v=20261107-menu1';
-import { icon } from './icons.js?v=20261107-menu1';
-import { hydratePreviews, cleanupPreviews } from './preview.js?v=20261107-menu1';
-import { toast } from './ui.js?v=20261107-menu1';
-import { navigate } from './navigate.js?v=20261107-menu1';
-import { motionAllowed } from './motion.js?v=20261107-menu1';
-import { watchPasswordFields } from './password-field.js?v=20261107-menu1';
+import { $, $$, esc, on, cfg, initials } from './dom.js?v=20261107-menu2';
+import { api } from './api.js?v=20261107-menu2';
+import { icon } from './icons.js?v=20261107-menu2';
+import { hydratePreviews, cleanupPreviews } from './preview.js?v=20261107-menu2';
+import { toast } from './ui.js?v=20261107-menu2';
+import { navigate } from './navigate.js?v=20261107-menu2';
+import { motionAllowed } from './motion.js?v=20261107-menu2';
+import { watchPasswordFields } from './password-field.js?v=20261107-menu2';
 
 let userP;
 export const getUser = (force = false) => (userP && !force ? userP : (userP = api.get('/api/auth/me').then((r) => r.user).catch(() => null)));
@@ -81,7 +81,7 @@ function header(user, scope) {
   const out = async () => {
     try { await api.post('/api/auth/logout'); } catch { /* already out */ }
     if (cfg.firebase && cfg.firebase.enabled) {
-      try { const { logoutFirebase } = await import('./firebase-flow.js?v=20261107-menu1'); await logoutFirebase(); } catch { /* backend logout is already complete */ }
+      try { const { logoutFirebase } = await import('./firebase-flow.js?v=20261107-menu2'); await logoutFirebase(); } catch { /* backend logout is already complete */ }
     }
     // Reset Firebase's popup/gapi runtime as well as the persisted user. Soft
     // navigation keeps that runtime alive and can poison the next popup attempt.
@@ -108,7 +108,20 @@ function demoNotice(user) {
 
 function mobileMenu(scope) {
   const b = $('#menu-btn'), m = $('#mobile-nav'); if (!b || !m) return;
-  const setOpen = (open) => { m.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.innerHTML = icon(open ? 'x' : 'menu'); document.body.style.overflow = open ? 'hidden' : ''; };
+  // The floating header pill can sit lower than the CSS default (for example under the production preview notice),
+  // so the panel is measured against the header's real bottom edge to avoid a strip of page content showing through.
+  const place = () => {
+    const head = document.querySelector('.site-header');
+    const pill = document.querySelector('.site-header .bar') || head;
+    if (!pill) return;
+    const bottom = Math.round(pill.getBoundingClientRect().bottom);
+    m.style.top = `${bottom}px`;
+  };
+  const setOpen = (open) => {
+    if (open) place();
+    m.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.innerHTML = icon(open ? 'x' : 'menu'); document.body.style.overflow = open ? 'hidden' : '';
+  };
+  window.addEventListener('resize', () => { if (!m.hidden) place(); }, scope?.signal ? { signal: scope.signal } : undefined);
   b.addEventListener('click', () => setOpen(m.hidden));
   m.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) { setOpen(false); b.focus(); } }, scope?.signal ? { signal: scope.signal } : undefined);
