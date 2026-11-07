@@ -12,7 +12,7 @@ module.exports = function register(r, d) {
     return a;
   }
 
-  r.get('/api/assets', async (ctx) => ctx.json(await catalog.listPublic(ctx.query)));
+  r.get('/api/assets', async (ctx) => ctx.json(await catalog.listPublic(ctx.query, { admin: !!(ctx.user && ctx.user.role === 'admin' && !ctx.user.readOnlyDemo) })));
 
   r.get('/api/assets/facets', async (ctx) => {
     const counts = Object.fromEntries((await repos.assets.categoryCounts()).map((c) => [c.category, Number(c.n)]));

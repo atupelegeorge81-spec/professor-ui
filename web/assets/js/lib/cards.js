@@ -1,23 +1,23 @@
 // Asset card + category card markup.
-import { esc, money, compact } from './dom.js?v=20261103-mobilefix1';
-import { icon } from './icons.js?v=20261103-mobilefix1';
-import { previewHTML } from './preview.js?v=20261103-mobilefix1';
-import { stars } from './ui.js?v=20261103-mobilefix1';
+import { esc, money, compact } from './dom.js?v=20261107-cards1';
+import { icon } from './icons.js?v=20261107-cards1';
+import { previewHTML } from './preview.js?v=20261107-cards1';
+import { stars } from './ui.js?v=20261107-cards1';
 
 export const ACC = { portfolios: 'violet', websites: 'blue', dashboards: 'teal', 'ui-components': 'amber', 'buttons-animations': 'lime' };
 
-export function assetCard(a, { saved = false, owned = false, showSave = true } = {}) {
+export function assetCard(a, { saved = false, owned = false, showSave = true, admin = false } = {}) {
   const price = a.isFree ? '<span class="price free">Free</span>' : `<span class="price">${esc(money(a.price))}</span>`;
   return `<article class="acard acc-${esc(a.accent)} reveal" data-tilt>
     <a href="/asset/${esc(a.slug)}" class="stretch" aria-label="${esc(a.title)}">
       ${previewHTML(a)}
       <div class="meta">
-        <div class="top"><h3>${esc(a.title)}</h3>${owned ? '<span class="pill pill-good">Owned</span>' : price}</div>
+        <div class="top"><h3>${esc(a.title)}</h3>${admin ? `<span class="pill ${a.status === 'draft' ? 'pill-warn' : 'pill-good'}">${a.status === 'draft' ? 'Draft' : 'Live'}</span>` : owned ? '<span class="pill pill-good">Owned</span>' : price}</div>
         <p class="sub">${esc(a.summary)}</p>
         <div class="foot">${stars(a.ratingAvg, a.ratingCount)}<span>${compact(a.owners)} ${a.owners === 1 ? 'member' : 'members'}</span></div>
       </div>
     </a>
-    ${showSave ? `<button class="save" type="button" data-save="${esc(a.slug)}" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save for later'}">${icon('bookmark')}</button>` : ''}
+    ${admin && a.id ? `<a class="save edit" href="/admin/assets/${esc(a.id)}/edit" aria-label="Edit ${esc(a.title)}">${icon('edit')}<span>Edit</span></a>` : showSave && !admin ? `<button class="save" type="button" data-save="${esc(a.slug)}" aria-pressed="${saved}" aria-label="${saved ? 'Remove from saved' : 'Save for later'}">${icon('bookmark')}</button>` : ''}
   </article>`;
 }
 

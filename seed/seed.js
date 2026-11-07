@@ -71,10 +71,10 @@ async function main() {
       ]);
       const a = await services.catalog.createAsset({
         title: meta.title, slug, category: meta.category, summary: meta.summary, description: meta.description, tags: meta.tags, techStack: meta.techStack,
-        license: meta.license, isFree: meta.isFree, price: meta.price, accent: meta.accent, featured: meta.featured, status: 'published',
+        license: meta.license, isFree: meta.isFree, price: meta.price, accent: meta.accent, featured: meta.featured, status: 'draft',
       }, [{ field: 'code', filename: `${slug}.zip`, data: code }, { field: 'preview', filename: 'index.html', data: Buffer.from(inline(dir)) }]);
       const when = daysAgo(55 - i * 3);
-      await repos.assets.update(a.id, { is_demo: true, created_at: when, published_at: when });
+      await repos.assets.update(a.id, { is_demo: true, status: 'published', created_at: when, published_at: when });   // sample items keep their live-preview cards (real uploads need a cover)
       made.push({ asset: await repos.assets.byId(a.id), meta });
       console.log(`  asset ${slug} (${meta.isFree ? 'free' : meta.price + ' ' + config.store.currency})`);
     }

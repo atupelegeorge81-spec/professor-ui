@@ -5,7 +5,7 @@
 //
 //   window.dispatchEvent(new CustomEvent('prof:mood', { detail: { mood: 'love', ms: 1800 } }))   // from anywhere
 //   mood('no') after importing mood from this module (from another module)
-import { normalizeMood } from './mascot.js?v=20261103-mascot2';
+import { normalizeMood } from './mascot.js?v=20261107-cards1';
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const states = new Map();                 // svg -> state

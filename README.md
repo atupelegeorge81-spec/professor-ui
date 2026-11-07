@@ -137,3 +137,30 @@ A round icon button in the header pill, just left of the account icon (and left 
 ## Touch and press feedback
 
 Every touchable control gives feedback when pressed: buttons and icon buttons shrink slightly and spring back, a soft glow grows from the finger, chips, tabs and menu rows react, cards press down with a glow in the item's own colour, and switches squish. The browser's square tap highlight is switched off. The pieces are `web/assets/css/touch.css` (look) and `web/assets/js/touch.js` (marks the pressed element so even very fast taps show, and enables `:active` on iOS). Hover lifts are disabled on touch screens so nothing stays stuck after a tap. Reduced-motion users get a colour change only. `node scripts/touch-check.js` tests this on an emulated phone (label centring, press state, tap highlight, release).
+
+## Uploading: one ZIP, found by role
+
+Admin → **Add an asset**: drop one ZIP, choose a price (or Free) and press *Upload and check*. `server/services/pack.js` reads the pack and finds
+things by **role, not by fixed names**:
+
+| Found | How | What happens |
+|---|---|---|
+| Demo | `pack.json` → a `demo/ preview/ live/ showcase/` folder → `index.html` at the top → `dist/ build/ public/ docs/ ...index.html` → shallowest `index.html` | Runs in the sandboxed preview. A demo-only folder is **not** in the customer download. |
+| License | `LICENSE`, `LICENCE`, `COPYING` | Listed in the checks. |
+| Cover | `cover.* showcase.* poster.* thumbnail.*` (png, jpg, webp, mp4, webm) at the top of the pack or demo folder | Used as the card cover. |
+| Code | everything else (minus `node_modules`, `.git`, junk) | Rebuilt as a fresh ZIP: the customer download, with no demo. |
+
+An optional `pack.json` at the top overrides any guess: `{ "demo": "site/pages/home/", "cover": "media/loop.mp4", "exclude": ["notes/"], "title": "...", "summary": "...", "tags": [], "techStack": [], "category": "websites" }`.
+Title, summary, description, tags, tech stack and category are filled from `pack.json`, `package.json`, the README and the demo page.
+
+**Cover.** Every item needs one before it can be published. If the pack has none, `server/services/cover.js` makes it **once, at upload time**: Chromium
+(driven over DevTools with Node's built-in WebSocket) records about 6 seconds of the demo, scrolling it if it is tall, and ffmpeg makes a muted 640×400 MP4
+(target ≤ 1.2 MB) plus a poster picture. Visitors never trigger this. It needs Chromium and ffmpeg on the server (`CHROMIUM_PATH`, `FFMPEG_PATH`, or on `PATH`;
+`COVER_AUTO=0` switches it off). When they are missing the admin sees that, and puts `cover.png` / `cover.mp4` in the pack instead. Nothing else breaks.
+
+**On the cards** (`web/assets/js/lib/preview.js`): a poster picture first; the video loads when the card is near the screen, plays only while it is visible, is
+unloaded when far away, and at most 3 play at once. Data Saver and reduced motion get the poster only. The item page still runs the real demo in phone,
+tablet and desktop frames. Cover videos are served with HTTP Range support (iPhone needs it).
+
+**Admin is the store owner.** Help, My library, Purchases, Saved and Dashboard are not shown to the admin (those pages redirect to `/admin`). Explore shows the admin
+every item, drafts included, with an **Edit** button instead of Save/price.

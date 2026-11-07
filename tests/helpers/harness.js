@@ -103,12 +103,13 @@ function assetForm(fields, { code, preview, cover } = {}) {
   return f;
 }
 
+const PNG_1X1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==', 'base64');
 const PREVIEW_HTML = '<!doctype html><html><body style="background:#123"><h1>Preview</h1></body></html>';
 async function adminCreateAsset(admin, over = {}, files = {}) {
   const fields = { title: over.title || `Asset ${uniq('a')}`, category: 'ui-components', summary: 'A test asset', description: 'Longer text', tags: ['one', 'two'], techStack: ['HTML'], license: 'standard', isFree: false, price: 5000, accent: 'violet', status: 'published', ...over };
   const zip = files.code === undefined ? codeZip(fields.title) : files.code;
-  const r = await admin.req('POST', '/api/admin/assets', { form: assetForm(fields, { code: zip ? { data: zip, name: 'code.zip' } : null, preview: files.preview === undefined ? { data: Buffer.from(PREVIEW_HTML), name: 'preview.html' } : files.preview, cover: files.cover }) });
+  const r = await admin.req('POST', '/api/admin/assets', { form: assetForm(fields, { code: zip ? { data: zip, name: 'code.zip' } : null, preview: files.preview === undefined ? { data: Buffer.from(PREVIEW_HTML), name: 'preview.html' } : files.preview, cover: files.cover === undefined ? (files.preview === null && fields.status !== 'published' ? undefined : { data: PNG_1X1, name: 'cover.png' }) : files.cover }) });
   return { r, asset: r.json && r.json.asset, zip };
 }
 
-module.exports = { makeApp, Client, uniq, lastCode, newMember, newAdmin, sha, codeZip, assetForm, adminCreateAsset, PREVIEW_HTML };
+module.exports = { makeApp, Client, uniq, lastCode, newMember, newAdmin, sha, codeZip, assetForm, adminCreateAsset, PREVIEW_HTML, PNG_1X1 };

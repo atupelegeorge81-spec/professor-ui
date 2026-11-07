@@ -39,6 +39,18 @@ module.exports = function register(r, d) {
   r.get('/m/:id/:file', async (ctx) => {
     const key = `public/covers/${ctx.params.id}/${ctx.params.file}`;
     if (/\.\./.test(key)) throw notFound();
+    const isVideo = /\.(mp4|webm)$/i.test(key);
+    if (isVideo) {  // small files: answer Range requests (iPhone/Safari will not play a video without them)
+      let buf; try { buf = await storage.get(key); } catch { throw notFound(); }
+      const h = { 'Content-Type': mimeOf(key), 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' };
+      const m = /^bytes=(\d*)-(\d*)$/.exec(String(ctx.req.headers.range || ''));
+      if (m && (m[1] !== '' || m[2] !== '')) {
+        let a = m[1] === '' ? Math.max(0, buf.length - Number(m[2])) : Number(m[1]); let b = m[1] === '' || m[2] === '' ? buf.length - 1 : Math.min(Number(m[2]), buf.length - 1);
+        if (a > b || a >= buf.length) return ctx.send(416, '', { ...h, 'Content-Range': `bytes */${buf.length}` });
+        return ctx.send(206, buf.subarray(a, b + 1), { ...h, 'Content-Range': `bytes ${a}-${b}/${buf.length}`, 'Content-Length': b - a + 1 });
+      }
+      return ctx.send(200, buf, { ...h, 'Content-Length': buf.length });
+    }
     let f; try { f = await storage.getStream(key); } catch { throw notFound(); }
     ctx.stream(f.stream, { 'Content-Type': mimeOf(key), ...(f.size ? { 'Content-Length': f.size } : {}), 'Cache-Control': 'public, max-age=86400' });
   });

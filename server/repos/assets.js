@@ -2,7 +2,7 @@
 const { uuid } = require('../util/crypto');
 const { now, flag, setClause } = require('./util');
 
-const ALLOWED = ['slug', 'title', 'summary', 'description', 'category', 'tags', 'tech_stack', 'license', 'is_free', 'price', 'status', 'cover_key', 'preview_entry', 'featured', 'accent', 'published_at', 'is_demo', 'created_at'];
+const ALLOWED = ['slug', 'title', 'summary', 'description', 'category', 'tags', 'tech_stack', 'license', 'is_free', 'price', 'status', 'cover_key', 'cover_video_key', 'cover_status', 'cover_note', 'pack_report', 'preview_entry', 'featured', 'accent', 'published_at', 'is_demo', 'created_at'];
 const parse = (s) => { try { const v = JSON.parse(s); return Array.isArray(v) ? v : []; } catch { return []; } };
 
 function map(r) {
@@ -10,7 +10,7 @@ function map(r) {
   return {
     id: r.id, slug: r.slug, title: r.title, summary: r.summary, description: r.description, category: r.category,
     tags: parse(r.tags), techStack: parse(r.tech_stack), license: r.license, isFree: !!r.is_free, price: Number(r.price),
-    status: r.status, coverKey: r.cover_key, previewEntry: r.preview_entry, featured: !!r.featured, accent: r.accent,
+    status: r.status, coverKey: r.cover_key, coverVideoKey: r.cover_video_key || null, coverStatus: r.cover_status || null, coverNote: r.cover_note || null, packReport: r.pack_report || null, previewEntry: r.preview_entry, featured: !!r.featured, accent: r.accent,
     views: Number(r.views), isDemo: !!r.is_demo, createdAt: r.created_at, updatedAt: r.updated_at, publishedAt: r.published_at,
     owners: r.owners === undefined ? undefined : Number(r.owners),
     ratingAvg: r.rating_avg === undefined || r.rating_avg === null ? null : Math.round(Number(r.rating_avg) * 10) / 10,
