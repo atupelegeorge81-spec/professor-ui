@@ -9,7 +9,7 @@ const { spawnSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
 const js = path.join(root, 'web/assets/js');
-const version = '20261104-support1';
+const version = '20261105-legal1';
 const read = (p) => readFileSync(p, 'utf8');
 
 function scripts(dir) {

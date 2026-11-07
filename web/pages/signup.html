@@ -14,7 +14,7 @@ script: signup
       <div class="field"><label for="name">Full name</label><input class="input" id="name" name="name" autocomplete="name" required maxlength="60" placeholder="Amina Juma"></div>
       <div class="field"><label for="email">Email address</label><input class="input" id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
       <div class="field"><label for="pw">Password</label><input class="input" id="pw" name="password" type="password" autocomplete="new-password" required minlength="8"><div class="hint">At least 8 characters.</div></div>
-      <label class="check"><input type="checkbox" id="terms" required><span>I agree to the <a href="/terms" target="_blank">Terms of use</a> and <a href="/privacy" target="_blank">Privacy policy</a>.</span></label>
+      <label class="check"><input type="checkbox" id="terms" required><span>I agree to the <a class="legal-link" href="/terms" target="_blank" rel="noopener">Terms of use</a> and <a class="legal-link" href="/privacy" target="_blank" rel="noopener">Privacy policy</a>.</span></label>
       <button class="btn btn-primary btn-lg btn-block" type="submit">Create account</button>
     </form>
     <p class="auth-switch">Already have an account? <a href="/login" id="to-login">Log in</a></p>

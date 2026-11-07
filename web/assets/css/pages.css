@@ -154,6 +154,10 @@
 .side-pv .pv { border-radius: 0 0 16px 16px; }
 .auth-foot { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; padding-block: 28px 40px; font-size: 14.5px; color: var(--text-3); }
 .auth-foot a:hover { color: var(--text); }
+/* Legal links inside consent checkboxes must read as links, not body text. */
+.check .legal-link, a.legal-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; border-radius: 4px; transition: color 0.15s, text-decoration-color 0.15s; }
+.check .legal-link:hover, a.legal-link:hover { color: var(--text); text-decoration-color: var(--accent); }
+.check .legal-link:focus-visible, a.legal-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 1000px) { .auth-wrap { grid-template-columns: minmax(0, 520px); } .auth-side { display: none; } .auth-main { align-items: flex-start; } }
 @media (max-width: 480px) { .code-input { gap: 6px; } .code-input input { height: 56px; font-size: 22px; } }
 

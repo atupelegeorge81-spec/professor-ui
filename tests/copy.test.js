@@ -262,3 +262,17 @@ test('sample previews use concrete copy and label example metrics without changi
   includesAll(terminal, ['Currently: building a payments dashboard.', 'sample contact information']);
   excludesAll(terminal, ['making payments feel simple', 'replies within a day']);
 });
+
+test('signup consent links to Terms and Privacy are visibly styled as links', () => {
+  const signup = read('web/pages/signup.html');
+  includesAll(signup, [
+    '<a class="legal-link" href="/terms" target="_blank" rel="noopener">Terms of use</a>',
+    '<a class="legal-link" href="/privacy" target="_blank" rel="noopener">Privacy policy</a>',
+  ]);
+  const pages = read('web/assets/css/pages.css');
+  includesAll(pages, [
+    '.check .legal-link, a.legal-link { color: var(--accent); font-weight: 600; text-decoration: underline;',
+    '.check .legal-link:hover, a.legal-link:hover { color: var(--text); text-decoration-color: var(--accent); }',
+    '.check .legal-link:focus-visible, a.legal-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }',
+  ]);
+});
