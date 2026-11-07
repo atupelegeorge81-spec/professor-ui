@@ -17,7 +17,7 @@ const env = { __noEnvFile: true, NODE_ENV: 'development', DATABASE_URL: `sqlite:
   const { createApp } = require('../server/app');
   const app = createApp({ ...env, PORT: process.argv[2] || 4100 });
   await app.init();
-  const port = await app.listen(Number(process.argv[2] || 4100));
+  const port = await app.listen(Number(process.argv[2] || 4100), process.env.HOST || undefined);
   const { repos } = app;
   const all = (await repos.assets.list({ status: 'published', limit: 100 })).rows;
   const paid = all.filter((a) => !a.isFree); const free = all.filter((a) => a.isFree);
