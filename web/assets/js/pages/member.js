@@ -33,15 +33,25 @@ on(document, 'click', '[data-dl]', (e, b) => download(b.dataset.dl, b));
 
 const libCard = (a) => `<article class="acard lcard acc-${esc(a.accent)} reveal">
   <a href="/asset/${esc(a.slug)}" class="stretch" aria-label="Open ${esc(a.title)}">${previewHTML(a)}</a>
-  <div class="meta"><div class="top"><h3>${esc(a.title)}</h3><span class="pill ${a.source === 'free' ? 'pill-free' : 'pill-good'}">${a.source === 'demo' ? 'Sample' : a.source === 'free' ? 'Free' : a.source === 'purchase' ? 'Purchased' : 'Granted'}</span></div>
+  <div class="meta"><div class="top"><h3>${esc(a.title)}</h3><span class="pill ${a.source === 'free' ? 'pill-free' : 'pill-good'}">${a.source === 'demo' ? 'Sample' : a.source === 'free' || a.source === 'purchase' ? 'Free' : 'Granted'}</span></div>
   <p class="sub">${esc(catLabel(a.category))} · ${a.source === 'demo' ? 'sample catalogue item' : `added ${esc(date(a.addedAt))}`}</p>
   <div class="row lact">${a.source === 'demo' ? `<a class="btn btn-primary btn-sm grow" href="/asset/${esc(a.slug)}">Explore preview</a>` : `<button class="btn btn-primary btn-sm grow" data-dl="${esc(a.slug)}">${icon('download')}Download</button><a class="btn btn-sm" href="/asset/${esc(a.slug)}#code">View code</a>`}</div></div></article>`;
 
 const views = {
   async overview() {
-    root.innerHTML = head(`Hi, ${esc(user.name.split(' ')[0])}`, user.readOnlyDemo ? 'Explore a sample member dashboard. No real purchases or changes.' : 'Here is what is in your account.') + `<div class="stats" id="stats">${'<div class="stat"><div class="skel" style="height:70px"></div></div>'.repeat(4)}</div><div id="ov-rest"></div>`;
-    const [lib, ord, sav, pop] = await Promise.all([api.get('/api/me/library'), api.get('/api/me/orders'), api.get('/api/me/saved'), api.get('/api/assets?limit=8&sort=popular')]);
-    const paid = ord.orders.filter((o) => o.status === 'paid'); const spent = paid.reduce((s, o) => s + o.amount, 0);
+    root.innerHTML = head(`Hi, ${esc(user.name.split(' ')[0])}`, user.readOnlyDemo ? 'Explore a sample member dashboard. Nothing can be changed here.' : 'Here is what is in your account.') + `<div class="stats" id="stats">${'<div class="stat"><div class="skel" style="height:70px"></div></div>'.repeat(4)}</div><div id="ov-rest"></div>`;
+    // /api/me/orders is closed while paid items are off, so it is not requested at
+    // all. Each call also has its own fallback: a failed request must never leave
+    // this page as empty skeletons.
+    const empty = { items: [] };
+    const [lib, ord, sav, pop] = await Promise.all([
+      api.get('/api/me/library').catch(() => empty),
+      cfg.paidEnabled ? api.get('/api/me/orders').catch(() => ({ orders: [] })) : Promise.resolve({ orders: [] }),
+      api.get('/api/me/saved').catch(() => empty),
+      api.get('/api/assets?limit=8&sort=popular').catch(() => empty),
+    ]);
+    const orders = (ord && ord.orders) || [];
+    const paid = orders.filter((o) => o.status === 'paid'); const spent = paid.reduce((s, o) => s + o.amount, 0);
     $('#stats').innerHTML = `<div class="stat hi"><span class="k">${user.readOnlyDemo ? 'Sample library' : 'In your library'}</span><span class="v" data-count="${lib.items.length}">${lib.items.length}</span><span class="d">${user.readOnlyDemo ? 'For preview only' : lib.items.length ? 'Ready to download' : 'Nothing yet'}</span></div>
       ${cfg.paidEnabled ? `<div class="stat"><span class="k">Total spent</span><span class="v">${esc(money(spent))}</span><span class="d">${paid.length} paid ${paid.length === 1 ? 'order' : 'orders'}</span></div>` : ''}
       <div class="stat"><span class="k">Free items claimed</span><span class="v">${lib.items.filter((i) => i.source === 'free').length}</span><span class="d">No payment needed</span></div>
@@ -52,7 +62,7 @@ const views = {
     const more = pop.items.filter((a) => !lib.items.some((l) => l.id === a.id)).slice(0, 4);
     $('#ov-rest').innerHTML = `<div class="ov-grid">
       <section class="panel"><h3>${user.readOnlyDemo ? 'Sample item dates, last 30 days' : 'Added to your library, last 30 days'}</h3><div id="chart" class="chart-slot"></div></section>
-      ${cfg.paidEnabled ? `<section class="panel"><div class="row spread" style="margin-bottom:18px"><h3>Recent orders</h3><a class="small" href="/dashboard/purchases" style="color:var(--accent)">All orders</a></div>${ord.orders.length ? `<ul class="olist">${ord.orders.slice(0, 4).map((o) => `<li><div class="grow"><b>${esc(o.assetTitle)}</b><span>${esc(ago(o.createdAt))} · ${esc(o.number)}</span></div><div class="r"><b>${esc(money(o.amount))}</b>${statusPill(o.status)}</div></li>`).join('')}</ul>` : `<p class="muted">No orders yet. Free items never create one.</p>`}</section>` : ''}</div>
+      ${cfg.paidEnabled ? `<section class="panel"><div class="row spread" style="margin-bottom:18px"><h3>Recent orders</h3><a class="small" href="/dashboard/purchases" style="color:var(--accent)">All orders</a></div>${orders.length ? `<ul class="olist">${orders.slice(0, 4).map((o) => `<li><div class="grow"><b>${esc(o.assetTitle)}</b><span>${esc(ago(o.createdAt))} · ${esc(o.number)}</span></div><div class="r"><b>${esc(money(o.amount))}</b>${statusPill(o.status)}</div></li>`).join('')}</ul>` : `<p class="muted">No orders yet. Free items never create one.</p>`}</section>` : ''}</div>
       <section style="margin-top:56px"><div class="section-head" style="margin-bottom:24px"><h2>${user.readOnlyDemo ? 'Sample library' : recent.length ? 'Recently added to your library' : 'Start your library'}</h2><a class="btn btn-sm" href="${recent.length ? '/dashboard/library' : '/explore?price=free'}">${recent.length ? 'Open library' : 'Browse free items'}</a></div>
       <div class="grid grid-3">${recent.length ? recent.map(libCard).join('') : more.slice(0, 3).map((a) => assetCard(a)).join('')}</div></section>
       ${recent.length && more.length ? `<section style="margin-top:56px"><div class="section-head" style="margin-bottom:24px"><h2>Popular projects</h2><a class="btn btn-sm" href="/explore?sort=popular">See more</a></div><div class="grid grid-4">${more.map((a) => assetCard(a)).join('')}</div></section>` : ''}`;
@@ -77,7 +87,7 @@ const views = {
     // Paid items are switched off. The screen and its code stay for later.
     if (!cfg.paidEnabled) { root.innerHTML = head('Not available', 'Paid items are switched off for now.'); return; }
     root.innerHTML = head('Purchases', 'Receipts for every order you have placed.') + `<div id="tbl" style="margin-top:32px">${skeletonRows(4)}</div>`;
-    const { orders } = await api.get('/api/me/orders');
+    let orders = []; try { ({ orders } = await api.get('/api/me/orders')); } catch (e) { $('#tbl').innerHTML = errorState({ body: e.message }); return; }
     $('#tbl').innerHTML = orders.length ? `<div class="panel flush"><div class="table-wrap"><table class="table"><thead><tr><th>Item</th><th>Order</th><th>Date</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead><tbody>${orders.map((o) => `<tr><td><b>${esc(o.assetTitle)}</b></td><td class="mono">${esc(o.number)}</td><td>${esc(date(o.createdAt))}</td><td class="num">${esc(money(o.amount))}</td><td>${statusPill(o.status)}</td><td class="actions"><a class="btn btn-sm" href="/dashboard/invoice/${esc(o.number)}">Invoice</a></td></tr>`).join('')}</tbody></table></div></div>`
       : emptyState({ title: 'No purchases yet', body: 'When you buy a project, the receipt will show up here.', action: '<a class="btn btn-primary" href="/explore">Browse the library</a>' });
   },
@@ -94,7 +104,8 @@ const views = {
     // Paid items are switched off. The screen and its code stay for later.
     if (!cfg.paidEnabled) { root.innerHTML = head('Not available', 'Paid items are switched off for now.'); return; }
     root.innerHTML = head('Billing', 'Your payment history and receipts.') + `<div id="bl" style="margin-top:32px">${skeletonRows(3)}</div>`;
-    const { orders } = await api.get('/api/me/orders'); const paid = orders.filter((o) => o.status === 'paid'); const last = paid[0];
+    let orders = []; try { ({ orders } = await api.get('/api/me/orders')); } catch (e) { $('#bl').innerHTML = errorState({ body: e.message }); return; }
+    const paid = orders.filter((o) => o.status === 'paid'); const last = paid[0];
     const refunded = orders.filter((o) => o.status === 'refunded').reduce((s, o) => s + o.amount, 0);
     $('#bl').innerHTML = `<div class="stats stats-3"><div class="stat hi"><span class="k">Total paid</span><span class="v">${esc(money(paid.reduce((s, o) => s + o.amount, 0)))}</span><span class="d">${paid.length} ${paid.length === 1 ? 'order' : 'orders'}</span></div>
       <div class="stat"><span class="k">Last payment</span><span class="v">${last ? esc(money(last.amount)) : '–'}</span><span class="d">${last ? esc(date(last.paidAt)) : 'No payments yet'}</span></div>

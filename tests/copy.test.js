@@ -145,7 +145,7 @@ test('member and admin subtitles identify their content while demo wording stays
     'Popular projects',
     'Projects you have saved for later.',
     'Your payment history and receipts.',
-    'Explore a sample member dashboard. No real purchases or changes.',
+    'Explore a sample member dashboard. Nothing can be changed here.',
     'Sample items for exploring the dashboard. Downloads are unavailable in demo.',
     'When you buy a project, the receipt will show up here.',
     'Tap the bookmark on any card to keep it here.',
