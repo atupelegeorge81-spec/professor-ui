@@ -52,7 +52,9 @@ test('homepage and footer describe available previews, source samples and downlo
 
 test('preview and auth copy follows current flags while preserving the demo component', () => {
   const boot = read('web/assets/js/lib/boot.js');
-  includesAll(boot, ["'account creation'", "'paid checkout'", 'You can browse projects, open available previews and inspect code samples.']);
+  includesAll(boot, ['account creation is unavailable', 'You can browse projects, open available previews and inspect code samples.']);
+  // Paid items are switched off: the banner must never mention a checkout.
+  assert.ok(!boot.includes('paid checkout'), 'the preview banner does not mention paid checkout');
   excludesAll(boot, ['not active yet', 'try the read-only demo']);
 
   const signup = read('web/assets/js/pages/signup.js');

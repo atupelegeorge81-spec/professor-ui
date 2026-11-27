@@ -149,11 +149,12 @@ export async function boot({ requireUser = false, requireAdmin = false, scope = 
   const page = scope?.root || document.body;
   watchPasswordFields(page, scope);
   document.documentElement.classList.remove('no-js');
-  if (cfg.env === 'production' && (cfg.signupAvailable === false || cfg.checkoutAvailable === false) && !document.getElementById('preview-notice')) {
+  // The banner only speaks about account creation. Paid checkout is not mentioned
+  // at all any more: with paid items switched off there is nothing to check out.
+  if (cfg.env === 'production' && cfg.signupAvailable === false && !document.getElementById('preview-notice')) {
     const notice = document.createElement('div');
     notice.id = 'preview-notice'; notice.className = 'preview-notice'; notice.setAttribute('role', 'status');
-    const unavailable = [cfg.signupAvailable === false && 'account creation', cfg.checkoutAvailable === false && 'paid checkout'].filter(Boolean).join(' and ');
-    notice.textContent = `Preview mode — ${unavailable} ${unavailable.includes(' and ') ? 'are' : 'is'} unavailable. You can browse projects, open available previews and inspect code samples.`;
+    notice.textContent = 'Preview mode — account creation is unavailable. You can browse projects, open available previews and inspect code samples.';
     document.body.prepend(notice);
   }
   const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
