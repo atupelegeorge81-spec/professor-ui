@@ -1,5 +1,5 @@
 // Asset card + category card markup.
-import { esc, money, compact } from './dom.js?v=20261107-pack2';
+import { esc, money, compact, cfg } from './dom.js?v=20261107-pack2';
 import { icon } from './icons.js?v=20261107-pack2';
 import { previewHTML } from './preview.js?v=20261107-pack2';
 import { stars } from './ui.js?v=20261107-pack2';
@@ -7,7 +7,9 @@ import { stars } from './ui.js?v=20261107-pack2';
 export const ACC = { portfolios: 'violet', websites: 'blue', dashboards: 'teal', 'ui-components': 'amber', 'buttons-animations': 'lime' };
 
 export function assetCard(a, { saved = false, showSave = true, admin = false } = {}) {
-  const price = a.isFree ? '<span class="price free">Free</span>' : `<span class="price">${esc(money(a.price))}</span>`;
+  // With paid items switched off nothing is for sale, so no card shows a price
+  // or a "Free" tag. The price markup stays for when the shop opens again.
+  const price = !cfg.paidEnabled ? '' : a.isFree ? '<span class="price free">Free</span>' : `<span class="price">${esc(money(a.price))}</span>`;
   return `<article class="acard acc-${esc(a.accent)} reveal" data-tilt>
     <a href="/asset/${esc(a.slug)}" class="stretch" aria-label="${esc(a.title)}">
       ${previewHTML(a)}

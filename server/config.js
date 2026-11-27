@@ -103,6 +103,12 @@ function build(overrides = {}) {
       certUrl: env.FIREBASE_CERT_URL || 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com',
     },
     payment: {
+      // Master switch for everything that sells something. Off means: no prices,
+      // no checkout, no orders, no payment wording anywhere the public can see.
+      // The whole paid codebase stays in the repository, unused, ready to be
+      // switched back on with PAID_ENABLED=1. Free accounts and free downloads
+      // are not affected.
+      enabled: bool(env.PAID_ENABLED, false),
       provider: (env.PAYMENT_PROVIDER || 'mock').toLowerCase(),
       webhookSecret: env.PAYMENT_WEBHOOK_SECRET || crypto.createHmac('sha256', secret).update('payment-webhook').digest('hex'),
       apiKey: env.PAYMENT_API_KEY || '',

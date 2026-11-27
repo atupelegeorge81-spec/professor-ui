@@ -34,14 +34,19 @@ module.exports = function register(r, d) {
   });
 
   // ---- orders ----
+  // Paid items are switched off: the order screens answer "no" instead of
+  // exposing sales data. The handlers below are kept for when the switch is on.
+  const paidOff = (ctx) => { if (!d.config.payment.enabled) throw notFound('Not found.'); return ctx; };
+
   r.get('/api/admin/orders', A, async (ctx) => {
+    paidOff(ctx);
     const { page, limit } = pageOf(ctx.query);
     const rs = await repos.orders.list({ status: ctx.query.status || '', q: ctx.query.q || '', limit, offset: (page - 1) * limit });
     const totals = await repos.orders.totals();
     ctx.json({ orders: rs.rows.map((o) => ({ number: o.number, customer: o.customerName, email: o.customerEmail, assetTitle: o.assetTitle, assetSlug: o.assetSlug, amount: o.amount, currency: o.currency, status: o.status, provider: o.provider, cardBrand: o.cardBrand, cardLast4: o.cardLast4, failureReason: o.failureReason, createdAt: o.createdAt, paidAt: o.paidAt })), total: rs.total, page, pages: Math.max(1, Math.ceil(rs.total / limit)), totals });
   });
-  r.post('/api/admin/orders/:number/refund', A, async (ctx) => { const o = await commerce.refund(ctx.params.number); ctx.json({ ok: true, status: o.status }); });
-  r.post('/api/admin/orders/:number/mark-paid', A, async (ctx) => { const o = await commerce.markPaid(ctx.params.number); ctx.json({ ok: true, status: o.status }); });
+  r.post('/api/admin/orders/:number/refund', A, async (ctx) => { paidOff(ctx); const o = await commerce.refund(ctx.params.number); ctx.json({ ok: true, status: o.status }); });
+  r.post('/api/admin/orders/:number/mark-paid', A, async (ctx) => { paidOff(ctx); const o = await commerce.markPaid(ctx.params.number); ctx.json({ ok: true, status: o.status }); });
 
   // ---- users ----
   r.get('/api/admin/users', A, async (ctx) => {

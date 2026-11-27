@@ -43,7 +43,7 @@ const views = {
     const [lib, ord, sav, pop] = await Promise.all([api.get('/api/me/library'), api.get('/api/me/orders'), api.get('/api/me/saved'), api.get('/api/assets?limit=8&sort=popular')]);
     const paid = ord.orders.filter((o) => o.status === 'paid'); const spent = paid.reduce((s, o) => s + o.amount, 0);
     $('#stats').innerHTML = `<div class="stat hi"><span class="k">${user.readOnlyDemo ? 'Sample library' : 'In your library'}</span><span class="v" data-count="${lib.items.length}">${lib.items.length}</span><span class="d">${user.readOnlyDemo ? 'For preview only' : lib.items.length ? 'Ready to download' : 'Nothing yet'}</span></div>
-      <div class="stat"><span class="k">Total spent</span><span class="v">${esc(money(spent))}</span><span class="d">${paid.length} paid ${paid.length === 1 ? 'order' : 'orders'}</span></div>
+      ${cfg.paidEnabled ? `<div class="stat"><span class="k">Total spent</span><span class="v">${esc(money(spent))}</span><span class="d">${paid.length} paid ${paid.length === 1 ? 'order' : 'orders'}</span></div>` : ''}
       <div class="stat"><span class="k">Free items claimed</span><span class="v">${lib.items.filter((i) => i.source === 'free').length}</span><span class="d">No payment needed</span></div>
       <div class="stat hi2"><span class="k">Saved for later</span><span class="v">${sav.items.length}</span><span class="d">${user.readOnlyDemo ? 'Saving disabled in demo' : sav.items.length ? 'Saved projects' : 'Tap the bookmark on any item'}</span></div>`;
     const days = Array.from({ length: 30 }, (_, i) => { const d = new Date(Date.now() - (29 - i) * 864e5); return { key: d.toISOString().slice(0, 10), label: d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), full: d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }), value: 0 }; });
@@ -52,7 +52,7 @@ const views = {
     const more = pop.items.filter((a) => !lib.items.some((l) => l.id === a.id)).slice(0, 4);
     $('#ov-rest').innerHTML = `<div class="ov-grid">
       <section class="panel"><h3>${user.readOnlyDemo ? 'Sample item dates, last 30 days' : 'Added to your library, last 30 days'}</h3><div id="chart" class="chart-slot"></div></section>
-      <section class="panel"><div class="row spread" style="margin-bottom:18px"><h3>Recent orders</h3><a class="small" href="/dashboard/purchases" style="color:var(--accent)">All orders</a></div>${ord.orders.length ? `<ul class="olist">${ord.orders.slice(0, 4).map((o) => `<li><div class="grow"><b>${esc(o.assetTitle)}</b><span>${esc(ago(o.createdAt))} · ${esc(o.number)}</span></div><div class="r"><b>${esc(money(o.amount))}</b>${statusPill(o.status)}</div></li>`).join('')}</ul>` : `<p class="muted">No orders yet. Free items never create one.</p>`}</section></div>
+      ${cfg.paidEnabled ? `<section class="panel"><div class="row spread" style="margin-bottom:18px"><h3>Recent orders</h3><a class="small" href="/dashboard/purchases" style="color:var(--accent)">All orders</a></div>${ord.orders.length ? `<ul class="olist">${ord.orders.slice(0, 4).map((o) => `<li><div class="grow"><b>${esc(o.assetTitle)}</b><span>${esc(ago(o.createdAt))} · ${esc(o.number)}</span></div><div class="r"><b>${esc(money(o.amount))}</b>${statusPill(o.status)}</div></li>`).join('')}</ul>` : `<p class="muted">No orders yet. Free items never create one.</p>`}</section>` : ''}</div>
       <section style="margin-top:56px"><div class="section-head" style="margin-bottom:24px"><h2>${user.readOnlyDemo ? 'Sample library' : recent.length ? 'Recently added to your library' : 'Start your library'}</h2><a class="btn btn-sm" href="${recent.length ? '/dashboard/library' : '/explore?price=free'}">${recent.length ? 'Open library' : 'Browse free items'}</a></div>
       <div class="grid grid-3">${recent.length ? recent.map(libCard).join('') : more.slice(0, 3).map((a) => assetCard(a)).join('')}</div></section>
       ${recent.length && more.length ? `<section style="margin-top:56px"><div class="section-head" style="margin-bottom:24px"><h2>Popular projects</h2><a class="btn btn-sm" href="/explore?sort=popular">See more</a></div><div class="grid grid-4">${more.map((a) => assetCard(a)).join('')}</div></section>` : ''}`;
@@ -74,6 +74,8 @@ const views = {
   },
 
   async purchases() {
+    // Paid items are switched off. The screen and its code stay for later.
+    if (!cfg.paidEnabled) { root.innerHTML = head('Not available', 'Paid items are switched off for now.'); return; }
     root.innerHTML = head('Purchases', 'Receipts for every order you have placed.') + `<div id="tbl" style="margin-top:32px">${skeletonRows(4)}</div>`;
     const { orders } = await api.get('/api/me/orders');
     $('#tbl').innerHTML = orders.length ? `<div class="panel flush"><div class="table-wrap"><table class="table"><thead><tr><th>Item</th><th>Order</th><th>Date</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead><tbody>${orders.map((o) => `<tr><td><b>${esc(o.assetTitle)}</b></td><td class="mono">${esc(o.number)}</td><td>${esc(date(o.createdAt))}</td><td class="num">${esc(money(o.amount))}</td><td>${statusPill(o.status)}</td><td class="actions"><a class="btn btn-sm" href="/dashboard/invoice/${esc(o.number)}">Invoice</a></td></tr>`).join('')}</tbody></table></div></div>`
@@ -89,6 +91,8 @@ const views = {
   },
 
   async billing() {
+    // Paid items are switched off. The screen and its code stay for later.
+    if (!cfg.paidEnabled) { root.innerHTML = head('Not available', 'Paid items are switched off for now.'); return; }
     root.innerHTML = head('Billing', 'Your payment history and receipts.') + `<div id="bl" style="margin-top:32px">${skeletonRows(3)}</div>`;
     const { orders } = await api.get('/api/me/orders'); const paid = orders.filter((o) => o.status === 'paid'); const last = paid[0];
     const refunded = orders.filter((o) => o.status === 'refunded').reduce((s, o) => s + o.amount, 0);
@@ -123,6 +127,8 @@ const views = {
   },
 
   async invoice() {
+    // Paid items are switched off. The screen and its code stay for later.
+    if (!cfg.paidEnabled) { root.innerHTML = head('Not available', 'Paid items are switched off for now.'); return; }
     const number = decodeURIComponent(location.pathname.split('/')[3] || '');
     root.innerHTML = '<div class="skel" style="height:420px;border-radius:24px"></div>';
     let r; try { r = await api.get(`/api/me/orders/${encodeURIComponent(number)}`); } catch (e) { root.innerHTML = e.status === 404 ? emptyState({ title: 'Invoice not found', body: 'That order is not on your account.', mood: 'sad', action: '<a class="btn btn-primary" href="/dashboard/purchases">Back to purchases</a>' }) : errorState({ body: e.message }); return; }

@@ -13,19 +13,19 @@ const excludesAll = (text, phrases) => phrases.forEach((phrase) => assert.ok(!te
 test('homepage and footer describe available previews, source samples and downloads without unsupported claims', () => {
   const home = read('web/pages/home.html');
   includesAll(home, [
-    'Open a live preview where available, inspect the code sample and download the source files after purchase.',
+    'Open a live preview where available, inspect the code sample and download the source files with a free account.',
     'Browse five code categories. Each listing includes project details and a preview or cover image.',
     'Popular projects in the library.',
-    'Each listing shows a sample of its source code. After purchase, download the complete project ZIP.',
+    'Each listing shows a sample of its source code. Download the complete project ZIP with a free account.',
     'What each project includes',
-    'Try the available preview and inspect the code sample before you buy.',
-    'Download a ZIP containing the source files, README and licence. The item will appear in your library after purchase.',
+    'Try the available preview and inspect the code sample before you download.',
+    'Download a ZIP containing the source files, README and licence. The item appears in your library right away.',
     'Find a starting point for your next build',
     'Create a free account and keep your projects in one library.',
     'Real source code, ready to <span class="hl">ship</span>.',
     'Readable source files',
     'Licence options',
-    'See the code before you buy it',
+    'See the code before you download it',
     'Click through the working project right on the page. No screenshots.',
     'Plain HTML, CSS and JavaScript or the framework named on the page. No obfuscation.',
   ]);
@@ -42,7 +42,7 @@ test('homepage and footer describe available previews, source samples and downlo
     'Open demo account',
   ]);
   const footer = read('web/layouts/_footer.html');
-  assert.ok(footer.includes('Browse portfolios, websites, dashboards and UI components. Open project previews and compare the included source files before you buy.'));
+  assert.ok(footer.includes('Browse portfolios, websites, dashboards and UI components. Open project previews and compare the included source files before you download.'));
   assert.ok(!footer.includes('Source code from developers, for developers.'));
   assert.ok(footer.includes('href="/license">Licence</a>'));
   const homeScript = read('web/assets/js/pages/home.js');
@@ -65,10 +65,10 @@ test('preview and auth copy follows current flags while preserving the demo comp
   const auth = read('web/assets/js/lib/auth-ui.js');
   includesAll(auth, [
     'Google sign-in is unavailable right now.',
-    'Inspect a project before you buy',
+    'Inspect a project before you download',
     'Open the live preview where available',
     'Check the source-code sample and licence',
-    'Download the full project after purchase',
+    'Download the full project once you sign in',
     'Explore demo account',
     'No password needed · read-only · not Google sign-in',
   ]);
@@ -79,21 +79,21 @@ test('Help reflects paid checkout, demo and mock-payment behavior with a configu
   const help = read('web/pages/help.html');
   includesAll(help, [
     'Browse projects, check what each item includes, and access source files from your library.',
-    'Can I buy paid projects right now?',
-    'Real paid checkout is not enabled in the supplied production release.',
     'What is the read-only demo?',
     'Demo access may expire after one hour.',
     'How do I claim a free item?',
     'sign in and verify your email',
     'I did not receive the verification email. What should I do?',
     'I forgot my password. How do I reset it?',
-    'Include the item name or order number and explain what happened.',
+    'Include the item name and explain what happened.',
   ]);
   excludesAll(help, [
     'a person will reply',
     'We reply within one working day',
     'I paid but the item is not in my library',
     'Can I get a refund?',
+    'Can I buy paid projects right now?',          // paid items are switched off, so this FAQ is gone
+    'Where can I check an order?',
   ]);
   const staticPage = read('web/assets/js/pages/static.js');
   includesAll(staticPage, [
@@ -190,7 +190,7 @@ test('category and licence descriptions use precise wording without adding a tea
     'Terms of Use',
     'atupelegeorge81@gmail.com',
     '[FULL LEGAL NAME OF THE OPERATOR]',
-    'the supplied release contains a mock payment adapter, not a live payment-provider integration.',
+    'All items on the Site are free. Nothing is charged and no card details are ever requested.',
     'Draft for review · Updated 4 November 2026 · Not ready to publish until the bracketed details below are completed',
   ]);
   excludesAll(terms, ['[OFFICIAL SUPPORT EMAIL]', 'Short version: be honest, respect the license']);
@@ -200,12 +200,10 @@ test('category and licence descriptions use precise wording without adding a tea
     'Privacy Policy',
     'atupelegeorge81@gmail.com',
     'Firebase Authentication or Google',
-    'mock payment adapter for development and testing',
     'password hash rather than a readable password',
-    '[INSERT APPROVED PERIOD AND LEGAL REASON]',
     'Draft for review · Updated 4 November 2026 · Do not publish until the bracketed details are completed',
   ]);
-  excludesAll(privacy, ['[PRIVACY CONTACT EMAIL]']);
+  excludesAll(privacy, ['[PRIVACY CONTACT EMAIL]', 'mock payment adapter for development and testing', 'Payment information and current payment status', 'Order records:']);
 });
 
 test('concise auth, checkout and success copy does not introduce unsupported payment promises', () => {

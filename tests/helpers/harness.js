@@ -11,7 +11,12 @@ async function makeApp(overrides = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pui-test-'));
   const app = createApp({
     __noEnvFile: true, NODE_ENV: 'test', DATABASE_URL: ':memory:', DATA_DIR: path.join(tmp, 'data'), STORAGE_LOCAL_DIR: path.join(tmp, 'storage'),
-    RATE_LIMIT_SCALE: '1000', SESSION_SECRET: 'test-secret-test-secret-test-secret', ADMIN_EMAIL: 'admin@test.dev', ADMIN_PASSWORD: 'Admin-Test-123', ...overrides,
+    RATE_LIMIT_SCALE: '1000', SESSION_SECRET: 'test-secret-test-secret-test-secret', ADMIN_EMAIL: 'admin@test.dev', ADMIN_PASSWORD: 'Admin-Test-123',
+    // The paid code paths are kept behind PAID_ENABLED. The existing commerce
+    // tests cover them, so they run with the switch on; the shipped default is
+    // off, which is what the production-safety test checks separately.
+    PAID_ENABLED: '1',
+    ...overrides,
   });
   await app.init();
   const port = await app.listen(0);

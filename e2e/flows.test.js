@@ -21,7 +21,9 @@ const newPassword = 'Another-Pass-77';
 before(async () => {
   tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pui-e2e-'));
   await new Promise((resolve, reject) => {
-    server = spawn(process.execPath, ['scripts/serve-dev.js', String(PORT)], { cwd: ROOT, env: { ...process.env, PUI_SHOT_DIR: path.join(tmp, 'data'), PUI_RESEED: '1' } });
+    // The shipped default is PAID_ENABLED=0. This file exercises that default, so
+    // the paid code paths (kept, but switched off) are asserted to be closed.
+    server = spawn(process.execPath, ['scripts/serve-dev.js', String(PORT)], { cwd: ROOT, env: { ...process.env, PUI_SHOT_DIR: path.join(tmp, 'data'), PUI_RESEED: '1', PAID_ENABLED: '0' } });
     let buf = '';
     server.stdout.on('data', (d) => { buf += d; const m = /CONTEXT (.*)\n/.exec(buf); if (m && !ctx) { ctx = JSON.parse(m[1]); resolve(); } });
     server.on('exit', (c) => { if (!ctx) reject(new Error(`server exited ${c}`)); });
@@ -97,26 +99,23 @@ test('downloads are private: anonymous gets 401, a member without the item gets 
   await anon.close();
 });
 
-test('paid item: a declined card shows an error, a good card completes and downloads', async () => {
+test('paid items are switched off: no buy button, no checkout, no order taken', async () => {
   const page = await member.newPage();
-  await page.goto(`${BASE}/asset/${ctx.paidSlug}`);
-  await page.click('[data-act=buy]'); await page.waitForURL(/\/checkout\//);
-  await page.waitForSelector('#cn');
-  await page.fill('#cn', '4000 0000 0000 0002'); await page.fill('#ex', '1230'); await page.fill('#cv', '123');
-  await page.click('button[type=submit]');
-  await page.waitForSelector('.form-error', { timeout: 10000 });
-  assert.match(await page.textContent('.form-error'), /declined/i);
-  assert.match(page.url(), /\/checkout\//);
-  await page.fill('#cn', '4242 4242 4242 4242'); await page.click('button[type=submit]');
-  await page.waitForURL(/\/success\//, { timeout: 15000 });
-  await page.waitForSelector('#dl', { timeout: 15000 });
-  assert.match(await page.textContent('h1'), /Payment received/);
-  const number = page.url().split('/success/')[1];
-  await download(page, '#dl');
-  await page.goto(`${BASE}/dashboard/purchases`); await page.waitForSelector('.table');
-  assert.ok((await page.textContent('.table')).includes(number));
-  await page.goto(`${BASE}/dashboard/invoice/${number}`); await page.waitForSelector('.invoice');
-  assert.ok((await page.textContent('.invoice')).includes(number));
+  // a paid item is not reachable from the public catalogue any more
+  const resp = await page.goto(`${BASE}/asset/${ctx.paidSlug}`);
+  assert.equal(resp.status(), 404, 'a paid item returns 404 while paid items are off');
+  // the checkout page itself does not exist
+  const co = await page.goto(`${BASE}/checkout/${ctx.paidSlug}`);
+  assert.equal(co.status(), 404, 'the checkout page returns 404');
+  const purch = await page.goto(`${BASE}/dashboard/purchases`);
+  assert.equal(purch.status(), 404, 'the purchases page returns 404');
+  // a free item still works end to end
+  await page.goto(`${BASE}/asset/${ctx.freeSlug}`);
+  // The seeded member may already own this free item, so it is either "claim" or
+  // "download" — what matters is that nothing offers to sell it.
+  await page.waitForSelector('[data-act=claim], [data-act=download]');
+  assert.equal(await page.locator('[data-act=buy]').count(), 0, 'no buy button on a free item');
+  assert.equal(await page.locator('.price-big').count(), 0, 'no price is shown');
   await page.close();
 });
 
@@ -139,7 +138,8 @@ test('admin: create an asset, it appears on the public site, a member cannot ope
   ]));
   await page.setInputFiles('#pack', zipPath);
   await page.selectOption('#category', 'ui-components');
-  await page.fill('#price', '15000');
+  // Paid items are switched off: there is no price field and nothing to sell.
+  assert.equal(await page.locator('#price').count(), 0, 'the upload form has no price field');
   await page.click('button[type=submit]');
   // Upload succeeds; the item stays a DRAFT until the cover is in place and Publish is pressed.
   await page.waitForURL(/\/admin\/assets\/[^/]+\/edit/, { timeout: 30000 });
@@ -156,8 +156,9 @@ test('admin: create an asset, it appears on the public site, a member cannot ope
   const anon = await browser.newContext(); const pub = await anon.newPage();
   await pub.goto(`${BASE}/explore?q=${encodeURIComponent(title)}`);
   await pub.waitForSelector('.acard'); assert.ok((await pub.textContent('main')).includes(title));
-  await pub.goto(`${BASE}/asset/${slug}`); await pub.waitForSelector('.price-big');
-  assert.match(await pub.textContent('.price-big'), /15,000/);
+  await pub.goto(`${BASE}/asset/${slug}`); await pub.waitForSelector('.stage iframe');
+  assert.equal(await pub.locator('.price-big').count(), 0, 'no price is shown on the item page');
+  assert.equal(await pub.locator('[data-act=buy]').count(), 0, 'there is no buy button');
   await pub.waitForSelector('.stage iframe');
   await anon.close(); await ac.close();
 });

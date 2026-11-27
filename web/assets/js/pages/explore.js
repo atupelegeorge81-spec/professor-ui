@@ -20,7 +20,8 @@ boot();
 const inCat = location.pathname.startsWith('/c/');
 const fixedCat = inCat ? decodeURIComponent(location.pathname.split('/')[2] || '') : '';
 const p = params();
-const state = { q: p.q || '', category: fixedCat || p.category || '', price: p.price || '', sort: p.sort || 'newest', tag: p.tag || '', page: Number(p.page) || 1 };
+// The price filter only exists while paid items are switched on.
+const state = { q: p.q || '', category: fixedCat || p.category || '', price: cfg.paidEnabled ? (p.price || '') : '', sort: p.sort || 'newest', tag: p.tag || '', page: Number(p.page) || 1 };
 let isAdmin = false; let facets = null; let saved = new Set(); let seq = 0;
 
 function sync() {

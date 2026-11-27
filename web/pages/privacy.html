@@ -21,24 +21,19 @@ script: static
     <ul>
       <li><strong>Account details:</strong> your name, email address, account status and email-verification status. When you use the Site’s own email-and-password sign-in, the application stores a password hash rather than a readable password. If an external identity service is enabled, the application may also receive an account identifier and basic profile details from that service.</li>
       <li><strong>Library and activity:</strong> items you claim or purchase, items you save, reviews you submit, download events and related timestamps.</li>
-      <li><strong>Order records:</strong> order number, item title, amount, currency, order and payment status, timestamps, payment-provider reference and, where supplied by a payment integration, card brand and last four digits.</li>
       <li><strong>Technical and security information:</strong> IP address, browser or user-agent information, session records, request and rate-limit information, and download activity. The current application records IP addresses in session and download-related records for security and abuse prevention.</li>
-      <li><strong>Messages to support:</strong> the information you include when you email the support address, such as your email address, order number, message and attachments.</li>
+      <li><strong>Messages to support:</strong> the information you include when you email the support address, such as your email address, message and attachments.</li>
     </ul>
-    <p>We do not need your password, verification code, full payment-card number or card security code in a support request. Do not send those details to us.</p>
+    <p>We do not need your password or verification code in a support request. Do not send those details to us.</p>
 
-    <h2 id="payments">3. Payment information and current payment status</h2>
-    <p><strong>Live paid checkout is not enabled in the supplied production release.</strong> The source code currently includes a mock payment adapter for development and testing, not a real payment processor. In a development or test checkout, card fields are sent to the Professor UI application’s test endpoint for mock validation. The code does not write the full card number or security code to the database, but it may store a test order’s status, card brand and last four digits. A test transaction does not move real money. Never enter a real card into a test page.</p>
-    <p>Before live payments are activated, this policy must be updated with the real payment provider’s name, the payment flow used, the information the provider receives, the information Professor UI receives, the relevant data locations and links to the provider’s privacy information. The live checkout must also show the payment method and total before you confirm.</p>
-
-    <h2 id="purposes">4. Why we use personal data</h2>
+<h2 id="purposes">4. Why we use personal data</h2>
     <p>We use personal data only for purposes connected with operating the Site and meeting legal obligations. These purposes may include:</p>
     <ul>
       <li>creating and managing your account and verifying your email address;</li>
-      <li>showing your library, saved items, reviews and order history;</li>
-      <li>processing free-item claims and, once a real payment service is enabled, paid orders and refunds;</li>
+      <li>showing your library, saved items and reviews;</li>
+      <li>processing free-item claims;</li>
       <li>providing downloads and checking that the account is entitled to access an item;</li>
-      <li>sending account, verification, password-reset and order-related messages;</li>
+      <li>sending account, verification and password-reset messages;</li>
       <li>protecting the Site, investigating suspicious activity, limiting abuse and maintaining system reliability;</li>
       <li>responding to support requests and resolving disputes; and</li>
       <li>meeting recordkeeping, tax, accounting and other legal requirements that apply to the Operator.</li>
@@ -57,7 +52,6 @@ script: static
       <li>the database and file-storage provider;</li>
       <li>the email delivery provider used for verification, password reset and service messages;</li>
       <li>an identity provider, such as Firebase Authentication or Google, if that sign-in option is enabled; and</li>
-      <li>a payment provider, but only after live payment processing is integrated and enabled.</li>
     </ul>
     <p><strong>Before publication, the Operator must replace these categories with the actual provider names, their role, and the countries in which they process or store data.</strong> We may also disclose information where required by law, to respond to a valid legal request, to protect users or the Site, or to establish or defend legal claims. We do not authorise service providers to use personal data for their own unrelated purposes.</p>
 
@@ -69,12 +63,11 @@ script: static
     <p>We should keep personal data only for as long as it is needed for the purpose for which it was collected, or for a period required by law. The Operator must approve and implement a retention schedule for each category before accepting real users.</p>
     <ul>
       <li><strong>Account profile and sessions:</strong> the application removes the local account and its active sessions when an account deletion request is completed. Session records otherwise expire under the configured session period.</li>
-      <li><strong>Order records:</strong> the current database schema can retain the customer name and email, item, order amount and transaction status after the account record is deleted. The retention period must be set to <strong>[INSERT APPROVED PERIOD AND LEGAL REASON]</strong>.</li>
       <li><strong>Reviews:</strong> a review may remain with the display name recorded at the time it was submitted even after the account is deleted. The retention or removal rule must be set to <strong>[INSERT APPROVED RULE AND PERIOD]</strong>.</li>
       <li><strong>Download and security records:</strong> download records may retain an IP address and timestamp after the account is deleted. The retention period must be set to <strong>[INSERT APPROVED PERIOD AND SECURITY PURPOSE]</strong>.</li>
       <li><strong>Support correspondence and backups:</strong> the periods depend on the support and backup systems selected for the deployment and must be set to <strong>[INSERT PERIODS]</strong>.</li>
     </ul>
-    <p><strong>Important account-deletion limitation in the supplied release:</strong> deleting a Professor UI account does not currently anonymise the name and email stored in historic order rows, the display name stored on reviews, or the IP address stored in download records. If Firebase Authentication is enabled, the current account-deletion route also does not automatically delete the corresponding identity-provider account. These behaviours must be reviewed and the retention/deletion process completed before this policy is treated as final.</p>
+    <p><strong>Important account-deletion limitation in the supplied release:</strong> deleting a Professor UI account does not currently anonymise the display name stored on reviews or the IP address stored in download records. If Firebase Authentication is enabled, the current account-deletion route also does not automatically delete the corresponding identity-provider account. These behaviours must be reviewed and the retention/deletion process completed before this policy is treated as final.</p>
 
     <h2 id="rights">9. Your data-protection rights</h2>
     <p>Subject to the conditions and exceptions in applicable law, you may have the right to:</p>
@@ -89,7 +82,7 @@ script: static
       <li>complain to the Personal Data Protection Commission or seek another remedy provided by law.</li>
     </ul>
     <p>To make a request, email <strong>atupelegeorge81@gmail.com</strong> from an address we can use to verify the request. Tell us what you are asking for and provide enough information for us to locate the relevant record. We may need to verify your identity before acting. We will handle the request within the time and process required by law. Some records may need to be retained where a legal obligation or another lawful exception applies.</p>
-    <p>Deleting your Site account is not the same as a request to erase every record held by every service provider. If an external identity or payment provider is involved, its own records may require a separate request or process.</p>
+    <p>Deleting your Site account is not the same as a request to erase every record held by every service provider. If an external identity provider is involved, its own records may require a separate request or process.</p>
 
     <h2 id="security">10. How we protect personal data</h2>
     <p>The supplied application includes safeguards such as password hashing for the Site’s own password accounts, server-side sessions, CSRF checks for state-changing requests, rate limits on sensitive actions and access checks before private source files are downloaded. Where live authentication or other external services are enabled, those providers also apply their own controls.</p>

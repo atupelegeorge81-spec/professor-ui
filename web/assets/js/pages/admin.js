@@ -32,17 +32,17 @@ const views = {
     root.innerHTML = head('Overview', 'Sales, downloads and recent activity.', '<a class="btn btn-primary" href="/admin/assets/new">Add an asset</a>') + `<div class="stats" id="k">${'<div class="stat"><div class="skel" style="height:70px"></div></div>'.repeat(4)}</div><div id="rest"></div>`;
     const o = await api.get('/api/admin/overview'); const k = o.kpis;
     const m = (v) => money(v);
-    $('#k').innerHTML = `<div class="stat hi"><span class="k">Revenue</span><span class="v" title="${esc(m(k.revenue))}">${esc(mc(k.revenue))}</span><span class="d">${num(k.paidOrders)} paid orders</span></div>
+    $('#k').innerHTML = `${cfg.paidEnabled ? '<div class="stat hi"><span class="k">Revenue</span><span class="v" title="${esc(m(k.revenue))}">${esc(mc(k.revenue))}</span><span class="d">${num(k.paidOrders)} paid orders</span></div>' : ''}
       <div class="stat"><span class="k">Members</span><span class="v">${num(k.users)}</span><span class="d">${num(k.verifiedUsers)} verified</span></div>
       <div class="stat"><span class="k">Downloads</span><span class="v">${num(k.downloads)}</span><span class="d">${num(k.freeDownloads)} of free items</span></div>
       <div class="stat hi2"><span class="k">Free items claimed</span><span class="v">${num(k.freeGets)}</span><span class="d">${num(k.published)} published, ${num(k.drafts)} drafts</span></div>`;
     const days = o.revenueByDay.map((d) => ({ label: new Date(d.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }), full: new Date(d.day).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }), value: d.total }));
-    $('#rest').innerHTML = `${k.needsAttention ? `<div class="banner warn" style="margin-top:24px"><span><b>${k.needsAttention}</b> ${k.needsAttention === 1 ? 'order is' : 'orders are'} pending or failed.</span><a class="btn btn-sm" href="/admin/orders?status=pending">Review</a></div>` : ''}
-      <div class="ov-grid"><section class="panel"><h3>Revenue, last 30 days</h3><div id="rev" class="chart-slot"></div></section>
-      <section class="panel"><h3>Best sellers</h3>${o.bestSellers.length ? `<ol class="olist rank">${o.bestSellers.map((b, i) => `<li><span class="rk">${i + 1}</span><div class="grow"><a href="/asset/${esc(b.slug)}"><b>${esc(b.title)}</b></a><span>${num(b.sales)} ${b.sales === 1 ? 'sale' : 'sales'}</span></div><div class="r"><b>${esc(m(b.revenue))}</b></div></li>`).join('')}</ol>` : '<p class="muted">No sales yet.</p>'}</section></div>
-      <div class="ov-grid even"><section class="panel flush"><div class="row spread" style="padding:20px 20px 4px"><h3>Recent orders</h3><a class="small" href="/admin/orders" style="color:var(--accent)">All orders</a></div><div class="table-wrap"><table class="table"><thead><tr><th>Customer</th><th>Item</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>${o.recentOrders.map((x) => `<tr><td><b>${esc(x.customer)}</b><small class="sub2">${esc(ago(x.createdAt))}</small></td><td>${esc(x.asset)}</td><td class="num">${esc(m(x.amount))}</td><td>${statusPill(x.status)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">No orders yet.</td></tr>'}</tbody></table></div></section>
+    $('#rest').innerHTML = `${cfg.paidEnabled && k.needsAttention ? `<div class="banner warn" style="margin-top:24px"><span><b>${k.needsAttention}</b> ${k.needsAttention === 1 ? 'order is' : 'orders are'} pending or failed.</span><a class="btn btn-sm" href="/admin/orders?status=pending">Review</a></div>` : ''}
+      ${cfg.paidEnabled ? `<div class="ov-grid"><section class="panel"><h3>Revenue, last 30 days</h3><div id="rev" class="chart-slot"></div></section>
+      <section class="panel"><h3>Best sellers</h3>${o.bestSellers.length ? `<ol class="olist rank">${o.bestSellers.map((b, i) => `<li><span class="rk">${i + 1}</span><div class="grow"><a href="/asset/${esc(b.slug)}"><b>${esc(b.title)}</b></a><span>${num(b.sales)} ${b.sales === 1 ? 'sale' : 'sales'}</span></div><div class="r"><b>${esc(m(b.revenue))}</b></div></li>`).join('')}</ol>` : '<p class="muted">No sales yet.</p>'}</section></div>` : ''}
+      <div class="ov-grid even">${cfg.paidEnabled ? `<section class="panel flush"><div class="row spread" style="padding:20px 20px 4px"><h3>Recent orders</h3><a class="small" href="/admin/orders" style="color:var(--accent)">All orders</a></div><div class="table-wrap"><table class="table"><thead><tr><th>Customer</th><th>Item</th><th class="num">Amount</th><th>Status</th></tr></thead><tbody>${o.recentOrders.map((x) => `<tr><td><b>${esc(x.customer)}</b><small class="sub2">${esc(ago(x.createdAt))}</small></td><td>${esc(x.asset)}</td><td class="num">${esc(m(x.amount))}</td><td>${statusPill(x.status)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">No orders yet.</td></tr>'}</tbody></table></div></section>` : ''}
       <section class="panel"><div class="row spread" style="margin-bottom:12px"><h3>Newest members</h3><a class="small" href="/admin/users" style="color:var(--accent)">All users</a></div><ul class="olist">${o.newestUsers.map((u) => `<li><span class="avatar sm">${esc(u.name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase())}</span><div class="grow"><b>${esc(u.name)}</b><span>${esc(u.email)}</span></div><div class="r"><span>${esc(ago(u.createdAt))}</span></div></li>`).join('')}</ul></section></div>`;
-    barChart($('#rev'), days, { label: 'Revenue', fmt: (v) => m(v), height: 300, width: 480, ticksEvery: 6, signal: scope.signal });
+    if (cfg.paidEnabled) barChart($('#rev'), days, { label: 'Revenue', fmt: (v) => m(v), height: 300, width: 480, ticksEvery: 6, signal: scope.signal });
   },
 
   async assets() {
@@ -56,8 +56,8 @@ const views = {
       const my = ++seq;
       try {
         const r = await api.get(`/api/admin/assets${qs({ q: st.q, status: st.status, category: st.category, page: st.page, limit: 12 })}`); if (my !== seq) return;
-        $('#list').innerHTML = r.items.length ? table([{ h: 'Item' }, { h: 'Category' }, { h: 'Price', cls: 'num' }, { h: 'Status' }, { h: 'Views', cls: 'num' }, { h: 'Downloads', cls: 'num' }, { h: '' }],
-          r.items.map((a) => `<tr><td><div class="cell-asset"><div class="thumb acc-${esc(a.accent)}">${a.coverUrl ? `<img src="${esc(a.coverUrl)}" alt="" loading="lazy">` : `<i></i>`}</div><div><b>${esc(a.title)}</b><small class="sub2">/${esc(a.slug)}${a.isDemo ? ' · demo' : ''}</small></div></div></td><td>${esc(catLabel(a.category))}</td><td class="num">${a.isFree ? 'Free' : esc(money(a.price))}</td><td>${statusPill(a.status)}</td><td class="num">${num(a.views)}</td><td class="num">${num(a.downloads)}</td>
+        $('#list').innerHTML = r.items.length ? table([{ h: 'Item' }, { h: 'Category' }, { h: 'Status' }, { h: 'Views', cls: 'num' }, { h: 'Downloads', cls: 'num' }, { h: '' }],
+          r.items.map((a) => `<tr><td><div class="cell-asset"><div class="thumb acc-${esc(a.accent)}">${a.coverUrl ? `<img src="${esc(a.coverUrl)}" alt="" loading="lazy">` : `<i></i>`}</div><div><b>${esc(a.title)}</b><small class="sub2">/${esc(a.slug)}${a.isDemo ? ' · demo' : ''}</small></div></div></td><td>${esc(catLabel(a.category))}</td><td>${statusPill(a.status)}</td><td class="num">${num(a.views)}</td><td class="num">${num(a.downloads)}</td>
             <td class="actions"><a class="btn btn-sm" href="/admin/assets/${esc(a.id)}/edit">Edit</a> <button class="btn btn-sm btn-ghost" data-del="${esc(a.id)}" data-t="${esc(a.title)}" aria-label="Delete ${esc(a.title)}">${icon('trash')}</button></td></tr>`).join('')) + pager(r.page, r.pages, r.total)
           : emptyState({ title: 'No assets match', body: st.q || st.status || st.category ? 'Try clearing the filters.' : 'Add your first asset to start selling.', action: '<a class="btn btn-primary" href="/admin/assets/new">Add an asset</a>' });
       } catch (e) { $('#list').innerHTML = errorState({ body: e.message }); $('#list [data-retry]')?.addEventListener('click', load); }
@@ -85,25 +85,26 @@ const views = {
         <label class="pk-drop" id="drop" for="pack"><span class="pk-ico">${icon('upload')}</span><b id="pack-t">Choose the pack (.zip)</b><span class="muted small" id="pack-s">or drop it here. Demo + code + license in one file; a cover.mp4 or cover.png inside is used as the card cover.</span></label>
         <input id="pack" name="pack" type="file" accept=".zip,application/zip" hidden>
         <div class="two"><div class="field"><label for="category">Category</label><select class="select" id="category"><option value="">Pick for me (you can change it)</option>${cfg.categories.map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('')}</select></div>
-          <div class="field"><label for="price">Price (${esc(cfg.currency)})</label><input class="input" id="price" inputmode="numeric" placeholder="e.g. 15000"><label class="check" style="margin-top:8px"><input type="checkbox" class="switch" id="isFree"><span>This item is free</span></label></div></div>
+          <div class="field"><label>Selling</label><p class="muted small" style="margin:6px 0 0">Every item is free while paid items are switched off. There is no price to set.</p></div></div>
         <div class="banner warn" id="err" hidden></div>
         <button class="btn btn-primary btn-lg btn-block" type="submit" id="go">Upload and check</button>
         <p class="hint">After the upload you see what was found and whether the cover is ready. Nothing is public until you press Publish.</p>
       </form>`;
-      const f = $('#f'); const input = $('#pack'); const drop = $('#drop'); const free = $('#isFree');
+      const f = $('#f'); const input = $('#pack'); const drop = $('#drop');
+      const free = { checked: true };   // paid items are off: everything uploaded is free
       const show = (file) => { $('#pack-t').textContent = file ? file.name : 'Choose the pack (.zip)'; $('#pack-s').textContent = file ? `${kb(file.size)} ready to upload` : 'or drop it here.'; drop.classList.toggle('has', !!file); };
       input.addEventListener('change', () => show(input.files[0]));
       ['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
       ['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
       drop.addEventListener('drop', (e) => { const file = e.dataTransfer?.files?.[0]; if (file) { const dt = new DataTransfer(); dt.items.add(file); input.files = dt.files; show(file); } });
-      free.addEventListener('change', () => { $('#price').disabled = free.checked; if (free.checked) $('#price').value = ''; });
+      // no price field while paid items are off, so nothing to wire up
       f.addEventListener('submit', async (e) => {
         e.preventDefault(); const er = $('#err'); er.hidden = true; const file = input.files[0];
         const fail = (m) => { er.textContent = m; er.hidden = false; er.scrollIntoView({ block: 'nearest' }); };
         if (!file) return fail('Choose the ZIP pack first.');
-        if (!free.checked && !(Number($('#price').value) > 0)) return fail('Enter a price above 0, or tick "This item is free".');
-        const fd = new FormData(); fd.append('pack', file, file.name); fd.append('isFree', free.checked ? 'true' : 'false');
-        if (!free.checked) fd.append('price', String(Math.round(Number($('#price').value) * minor))); if ($('#category').value) fd.append('category', $('#category').value);
+        // no price check: paid items are switched off
+        const fd = new FormData(); fd.append('pack', file, file.name);
+        fd.append('isFree', 'true'); if ($('#category').value) fd.append('category', $('#category').value);
         const btn = $('#go'); setBusy(btn, true, 'Uploading and checking');
         try { const r = await api.form('POST', '/api/admin/assets', fd); toast('Pack uploaded'); scope.go(`/admin/assets/${r.asset.id}/edit`); }
         catch (x) { setBusy(btn, false); fail(x.message); }
@@ -164,15 +165,14 @@ const views = {
         <label class="check"><input type="checkbox" class="switch" id="featured" ${a.featured ? 'checked' : ''}><span>Feature on the home page</span></label>
         <div class="field"><label for="cover">Upload a cover yourself (picture or short MP4/WebM)</label><input class="input file" id="cover" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm"><div class="hint">Replaces the automatic cover. Video: 4 MB at most, about 6 seconds, no sound.</div></div>
       </div></details></div>
-      <aside class="af-side"><section class="panel stack"><h3>Price</h3>
-        <label class="check"><input type="checkbox" class="switch" id="isFree" ${a.isFree ? 'checked' : ''}><span>This item is free</span></label>
-        <div class="field" id="price-f"><label for="price">Price (${esc(cfg.currency)})</label><input class="input" id="price" inputmode="numeric" value="${a.isFree || !a.price ? '' : esc(String(a.price / minor))}"></div>
+      <aside class="af-side"><section class="panel stack">
+        ${cfg.paidEnabled ? `<h3>Price</h3><label class="check"><input type="checkbox" class="switch" id="isFree" ${a.isFree ? 'checked' : ''}><span>This item is free</span></label><div class="field" id="price-f"><label for="price">Price (${esc(cfg.currency)})</label><input class="input" id="price" inputmode="numeric" value="${a.isFree || !a.price ? '' : esc(String(a.price / minor))}"></div>` : '<h3>Free item</h3><p class="muted small" style="margin:0">Paid items are switched off, so there is no price to set and nothing to sell.</p>'}
         <div class="banner warn" id="ferr" hidden></div>
         <button class="btn btn-primary btn-lg btn-block" type="submit">Save changes</button></section>
-        <section class="panel"><h3>Stats</h3><dl class="kv"><div><dt>Sales</dt><dd>${num(D.stats.sales)}</dd></div><div><dt>Revenue</dt><dd>${esc(money(D.stats.revenue))}</dd></div><div><dt>Members</dt><dd>${num(D.stats.owners)}</dd></div><div><dt>Views</dt><dd>${num(D.stats.views)}</dd></div><div><dt>Downloads</dt><dd>${num(D.stats.downloads)}</dd></div></dl></section></aside>
+        <section class="panel"><h3>Stats</h3><dl class="kv">${cfg.paidEnabled ? `<div><dt>Sales</dt><dd>${num(D.stats.sales)}</dd></div><div><dt>Revenue</dt><dd>${esc(money(D.stats.revenue))}</dd></div>` : ''}<div><dt>Members</dt><dd>${num(D.stats.owners)}</dd></div><div><dt>Views</dt><dd>${num(D.stats.views)}</dd></div><div><dt>Downloads</dt><dd>${num(D.stats.downloads)}</dd></div></dl></section></aside>
     </form>`;
-    const f = $('#f'); const free = $('#isFree'); const fe = (m) => { const e = $('#ferr'); e.textContent = m; e.hidden = !m; };
-    const sync = () => { $('#price-f').hidden = free.checked; }; free.addEventListener('change', sync); sync();
+    const f = $('#f'); const free = $('#isFree') || { checked: true }; const fe = (m) => { const e = $('#ferr'); e.textContent = m; e.hidden = !m; };
+    const sync = () => { if ($('#price-f')) $('#price-f').hidden = free.checked; }; if ($('#isFree')) free.addEventListener('change', sync); sync();
     $('#summary').addEventListener('input', (e) => { $('#sc').textContent = e.target.value.length; });
     paint();
     const send = async (fd, msg) => { try { const r = await api.form('PATCH', `/api/admin/assets/${id}`, fd); toast(msg); await refresh(); return r; } catch (x) { toast(x.message, 'bad'); return null; } };
@@ -183,10 +183,10 @@ const views = {
     f.addEventListener('submit', async (e) => {
       e.preventDefault(); fe('');
       if ($('#title').value.trim().length < 3) return fe('The title needs at least 3 characters.');
-      if (!free.checked && !(Number($('#price').value) > 0)) return fe('Enter a price above 0, or tick "This item is free".');
+      if (cfg.paidEnabled && !free.checked && !(Number($('#price').value) > 0)) return fe('Enter a price above 0, or tick "This item is free".');
       const fd = new FormData();
       [['title', 'title'], ['slug', 'slug'], ['category', 'category'], ['summary', 'summary'], ['description', 'description'], ['tags', 'tags'], ['techStack', 'techStack'], ['license', 'license']].forEach(([k, i]) => fd.append(k, $(`#${i}`).value));
-      fd.append('accent', f.querySelector('[name=accent]:checked')?.value || 'violet'); fd.append('featured', $('#featured').checked ? 'true' : 'false'); fd.append('isFree', free.checked ? 'true' : 'false');
+      fd.append('accent', f.querySelector('[name=accent]:checked')?.value || 'violet'); fd.append('featured', $('#featured').checked ? 'true' : 'false'); fd.append('isFree', cfg.paidEnabled ? (free.checked ? 'true' : 'false') : 'true');
       if (!free.checked) fd.append('price', String(Math.round(Number($('#price').value) * minor)));
       const cv = $('#cover').files[0]; if (cv) fd.append('cover', cv, cv.name);
       const btn = f.querySelector('[type=submit]'); setBusy(btn, true, 'Saving');
@@ -196,6 +196,7 @@ const views = {
   },
 
   async orders() {
+    if (!cfg.paidEnabled) { root.innerHTML = head('Orders', 'Paid items are switched off, so there are no orders.'); return; }
     const st = { q: '', status: params().status || '', page: 1 }; let seq = 0;
     root.innerHTML = head('Orders', 'Every payment attempt, newest first.') + `<div class="stats" id="ot"></div><div class="toolbar" style="margin-top:28px"><div class="tabs" id="tabs" role="tablist">${[['', 'All'], ['paid', 'Paid'], ['pending', 'Pending'], ['failed', 'Failed'], ['refunded', 'Refunded']].map(([v, l]) => `<button role="tab" data-s="${v}" aria-selected="${st.status === v}">${l}</button>`).join('')}</div><div class="searchbar sm">${icon('search')}<input id="q" type="search" placeholder="Order, customer or item" aria-label="Search orders"></div></div><div id="list">${skeletonRows(5)}</div>`;
     const load = async () => {

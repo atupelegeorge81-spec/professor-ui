@@ -9,17 +9,25 @@ module.exports = function register(r, d) {
     const a = await repos.assets.bySlug(ctx.params.slug);
     if (!a) throw notFound('That item does not exist.');
     if (a.status !== 'published' && !(allowDraftForAdmin && ctx.user && ctx.user.role === 'admin')) throw notFound('That item does not exist.');
+    // Paid items are switched off: to the public they are simply not there. The
+    // admin keeps full access so the catalogue can still be prepared.
+    if (!d.config.payment.enabled && !a.isFree && !(ctx.user && ctx.user.role === 'admin')) throw notFound('That item does not exist.');
     return a;
   }
 
   r.get('/api/assets', async (ctx) => ctx.json(await catalog.listPublic(ctx.query, { admin: !!(ctx.user && ctx.user.role === 'admin' && !ctx.user.readOnlyDemo) })));
 
   r.get('/api/assets/facets', async (ctx) => {
-    const counts = Object.fromEntries((await repos.assets.categoryCounts()).map((c) => [c.category, Number(c.n)]));
+    // While paid items are off the only listing is the free one, so the counts
+    // must match what a visitor can actually open.
+    const paidOn = d.config.payment.enabled;
+    const live = (await repos.assets.list({ status: 'published', limit: 5000 })).rows.filter((a) => paidOn || a.isFree);
+    const counts = {};
+    for (const a of live) counts[a.category] = (counts[a.category] || 0) + 1;
     ctx.json({
       categories: catalog.CATEGORIES.map((c) => ({ ...c, count: counts[c.id] || 0 })),
       tags: (await repos.assets.allTags()).slice(0, 24), freeCount: await repos.assets.freeCount(),
-      licenses: catalog.LICENSES, total: Object.values(counts).reduce((a, b) => a + b, 0),
+      licenses: catalog.LICENSES, total: live.length,
     });
   });
 

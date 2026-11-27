@@ -35,8 +35,14 @@ module.exports = function register(r, d) {
   });
 
   const presentOrder = (o) => ({ number: o.number, assetTitle: o.assetTitle, assetSlug: o.assetSlug, amount: o.amount, currency: o.currency, status: o.status, cardBrand: o.cardBrand, cardLast4: o.cardLast4, createdAt: o.createdAt, paidAt: o.paidAt, refundedAt: o.refundedAt, failureReason: o.failureReason });
-  r.get('/api/me/orders', requireUser, async (ctx) => ctx.json({ orders: ctx.user.readOnlyDemo ? [] : (await repos.orders.listForUser(ctx.user.id)).map(presentOrder) }));
+  // Paid items are switched off: no order history is served at all, so no amount
+  // or payment wording can reach a page. Historic rows stay in the database.
+  r.get('/api/me/orders', requireUser, async (ctx) => {
+    if (!config.payment.enabled) throw notFound('Not found.');
+    ctx.json({ orders: ctx.user.readOnlyDemo ? [] : (await repos.orders.listForUser(ctx.user.id)).map(presentOrder) });
+  });
   r.get('/api/me/orders/:number', requireUser, async (ctx) => {
+    if (!config.payment.enabled) throw notFound('Not found.');
     if (ctx.user.readOnlyDemo) throw notFound('Order not found.');
     const o = await repos.orders.byNumber(ctx.params.number);
     if (!o || o.userId !== ctx.user.id) throw notFound('Order not found.');

@@ -41,7 +41,12 @@ function create({ config, repos, storage }) {
   function present(a, { admin = false } = {}) {
     const o = {
       id: a.id, slug: a.slug, title: a.title, summary: a.summary, description: a.description, category: a.category, tags: a.tags, techStack: a.techStack,
-      license: a.license, isFree: a.isFree, price: a.price, accent: a.accent, featured: a.featured, coverUrl: urls.cover(a), coverVideoUrl: urls.coverVideo(a), previewUrl: urls.preview(a),
+      license: a.license, isFree: a.isFree,
+      // Prices stay in the database (the code is kept, not deleted) but they are
+      // not published while paid items are switched off. Read them again by
+      // setting PAID_ENABLED=1.
+      price: config.payment.enabled ? a.price : 0,
+      accent: a.accent, featured: a.featured, coverUrl: urls.cover(a), coverVideoUrl: urls.coverVideo(a), previewUrl: urls.preview(a),
       owners: a.owners, downloads: a.downloads, ratingAvg: a.ratingAvg, ratingCount: a.ratingCount, publishedAt: a.publishedAt, createdAt: a.createdAt,
     };
     if (admin) Object.assign(o, { coverStatus: a.coverStatus, coverNote: a.coverNote, status: a.status, views: a.views, downloads: a.downloads, isDemo: a.isDemo, updatedAt: a.updatedAt });
@@ -279,7 +284,9 @@ function create({ config, repos, storage }) {
     async listPublic(q, { admin = false } = {}) {
       const page = Math.max(1, parseInt(q.page, 10) || 1);
       const limit = Math.min(48, Math.max(1, parseInt(q.limit, 10) || 12));
-      const price = q.price === 'free' ? true : q.price === 'paid' ? false : undefined;
+      // With paid items switched off the shop only ever lists free ones; the
+      // "Paid" filter is ignored instead of showing items nobody can buy.
+      const price = config.payment.enabled ? (q.price === 'free' ? true : q.price === 'paid' ? false : undefined) : true;
       const r = await repos.assets.list({ status: admin && q.drafts === '1' ? undefined : 'published', category: q.category || undefined, q: (q.q || '').trim() || undefined, free: price, tag: q.tag || undefined, featured: q.featured === '1', sort: q.sort, limit, offset: (page - 1) * limit });
       return { items: r.rows.map((a) => present(a, { admin: admin && q.drafts === '1' })), total: r.total, page, pages: Math.max(1, Math.ceil(r.total / limit)) };
     },

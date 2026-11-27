@@ -49,11 +49,12 @@ function buyBox() {
   if (acc.demo) action = `<button class="btn btn-primary btn-lg btn-block" disabled>Read-only demo</button><p class="small muted center">Purchases, claiming and downloads are disabled in demo.</p>`;
   else if (acc.owned) action = `<button class="btn btn-primary btn-lg btn-block" data-act="download">${icon('download')}Download ZIP</button><p class="small muted center">In your library. Download any time.</p>`;
   else if (a.isFree) action = `<button class="btn btn-primary btn-lg btn-block" data-act="claim">Get free code</button><p class="small muted center">${acc.loggedIn ? 'Added to your library instantly.' : 'A free account is all you need.'}</p>`;
+  else if (!cfg.paidEnabled) action = `<button class="btn btn-primary btn-lg btn-block" disabled>Not available yet</button><p class="small muted center">This project is free. Sign in to download it.</p>`;
   else if (cfg.checkoutAvailable === false) action = `<button class="btn btn-primary btn-lg btn-block" disabled>Paid checkout unavailable</button><p class="small muted center">You can still inspect this project's preview and code sample.</p>`;
   else action = `<button class="btn btn-primary btn-lg btn-block" data-act="buy">Buy now</button><p class="small muted center">One-time payment.</p>`;
   const warn = acc.loggedIn && !acc.verified ? `<div class="banner warn"><span><b>Confirm your email</b> to buy or download.</span><a class="btn btn-sm" href="/verify-email">Confirm</a></div>` : '';
   return `<aside class="buy card" aria-label="Get this item">
-    <div class="price-big">${a.isFree ? '<span style="color:var(--teal)">Free</span>' : esc(money(a.price))}</div>
+    ${cfg.paidEnabled ? `<div class="price-big">${a.isFree ? '<span style="color:var(--teal)">Free</span>' : esc(money(a.price))}</div>` : ''}
     ${warn}${action}
     <button class="btn btn-block" data-act="save" aria-pressed="${acc.saved}" ${acc.demo ? 'disabled' : ''}>${icon('bookmark')}<span>${acc.saved ? 'Saved' : 'Save for later'}</span></button>
     <ul class="list-check">
@@ -119,7 +120,7 @@ function viewerHTML(v) {
   return `<div class="viewer ${v.locked ? 'is-locked' : ''}" id="viewer">
     <div class="files" role="listbox" aria-label="Files">${v.files.map((f) => `<button data-file="${esc(f.path)}" aria-current="${f.path === cur}" ${v.locked && f.path !== cur ? 'disabled' : ''}>${esc(f.path)}</button>`).join('')}</div>
     <div class="${v.locked ? 'locked' : ''}" style="position:relative;min-width:0"><pre tabindex="0"><code>${esc(content)}</code></pre>${wm}</div>
-    ${v.locked ? `<div class="lock-cta"><div>${icon('lock', 'width="20" height="20" style="display:inline;vertical-align:-4px;margin-right:8px"')}<b>${D.access.demo ? 'Full code is not available in demo' : D.asset.isFree ? 'Get this free project to download the full source code.' : 'Buy this project to download the full source code.'}</b><div class="small muted">Only the first ${esc(String(v.snippet.content.split('\n').length))} lines are shown in this preview.</div></div>${D.access.demo ? '' : `<button class="btn btn-primary btn-sm" data-act="${D.asset.isFree ? 'claim' : 'buy'}" ${!D.asset.isFree && cfg.checkoutAvailable === false ? 'disabled' : ''}>${D.asset.isFree ? 'Get free code' : (cfg.checkoutAvailable === false ? 'Paid checkout unavailable' : 'Buy now')}</button>`}</div>` : ''}
+    ${v.locked ? `<div class="lock-cta"><div>${icon('lock', 'width="20" height="20" style="display:inline;vertical-align:-4px;margin-right:8px"')}<b>${D.access.demo ? 'Full code is not available in demo' : (D.asset.isFree || !cfg.paidEnabled) ? 'Get this free project to download the full source code.' : 'Buy this project to download the full source code.'}</b><div class="small muted">Only the first ${esc(String(v.snippet.content.split('\n').length))} lines are shown in this preview.</div></div>${D.access.demo ? '' : `<button class="btn btn-primary btn-sm" data-act="${D.asset.isFree || !cfg.paidEnabled ? 'claim' : 'buy'}" ${!D.asset.isFree && cfg.checkoutAvailable === false ? 'disabled' : ''}>${D.asset.isFree || !cfg.paidEnabled ? 'Get free code' : (cfg.checkoutAvailable === false ? 'Paid checkout unavailable' : 'Buy now')}</button>`}</div>` : ''}
   </div>`;
 }
 

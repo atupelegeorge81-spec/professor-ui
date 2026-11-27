@@ -97,7 +97,7 @@ export function countdown(btn, seconds, label = 'Send a new code') {
   tick();
 }
 export async function sidePanel(el) {
-  el.innerHTML = `<div class="side-card"><div class="side-pv" id="side-pv"></div><h2>Inspect a project before you buy</h2><ul class="list-check"><li>${icon('check')}<span>Open the live preview where available</span></li><li>${icon('check')}<span>Check the source-code sample and licence</span></li><li>${icon('check')}<span>Download the full project after purchase</span></li></ul></div>`;
+  el.innerHTML = `<div class="side-card"><div class="side-pv" id="side-pv"></div><h2>Inspect a project before you download</h2><ul class="list-check"><li>${icon('check')}<span>Open the live preview where available</span></li><li>${icon('check')}<span>Check the source-code sample and licence</span></li><li>${icon('check')}<span>Download the full project once you sign in</span></li></ul></div>`;
   try {
     const r = await api.get('/api/assets?limit=12&sort=popular'); const a = r.items.find((x) => x.previewUrl && ['violet', 'blue'].includes(x.accent)) || r.items.find((x) => x.previewUrl);
     if (a && el.isConnected) { const slot = $('#side-pv', el); if (slot) { slot.innerHTML = `<div class="frame-bar"><i></i><i></i><i></i><span>${esc(a.title)}</span></div>${previewHTML(a, { ratio: '16/10' })}`; fx(el); } }

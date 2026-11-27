@@ -11,13 +11,13 @@
     <div class="who"><span class="avatar" id="side-av">·</span><div class="grow"><b id="side-name">Your account</b><span id="side-mail"></span></div></div>
     <a href="/dashboard" data-k="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</a>
     <a href="/dashboard/library" data-k="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16M9 4v16M14 6l5 13M20 5l-3 1"/></svg>My library</a>
-    <a href="/dashboard/purchases" data-k="purchases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Purchases</a>
+    <a href="/dashboard/purchases" data-k="purchases" data-paid-only><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Purchases</a>
     <a href="/dashboard/saved" data-k="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Saved</a>
-    <a href="/dashboard/billing" data-k="billing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Billing</a>
+    <a href="/dashboard/billing" data-k="billing" data-paid-only><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>Billing</a>
     <a href="/dashboard/settings" data-k="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Settings</a>
   </aside>
   <div class="dash-main">
-    <nav class="tabs dash-tabs" aria-label="Your account sections"><a href="/dashboard" data-k="overview">Overview</a><a href="/dashboard/library" data-k="library">Library</a><a href="/dashboard/purchases" data-k="purchases">Purchases</a><a href="/dashboard/saved" data-k="saved">Saved</a><a href="/dashboard/billing" data-k="billing">Billing</a><a href="/dashboard/settings" data-k="settings">Settings</a></nav>
+    <nav class="tabs dash-tabs" aria-label="Your account sections"><a href="/dashboard" data-k="overview">Overview</a><a href="/dashboard/library" data-k="library">Library</a><a href="/dashboard/purchases" data-k="purchases" data-paid-only>Purchases</a><a href="/dashboard/saved" data-k="saved">Saved</a><a href="/dashboard/billing" data-k="billing" data-paid-only>Billing</a><a href="/dashboard/settings" data-k="settings">Settings</a></nav>
 {{{content}}}
   </div>
 </main>

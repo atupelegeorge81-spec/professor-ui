@@ -8,6 +8,13 @@ function create({ config, repos, payments, mailer }) {
   };
   const requireVerified = (user) => { if (!user.emailVerified) throw forbidden('email_not_verified', 'Please confirm your email first.'); };
 
+  // Paid items are switched off: PAID_ENABLED=0 (the default) means every route
+  // that could create an order, take a card or move money refuses up front. The
+  // code below it is untouched and starts working again the moment the switch is
+  // turned on with a real provider connected.
+  const paidOff = () => !config.payment.enabled;
+  const paidDisabled = () => new HttpError(404, 'paid_disabled', 'Paid items are not available.');
+
   async function applyPaid(order, { brand, last4, reference }) {
     const done = await repos.orders.transition(order.id, ['pending', 'failed'], { status: 'paid', paid_at: new Date().toISOString(), card_brand: brand || null, card_last4: last4 || null, provider_ref: reference || order.providerRef, failure_reason: null });
     if (!done) return false;
@@ -26,15 +33,17 @@ function create({ config, repos, payments, mailer }) {
 
   return {
     money,
+    paidEnabled: () => config.payment.enabled,
     async claimFree(user, asset) {
       requireVerified(user);
       if (asset.status !== 'published') throw notFound('That item is not available.');
-      if (!asset.isFree) throw bad('not_free', 'This item is not free.');
+      if (!asset.isFree) throw bad('not_free', paidOff() ? 'Paid items are not available. Only free items can be added.' : 'This item is not free.');
       const r = await repos.entitlements.grant({ userId: user.id, assetId: asset.id, source: 'free' });
       return { added: r.created || r.reactivated };
     },
 
     async startCheckout(user, asset) {
+      if (paidOff()) throw paidDisabled();
       if (config.production && payments.name === 'mock') throw new HttpError(503, 'payment_unavailable', 'Payments are not available yet. No card details are accepted.');
       requireVerified(user);
       if (asset.status !== 'published') throw notFound('That item is not available.');
@@ -52,6 +61,7 @@ function create({ config, repos, payments, mailer }) {
 
     /** Inline (mock) providers: charge the card, then deliver the provider's signed event through the same path as the real webhook. */
     async pay(user, number, card) {
+      if (paidOff()) throw paidDisabled();
       if (config.production && payments.name === 'mock') throw new HttpError(503, 'payment_unavailable', 'Payments are not available yet. No card details are accepted.');
       requireVerified(user);
       const order = await repos.orders.byNumber(number);
@@ -70,6 +80,7 @@ function create({ config, repos, payments, mailer }) {
 
     /** Used by POST /api/webhooks/payment. Verifies the signature, is idempotent per event id, and only moves an order forward once. */
     async processWebhook(raw, headers) {
+      if (paidOff()) throw paidDisabled();
       if (config.production && payments.name === 'mock') throw new HttpError(503, 'payment_unavailable', 'Payments are not available yet.');
       let ev;
       try { ev = payments.verifyWebhook(raw, headers); } catch { throw new HttpError(400, 'bad_signature', 'Invalid webhook signature.'); }
@@ -87,6 +98,7 @@ function create({ config, repos, payments, mailer }) {
     },
 
     async refund(number) {
+      if (paidOff()) throw paidDisabled();
       const order = await repos.orders.byNumber(number);
       if (!order) throw notFound('Order not found.');
       if (order.status !== 'paid') throw bad('not_refundable', 'Only paid orders can be refunded.');
@@ -97,6 +109,7 @@ function create({ config, repos, payments, mailer }) {
     },
 
     async markPaid(number) {
+      if (paidOff()) throw paidDisabled();
       const order = await repos.orders.byNumber(number);
       if (!order) throw notFound('Order not found.');
       if (order.status === 'paid') return order;

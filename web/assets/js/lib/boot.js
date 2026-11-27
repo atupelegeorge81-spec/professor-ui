@@ -70,13 +70,16 @@ function header(user, scope) {
     // The admin is the store owner: they never buy, so the member screens (library, purchases, saved, dashboard) and Help are not shown to them.
     const items = admin
       ? `<a href="/admin" role="menuitem">Admin dashboard</a><a href="/admin/assets/new" role="menuitem">Add an asset</a><a href="/explore" role="menuitem">View the store</a><a href="/dashboard/settings" role="menuitem">Settings</a>`
-      : `<a href="/dashboard/library" role="menuitem">My library</a><a href="/dashboard/purchases" role="menuitem">Purchases</a><a href="/dashboard/saved" role="menuitem">Saved</a><a href="/dashboard/settings" role="menuitem">Settings</a>${user.role === 'admin' ? '<hr><a href="/admin" role="menuitem">Admin dashboard</a>' : ''}`;
+      : `<a href="/dashboard/library" role="menuitem">My library</a>${cfg.paidEnabled ? '<a href="/dashboard/purchases" role="menuitem">Purchases</a>' : ''}<a href="/dashboard/saved" role="menuitem">Saved</a><a href="/dashboard/settings" role="menuitem">Settings</a>${user.role === 'admin' ? '<hr><a href="/admin" role="menuitem">Admin dashboard</a>' : ''}`;
     slot.innerHTML = `<div class="user-menu"><button class="avatar" id="um-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu">${esc(initials(user.name))}</button>
       <div class="menu-pop" id="um-pop" role="menu" hidden><div class="who"><b>${esc(user.name)}</b><span>${user.readOnlyDemo ? 'Shared read-only demo' : esc(user.email)}</span></div>
       ${items}<hr><button id="logout" role="menuitem">Log out</button></div></div>`;
     if (mobile) { mobile.querySelectorAll('[data-who]').forEach((n) => n.remove()); mobile.insertAdjacentHTML('beforeend', admin
       ? `<a href="/admin" data-who>Admin dashboard</a><a href="/admin/assets/new" data-who>Add an asset</a><button class="btn btn-block" id="logout-m" data-who>Log out</button>`
       : `<a href="/dashboard/library" data-who>My library</a><a href="/dashboard" data-who>Dashboard</a>${user.role === 'admin' ? '<a href="/admin" data-who>Admin</a>' : ''}<button class="btn btn-block" id="logout-m" data-who>Log out</button>`); }
+    // Nothing can be bought while paid items are switched off, so every link to
+    // the purchase screens is taken out of the page instead of leading to a 404.
+    if (!cfg.paidEnabled) document.querySelectorAll('[data-paid-only], a[href="/dashboard/purchases"], a[href="/dashboard/billing"], a[href^="/checkout/"]').forEach((n) => n.remove());
     if (admin) document.querySelectorAll('a[href="/help"], a[href="/dashboard/library"][data-foot], .foot-member').forEach((n) => n.remove());
     const btn = $('#um-btn'), pop = $('#um-pop');
     const close = () => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
