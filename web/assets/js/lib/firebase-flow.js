@@ -1,5 +1,5 @@
-import { configure } from './firebase-auth.js?v=20261128-catalog';
-import { cfg, safeNext } from './dom.js?v=20261128-catalog';
+import { configure } from './firebase-auth.js?v=20261128-video2';
+import { cfg, safeNext } from './dom.js?v=20261128-video2';
 
 let sdk;
 function firebase() {

@@ -106,15 +106,15 @@ describe('one-zip upload through the admin API', () => {
   });
 });
 
-// A card with a cover video and no poster image used to render as an empty box
-// until the clip started, so a grid of them looked blank. The rule now lives in
-// preview.js (an ES module), so it is checked at the source level.
-test('a card with a cover video but no poster shows the demo instead of a blank box', () => {
+// A card with a cover video must always mount that video. An earlier version hid
+// the clip behind a poster image, and since the catalog has no poster copy the
+// video was never rendered at all. Checked at the source: preview.js is an ES module.
+test('a card with a cover video always mounts the video, poster or not', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const src = fs.readFileSync(path.join(__dirname, '../web/assets/js/lib/preview.js'), 'utf8');
-  assert.ok(src.includes('a.coverVideoUrl && a.coverUrl'), 'the looping video requires a poster');
-  const poster = src.indexOf('a.coverVideoUrl && a.coverUrl');
-  const demo = src.indexOf('a.coverVideoUrl && a.previewUrl');
-  assert.ok(demo > poster, 'without a poster the demo is mounted instead, after the poster branch');
+  const branch = src.split('\n').find((l) => l.includes('if (!live && a.coverVideoUrl'));
+  assert.ok(branch, 'the cover-video branch must exist');
+  assert.match(branch, /<video class="pv-video"/, 'the video element is always rendered');
+  assert.doesNotMatch(branch, /a\.coverVideoUrl && a\.coverUrl/, 'a missing poster must not hide the video');
 });

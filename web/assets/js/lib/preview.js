@@ -1,16 +1,15 @@
 // Live previews: sandboxed iframes scaled to fit their frame, loaded only when they scroll near the viewport.
-import { esc } from './dom.js?v=20261128-catalog';
-import { mascot } from './mascot.js?v=20261128-catalog';
+import { esc } from './dom.js?v=20261128-video2';
+import { mascot } from './mascot.js?v=20261128-video2';
 
 const W0 = 1280;
 export function previewHTML(a, { live = false, ratio = '', w = W0 } = {}) {
   const style = ratio ? ` style="aspect-ratio:${ratio}"` : '';
-  // Cards show the cover (a picture, or a short muted loop that only plays while the card is on screen). The real demo runs only in live mode.
-  // A looping video needs a poster underneath it, otherwise the card is blank until the clip starts.
-  // When there is no PNG poster the demo itself is mounted, which is a better card than a still anyway.
-  if (!live && a.coverVideoUrl && a.coverUrl) return `<div class="pv pv-vid"${style}><img class="pv-cover" src="${esc(a.coverUrl)}" alt="${esc(a.title)} cover" loading="lazy" decoding="async"><video class="pv-video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-src="${esc(a.coverVideoUrl)}"></video></div>`;
-  if (!live && a.coverVideoUrl && a.previewUrl) return `<div class="pv"${style} data-pv="${esc(a.previewUrl)}" data-w="${w}" data-title="${esc(a.title)}"><div class="pv-loading"></div></div>`;
-  if (!live && a.coverVideoUrl) return `<div class="pv pv-vid"${style}><div class="pv-fallback"></div><video class="pv-video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-src="${esc(a.coverVideoUrl)}"></video></div>`;
+  // Cards show the cover video when there is one; the real demo runs only in live mode.
+  // The clip used to be hidden behind a poster image that our catalog has no copy of, so a card with a
+  // video but no poster fell back to an iframe and the video was never mounted. The video now stands on
+  // its own, with the demo as the poster underneath only while the clip is still loading.
+  if (!live && a.coverVideoUrl) return `<div class="pv pv-vid"${style}>${a.coverUrl ? `<img class="pv-cover" src="${esc(a.coverUrl)}" alt="${esc(a.title)} cover" loading="lazy" decoding="async">` : ''}<video class="pv-video" muted loop playsinline autoplay preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1" data-src="${esc(a.coverVideoUrl)}"></video></div>`;
   if (!live && a.coverUrl) return `<div class="pv"${style}><img class="pv-cover" src="${esc(a.coverUrl)}" alt="${esc(a.title)} cover" loading="lazy" decoding="async"></div>`;
   if (a.previewUrl) return `<div class="pv${live ? ' live' : ''}"${style} data-pv="${esc(a.previewUrl)}" data-w="${w}" data-title="${esc(a.title)}"><div class="pv-loading"></div></div>`;
   if (a.coverUrl) return `<div class="pv"${style}><img class="pv-cover" src="${esc(a.coverUrl)}" alt="${esc(a.title)} cover" loading="lazy"></div>`;
@@ -50,7 +49,10 @@ function play(v) {
   if (!v.getAttribute('src')) { v.src = v.dataset.src; }
   if (playing.size >= MAX_PLAYING) { const oldest = playing.values().next().value; if (oldest && oldest !== v) stop(oldest, false); }
   playing.add(v);
-  const go = v.play(); if (go && go.then) go.then(() => { if (playing.has(v)) v.classList.add('on'); }).catch(() => playing.delete(v));
+  const show = () => { if (playing.has(v)) v.classList.add('on'); };
+  // Show the clip as soon as the first frame is decodable; play() resolves only later on iOS.
+  if (v.readyState >= 2) show(); else v.addEventListener('loadeddata', show, { once: true });
+  const go = v.play(); if (go && go.then) go.then(show).catch(() => { if (!v.readyState) playing.delete(v); });
 }
 const vio = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
   for (const e of entries) {

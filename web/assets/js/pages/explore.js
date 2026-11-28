@@ -1,11 +1,11 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261128-catalog';
-import { api as pageApi, qs } from '../lib/api.js?v=20261128-catalog';
-import { $ as page$, $$ as page$$, esc, params, debounce, on as pageOn, cfg } from '../lib/dom.js?v=20261128-catalog';
-import { assetCard } from '../lib/cards.js?v=20261128-catalog';
-import { ACC } from '../lib/cards.js?v=20261128-catalog';
-import { previewHTML } from '../lib/preview.js?v=20261128-catalog';
-import { skeletonCards, errorState, emptyState } from '../lib/ui.js?v=20261128-catalog';
-import { scrollBehavior } from '../lib/motion.js?v=20261128-catalog';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261128-video2';
+import { api as pageApi, qs } from '../lib/api.js?v=20261128-video2';
+import { $ as page$, $$ as page$$, esc, params, debounce, on as pageOn, cfg } from '../lib/dom.js?v=20261128-video2';
+import { assetCard } from '../lib/cards.js?v=20261128-video2';
+import { ACC } from '../lib/cards.js?v=20261128-video2';
+import { previewHTML } from '../lib/preview.js?v=20261128-video2';
+import { skeletonCards, errorState, emptyState } from '../lib/ui.js?v=20261128-video2';
+import { scrollBehavior } from '../lib/motion.js?v=20261128-video2';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -63,11 +63,17 @@ async function load() {
     if (my === seq && !scope.signal.aborted) $('#results')?.setAttribute('aria-busy', 'false');
   }
 }
+// Four page numbers around the current one, like every list on the web.
+// Printing all of them filled the screen with 374 buttons on a phone.
 function pager(r) {
   if (r.pages <= 1) return;
   const b = (n, label, o = {}) => `<button data-page="${n}" ${o.cur ? 'aria-current="page"' : ''} ${o.dis ? 'disabled' : ''} aria-label="${o.aria || `Page ${n}`}">${label}</button>`;
+  const WINDOW = 4;
+  let start = Math.max(1, r.page - Math.floor(WINDOW / 2));
+  const end = Math.min(r.pages, start + WINDOW - 1);
+  start = Math.max(1, end - WINDOW + 1);
   let h = b(r.page - 1, '&lsaquo;', { dis: r.page === 1, aria: 'Previous page' });
-  for (let i = 1; i <= r.pages; i++) h += b(i, i, { cur: i === r.page });
+  for (let i = start; i <= end; i++) h += b(i, i, { cur: i === r.page });
   h += b(r.page + 1, '&rsaquo;', { dis: r.page === r.pages, aria: 'Next page' });
   $('#pager').innerHTML = h;
 }

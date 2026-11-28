@@ -1,11 +1,11 @@
-import { boot as pageBoot, getUser } from '../lib/boot.js?v=20261128-catalog';
-import { api as pageApi } from '../lib/api.js?v=20261128-catalog';
-import { $ as page$, esc, money, cfg, catLabel, setBusy } from '../lib/dom.js?v=20261128-catalog';
-import { icon } from '../lib/icons.js?v=20261128-catalog';
-import { previewHTML } from '../lib/preview.js?v=20261128-catalog';
-import { emptyState, errorState } from '../lib/ui.js?v=20261128-catalog';
-import { showError, fieldError } from '../lib/auth-ui.js?v=20261128-catalog';
-import { fx as pageFx } from '../lib/boot.js?v=20261128-catalog';
+import { boot as pageBoot, getUser } from '../lib/boot.js?v=20261128-video2';
+import { api as pageApi } from '../lib/api.js?v=20261128-video2';
+import { $ as page$, esc, money, cfg, catLabel, setBusy } from '../lib/dom.js?v=20261128-video2';
+import { icon } from '../lib/icons.js?v=20261128-video2';
+import { previewHTML } from '../lib/preview.js?v=20261128-video2';
+import { emptyState, errorState } from '../lib/ui.js?v=20261128-video2';
+import { showError, fieldError } from '../lib/auth-ui.js?v=20261128-video2';
+import { fx as pageFx } from '../lib/boot.js?v=20261128-video2';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

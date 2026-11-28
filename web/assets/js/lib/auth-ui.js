@@ -1,13 +1,13 @@
 // Shared bits for the sign up / log in / verify / reset pages.
-import { $, $$, esc, cfg, setBusy } from './dom.js?v=20261128-catalog';
-import { api } from './api.js?v=20261128-catalog';
-import { googleG, icon } from './icons.js?v=20261128-catalog';
-import { mascot } from './mascot.js?v=20261128-catalog';
-import { previewHTML } from './preview.js?v=20261128-catalog';
-import { fx } from './boot.js?v=20261128-catalog';
-import { navigate } from './navigate.js?v=20261128-catalog';
-import { scrollBehavior } from './motion.js?v=20261128-catalog';
-import { signInGoogle, firebaseError } from './firebase-flow.js?v=20261128-catalog';
+import { $, $$, esc, cfg, setBusy } from './dom.js?v=20261128-video2';
+import { api } from './api.js?v=20261128-video2';
+import { googleG, icon } from './icons.js?v=20261128-video2';
+import { mascot } from './mascot.js?v=20261128-video2';
+import { previewHTML } from './preview.js?v=20261128-video2';
+import { fx } from './boot.js?v=20261128-video2';
+import { navigate } from './navigate.js?v=20261128-video2';
+import { scrollBehavior } from './motion.js?v=20261128-video2';
+import { signInGoogle, firebaseError } from './firebase-flow.js?v=20261128-video2';
 
 export function head(el, { title, sub, mood = 'happy' }) {
   el.innerHTML = `<div class="auth-mascot">${mascot({ size: 72, mood })}</div><h1 class="h-auth">${esc(title)}</h1>${sub ? `<p class="auth-sub">${sub}</p>` : ''}`;
