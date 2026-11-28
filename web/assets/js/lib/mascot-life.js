@@ -5,7 +5,7 @@
 //
 //   window.dispatchEvent(new CustomEvent('prof:mood', { detail: { mood: 'love', ms: 1800 } }))   // from anywhere
 //   mood('no') after importing mood from this module (from another module)
-import { normalizeMood } from './mascot.js?v=20261107-pack2';
+import { normalizeMood } from './mascot.js?v=20261128-catalog';
 
 // No website pause control is shown; the device's reduced-motion preference
 // still turns off automatic animation and pointer-follow behavior.

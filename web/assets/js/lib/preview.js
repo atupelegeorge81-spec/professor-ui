@@ -1,12 +1,16 @@
 // Live previews: sandboxed iframes scaled to fit their frame, loaded only when they scroll near the viewport.
-import { esc } from './dom.js?v=20261107-pack2';
-import { mascot } from './mascot.js?v=20261107-pack2';
+import { esc } from './dom.js?v=20261128-catalog';
+import { mascot } from './mascot.js?v=20261128-catalog';
 
 const W0 = 1280;
 export function previewHTML(a, { live = false, ratio = '', w = W0 } = {}) {
   const style = ratio ? ` style="aspect-ratio:${ratio}"` : '';
   // Cards show the cover (a picture, or a short muted loop that only plays while the card is on screen). The real demo runs only in live mode.
-  if (!live && a.coverVideoUrl) return `<div class="pv pv-vid"${style}>${a.coverUrl ? `<img class="pv-cover" src="${esc(a.coverUrl)}" alt="${esc(a.title)} cover" loading="lazy" decoding="async">` : '<div class="pv-fallback"></div>'}<video class="pv-video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-src="${esc(a.coverVideoUrl)}"></video></div>`;
+  // A looping video needs a poster underneath it, otherwise the card is blank until the clip starts.
+  // When there is no PNG poster the demo itself is mounted, which is a better card than a still anyway.
+  if (!live && a.coverVideoUrl && a.coverUrl) return `<div class="pv pv-vid"${style}><img class="pv-cover" src="${esc(a.coverUrl)}" alt="${esc(a.title)} cover" loading="lazy" decoding="async"><video class="pv-video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-src="${esc(a.coverVideoUrl)}"></video></div>`;
+  if (!live && a.coverVideoUrl && a.previewUrl) return `<div class="pv"${style} data-pv="${esc(a.previewUrl)}" data-w="${w}" data-title="${esc(a.title)}"><div class="pv-loading"></div></div>`;
+  if (!live && a.coverVideoUrl) return `<div class="pv pv-vid"${style}><div class="pv-fallback"></div><video class="pv-video" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-src="${esc(a.coverVideoUrl)}"></video></div>`;
   if (!live && a.coverUrl) return `<div class="pv"${style}><img class="pv-cover" src="${esc(a.coverUrl)}" alt="${esc(a.title)} cover" loading="lazy" decoding="async"></div>`;
   if (a.previewUrl) return `<div class="pv${live ? ' live' : ''}"${style} data-pv="${esc(a.previewUrl)}" data-w="${w}" data-title="${esc(a.title)}"><div class="pv-loading"></div></div>`;
   if (a.coverUrl) return `<div class="pv"${style}><img class="pv-cover" src="${esc(a.coverUrl)}" alt="${esc(a.title)} cover" loading="lazy"></div>`;

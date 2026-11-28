@@ -1,3 +1,3 @@
-import './lib/mascot-life.js?v=20261107-pack2';
-import { startRouter } from './lib/router.js?v=20261107-pack2';
+import './lib/mascot-life.js?v=20261128-catalog';
+import { startRouter } from './lib/router.js?v=20261128-catalog';
 startRouter();

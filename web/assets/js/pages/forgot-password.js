@@ -1,9 +1,9 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261107-pack2';
-import { api as pageApi } from '../lib/api.js?v=20261107-pack2';
-import { $ as page$, setBusy, esc, cfg } from '../lib/dom.js?v=20261107-pack2';
-import { head, showError, fieldError, emailOk, codeInput, countdown, sidePanel } from '../lib/auth-ui.js?v=20261107-pack2';
-import { toast as pageToast } from '../lib/ui.js?v=20261107-pack2';
-import { firebaseEnabled, sendReset, missingFirebaseUser, firebaseError } from '../lib/firebase-flow.js?v=20261107-pack2';
+import { boot as pageBoot } from '../lib/boot.js?v=20261128-catalog';
+import { api as pageApi } from '../lib/api.js?v=20261128-catalog';
+import { $ as page$, setBusy, esc, cfg } from '../lib/dom.js?v=20261128-catalog';
+import { head, showError, fieldError, emailOk, codeInput, countdown, sidePanel } from '../lib/auth-ui.js?v=20261128-catalog';
+import { toast as pageToast } from '../lib/ui.js?v=20261128-catalog';
+import { firebaseEnabled, sendReset, missingFirebaseUser, firebaseError } from '../lib/firebase-flow.js?v=20261128-catalog';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

@@ -1,6 +1,6 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261107-pack2';
-import { $ as page$, $$ as page$$ } from '../lib/dom.js?v=20261107-pack2';
-import { emptyState, errorState, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261107-pack2';
+import { boot as pageBoot } from '../lib/boot.js?v=20261128-catalog';
+import { $ as page$, $$ as page$$ } from '../lib/dom.js?v=20261128-catalog';
+import { emptyState, errorState, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261128-catalog';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

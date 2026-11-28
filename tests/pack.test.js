@@ -1,5 +1,5 @@
 'use strict';
-const { describe, it, before, after } = require('node:test');
+const { describe, it, before, after, test } = require('node:test');
 const assert = require('node:assert/strict');
 const { makeApp, newMember, newAdmin, uniq, PNG_1X1 } = require('./helpers/harness');
 const { createZip, listEntries } = require('../server/util/zip');
@@ -104,4 +104,17 @@ describe('one-zip upload through the admin API', () => {
     assert.ok(!(await pub.get('/api/assets?drafts=1&limit=48')).json.items.some((x) => x.id === a.id));
     const m = await newMember(app); assert.ok(!(await m.c.get('/api/assets?drafts=1&limit=48')).json.items.some((x) => x.id === a.id));
   });
+});
+
+// A card with a cover video and no poster image used to render as an empty box
+// until the clip started, so a grid of them looked blank. The rule now lives in
+// preview.js (an ES module), so it is checked at the source level.
+test('a card with a cover video but no poster shows the demo instead of a blank box', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const src = fs.readFileSync(path.join(__dirname, '../web/assets/js/lib/preview.js'), 'utf8');
+  assert.ok(src.includes('a.coverVideoUrl && a.coverUrl'), 'the looping video requires a poster');
+  const poster = src.indexOf('a.coverVideoUrl && a.coverUrl');
+  const demo = src.indexOf('a.coverVideoUrl && a.previewUrl');
+  assert.ok(demo > poster, 'without a poster the demo is mounted instead, after the poster branch');
 });

@@ -1,8 +1,8 @@
 // Asset card + category card markup.
-import { esc, money, compact, cfg } from './dom.js?v=20261107-pack2';
-import { icon } from './icons.js?v=20261107-pack2';
-import { previewHTML } from './preview.js?v=20261107-pack2';
-import { stars } from './ui.js?v=20261107-pack2';
+import { esc, money, compact, cfg } from './dom.js?v=20261128-catalog';
+import { icon } from './icons.js?v=20261128-catalog';
+import { previewHTML } from './preview.js?v=20261128-catalog';
+import { stars } from './ui.js?v=20261128-catalog';
 
 export const ACC = { portfolios: 'violet', websites: 'blue', dashboards: 'teal', 'ui-components': 'amber', 'buttons-animations': 'lime' };
 
