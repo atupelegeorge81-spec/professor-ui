@@ -14,7 +14,7 @@
  * sample listings are archived (status='archived') rather than deleted, so
  * accounts, entitlements, reviews and orders stay intact.
  *
- * Safety: the settings row `demos.imported.v1` records progress; reruns skip
+ * Safety: the settings row `demos.imported.v2` records progress; reruns skip
  * rows that already exist. Use `--reset` (manual CLI only) to archive the old
  * sample catalog and refresh rows.
  */
@@ -71,19 +71,31 @@ async function importDemos(app, options = {}) {
   const force = !!options.force;
   const reset = !!options.reset;
   const limit = Number(options.limit) || 0;
-  const existingKey = await repos.settings.get('demos.imported.v1', '');
+  const existingKey = await repos.settings.get('demos.imported.v2', '');
   if (existingKey && !force && !reset) {
     return { skipped: true, count: Number(existingKey) || 0, message: 'demo catalog already imported' };
   }
 
   const rows = parseManifest();
+  const manifestSlugs = new Set(rows.map((r) => r.slug));
   const result = { created: 0, updated: 0, archived: 0, skipped: 0, errors: [] };
 
   if (reset) {
-    const oldSample = fs.readdirSync(path.join(__dirname, '..', '..', 'seed', 'assets')).filter((s) => fs.existsSync(path.join(__dirname, '..', '..', 'seed', 'assets', s, 'meta.json')));
-    for (const slug of oldSample) {
-      const a = await repos.assets.bySlug(slug);
-      if (a && a.status === 'published') { await repos.assets.update(a.id, { status: 'archived', published_at: null }); result.archived += 1; }
+    // Archive every published listing that is not part of this manifest.
+    // Rows are never deleted: accounts, entitlements, reviews and orders stay
+    // intact; old previews/code remain in storage but leave the public catalog.
+    let offset = 0;
+    for (;;) {
+      const { rows: batch } = await repos.assets.list({ status: 'published', limit: 500, offset });
+      if (!batch.length) break;
+      for (const a of batch) {
+        if (!manifestSlugs.has(a.slug)) {
+          await repos.assets.update(a.id, { status: 'archived', published_at: null });
+          result.archived += 1;
+        }
+      }
+      if (batch.length < 500) break;
+      offset += 500;
     }
   }
 
@@ -150,7 +162,7 @@ async function importDemos(app, options = {}) {
     }
   }
 
-  await repos.settings.set('demos.imported.v1', String(result.created + result.updated));
+  await repos.settings.set('demos.imported.v2', String(result.created + result.updated));
   return result;
 }
 

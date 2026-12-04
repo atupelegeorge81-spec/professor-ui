@@ -26,7 +26,7 @@ library, admin, settings) but replaces the old sample item with:
 
 | Path | Change |
 |---|---|
-| `server/index.js` | Background, non-fatal import on first boot; idempotent via settings key `demos.imported.v1` |
+| `server/index.js` | Background, non-fatal import on first boot; idempotent via settings key `demos.imported.v2`; `reset` archives every non-manifest published listing |
 | `package.json` | `seed:demos` script |
 | `web/assets/js/lib/preview.js` | Iframe sandbox adds `allow-forms` (inputs, toggles, checkboxes) |
 | `web/assets/js/pages/asset.js` | Test-status chip in the preview stage bar; cache version bumped |
@@ -68,8 +68,8 @@ Developer settings → Fine-grained tokens.
 ## Rollback
 
 Revert the deployment commit; archived sample rows can be republished from the
-admin area. Remove the `demos.imported.v1` setting (Admin → Settings, or SQL
-`DELETE FROM settings WHERE key='demos.imported.v1';`) to force a reimport after
+admin area. Remove the `demos.imported.v2` setting (Admin → Settings, or SQL
+`DELETE FROM settings WHERE key='demos.imported.v2';`) to force a reimport after
 a future schema change.
 
 ## Local verification
