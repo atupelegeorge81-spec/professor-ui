@@ -1,6 +1,6 @@
 // Live previews: sandboxed iframes scaled to fit their frame, loaded only when they scroll near the viewport.
-import { esc } from './dom.js?v=20261128-video2';
-import { mascot } from './mascot.js?v=20261128-video2';
+import { esc } from './dom.js?v=20261204-demos';
+import { mascot } from './mascot.js?v=20261204-demos';
 
 const W0 = 1280;
 export function previewHTML(a, { live = false, ratio = '', w = W0 } = {}) {
@@ -30,7 +30,7 @@ export function fitPreview(box) {
 function mount(box) {
   if (box.querySelector('iframe')) return;
   const f = document.createElement('iframe');
-  f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('title', `Live preview of ${box.dataset.title || 'this item'}`);
+  f.setAttribute('sandbox', 'allow-scripts allow-forms'); f.setAttribute('title', `Live preview of ${box.dataset.title || 'this item'}`);
   f.setAttribute('loading', 'lazy'); f.setAttribute('tabindex', box.classList.contains('live') ? '0' : '-1'); f.setAttribute('aria-hidden', box.classList.contains('live') ? 'false' : 'true');
   f.src = box.dataset.pv;
   f.addEventListener('load', () => { f.classList.add('on'); const l = box.querySelector('.pv-loading'); if (l) l.remove(); });

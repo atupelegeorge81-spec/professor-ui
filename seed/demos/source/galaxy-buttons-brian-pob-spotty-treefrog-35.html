@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-buttons-brian-pob-spotty-treefrog-35</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-buttons-brian-pob-spotty-treefrog-35", "type": "button", "action": "button.button", "probe": ["button.button"], "timing": {"hover": 1100, "press": 1100, "release": 800, "press2": 1100, "release2": 800, "unhover": 1200}} -->
+<div class="stage">
+<button class="button">
+  Button
+</button>
+<style>
+/* From Uiverse.io by Brian-Pob - Tags: button, css animation, button hover effect  */
+button {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border: none;
+  border-radius: 5px;
+  padding: 1rem 2rem;
+  font-size: 20px;
+  font-family: sans-serif;
+  background-color: purple;
+  color: white;
+  transition: all .7s ease-in-out;
+}
+
+button:hover {
+  color: purple;
+}
+
+button::before {
+  position: absolute;
+  display: inline-block;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  border-radius: 5px;
+  width: 0;
+  height: 100%;
+  content: "";
+  background-color: white;
+  transition: all 700ms ease-in-out;
+}
+
+button:hover::before {
+  left: unset;
+  right: 0;
+  width: 100%;
+  transform: rotate(180deg);
+}
+</style>
+
+</div>
+</body>
+</html>

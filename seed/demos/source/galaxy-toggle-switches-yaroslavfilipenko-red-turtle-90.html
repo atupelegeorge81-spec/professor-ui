@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-toggle-switches-yaroslavfilipenko-red-turtle-90</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-toggle-switches-yaroslavfilipenko-red-turtle-90", "type": "toggle", "action": "div.theme_switcher", "probe": ["div.theme_switcher", "div.theme_switcher switch", "div.theme_switcher slider", "div.theme_switcher round"], "timing": {"hover": 800, "press": 800, "release": 800, "press2": 800, "release2": 800, "unhover": 1200}} -->
+<div class="stage">
+<div class="theme_switcher">
+  <label id="switch" class="switch">
+    <input type="checkbox"><span class="slider round"></span>
+  </label>
+</div>
+<style>
+/* From Uiverse.io by YaroslavFilipenko - Tags: slider, input, toggle switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 20px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #b1b9c3;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: '';
+  height: 30px;
+  width: 30px;
+  bottom: -5px;
+  background: #18333E;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+input:checked+.slider {
+  background-color: #b1b9c3;
+}
+
+input:checked+.slider:before {
+  -webkit-transform: translateX(35px);
+  -ms-transform: translateX(35px);
+  transform: translateX(35px);
+  background: #F2F8FD;
+}
+</style>
+
+</div>
+</body>
+</html>

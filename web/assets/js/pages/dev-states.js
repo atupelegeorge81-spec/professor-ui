@@ -1,6 +1,6 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261128-video2';
-import { $ as page$, $$ as page$$ } from '../lib/dom.js?v=20261128-video2';
-import { emptyState, errorState, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261128-video2';
+import { boot as pageBoot } from '../lib/boot.js?v=20261204-demos';
+import { $ as page$, $$ as page$$ } from '../lib/dom.js?v=20261204-demos';
+import { emptyState, errorState, skeletonCards, skeletonRows } from '../lib/ui.js?v=20261204-demos';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

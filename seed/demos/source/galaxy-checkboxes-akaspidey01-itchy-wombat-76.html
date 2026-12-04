@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-checkboxes-akaspidey01-itchy-wombat-76</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-checkboxes-akaspidey01-itchy-wombat-76", "type": "checkbox", "action": "input", "probe": ["input"], "timing": {"hover": 900, "press": 900, "release": 800, "press2": 900, "release2": 800, "unhover": 1200}} -->
+<div class="stage">
+<input id="toggleChecker" type="checkbox">
+<label id="togglerLable" for="toggleChecker">
+  <div class="checkboxtoggler">
+    <div class="line-1"></div>
+    <div class="line-2"></div>
+    <div class="line-3"></div>
+  </div>
+</label>
+<style>
+/* From Uiverse.io by AKAspidey01 - Tags: checkbox, toggle switch, menuicon */
+.checkboxtoggler {
+  width: 3em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7em;
+  cursor: pointer;
+}
+
+.line-1 {
+  background: #df6447;
+  height: 0.3em;
+  border-radius: 10em;
+  transition-duration: 500ms;
+}
+
+.line-2 {
+  background: #df6447;
+  height: 0.3em;
+  border-radius: 10em;
+  transition-duration: 500ms;
+}
+
+.line-3 {
+  background: #df6447;
+  height: 0.3em;
+  border-radius: 10em;
+  transition-duration: 500ms;
+}
+
+#toggleChecker {
+  height: 3em;
+  width: 100%;
+  display: none;
+}
+
+#toggleChecker:checked + #togglerLable .checkboxtoggler .line-1 {
+  -webkit-transform: rotate(45deg) translateY(0.7em) translateX(0.7em);
+  -ms-transform: rotate(45deg) translateY(0.7em) translateX(0.7em);
+  transform: rotate(45deg) translateY(0.7em) translateX(0.7em);
+}
+
+#toggleChecker:checked + #togglerLable .checkboxtoggler .line-2 {
+  -webkit-transform: rotate(-45deg) translateY(0em) translateX(0.1em);
+  -ms-transform: rotate(-45deg) translateY(0em) translateX(0.1em);
+  transform: rotate(-45deg) translateY(0em) translateX(0.1em);
+}
+
+#toggleChecker:checked + #togglerLable .checkboxtoggler .line-3 {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+</style>
+
+</div>
+</body>
+</html>

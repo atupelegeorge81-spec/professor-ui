@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-buttons-burgisimon-strange-hound-0</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-buttons-burgisimon-strange-hound-0", "type": "button", "action": "div.div", "probe": ["div.div", "div.div button", "div.div span"], "timing": {"hover": 900, "press": 900, "release": 800, "press2": 900, "release2": 800, "unhover": 1200}} -->
+<div class="stage">
+<div class="div">
+  <button class="button">
+    <span class="span"> HOVER ME </span>
+  </button>
+</div>
+
+<style>
+/* From Uiverse.io by BurgiSimon  - Tags: flashy, 3d, white, gradient, button, hover, smooth, neon */
+.button {
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 20px;
+  background-color: #e8e8e8;
+  border: 1.6px solid #e2e2e2;
+  box-shadow: 6px 6px 10px #c5c5c5, -6px -6px 12px #ffffff;
+  transform: skewX(-5deg);
+  position: relative;
+  overflow: hidden;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  z-index: -1;
+  background: linear-gradient(90deg, #03a9f4, #f441a5, #ffeb3b, #03a9f4);
+  background-size: 400%;
+  border-radius: 30px;
+  opacity: 0;
+  transition: opacity 0.5s, filter 0.5s;
+}
+
+.button:hover::before {
+  filter: blur(10px);
+  opacity: 1;
+  animation: animateBorder 8s linear infinite;
+  border: 4px solid rgb(255, 255, 255);
+}
+
+@keyframes animateBorder {
+  0% {
+    background-position: 0%;
+  }
+  100% {
+    background-position: 400%;
+  }
+}
+
+.span {
+  color: black;
+  letter-spacing: 3px;
+  font-size: 18px;
+}
+
+.button:active {
+  box-shadow: 5px 5px 12px #cfcece, -4px -4px 12px #fcfcfc;
+}
+
+</style>
+    
+</div>
+</body>
+</html>

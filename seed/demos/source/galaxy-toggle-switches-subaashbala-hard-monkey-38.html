@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-toggle-switches-subaashbala-hard-monkey-38</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-toggle-switches-subaashbala-hard-monkey-38", "type": "toggle", "action": "label.switch", "probe": ["label.switch"], "timing": {"hover": 900, "press": 900, "release": 800, "press2": 900, "release2": 800, "unhover": 1200}} -->
+<div class="stage">
+<label class="switch">
+  <input type="checkbox" />
+  <span class="slider"></span>
+</label>
+
+<style>
+/* From Uiverse.io by Subaashbala  - Tags: switch */
+/* The switch - the box around the slider */
+.switch {
+  --INITIAL-SWITCH-TRACK-COLOR: #ffdd95;
+  --INITIAL-THUMB-COLOR: #ff9843;
+  --OVERALL-TRANSITION-DURATION: 500ms; /* Overall transition speed */
+  font-size: 17px;
+  position: relative;
+  display: inline-block;
+  width: 3.75em;
+  height: 2em;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--INITIAL-SWITCH-TRACK-COLOR);
+  transition: var(--OVERALL-TRANSITION-DURATION);
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+/* Thumb */
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  left: 0;
+  bottom: 0;
+  background-color: var(--INITIAL-THUMB-COLOR);
+  transition: var(--OVERALL-TRANSITION-DURATION);
+}
+
+/* Actions to be performed when the switch is TOGGLED ON */
+.switch input:checked + .slider::before {
+  transform-origin: left;
+  animation: wobble var(--OVERALL-TRANSITION-DURATION);
+  transform: scale(1, 1) translateX(2rem);
+}
+
+/* Actions to be performed when the switch is TOGGLED OFF */
+.switch input:not(:checked) + .slider::before {
+  transform-origin: right;
+  animation: reverse-wobble var(--OVERALL-TRANSITION-DURATION);
+}
+
+@keyframes wobble {
+  0% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(3, 1);
+  }
+  100% {
+    transform: scale(1, 1) translateX(2rem);
+  }
+}
+
+@keyframes reverse-wobble {
+  0% {
+    transform: scale(1, 1) translateX(2rem);
+  }
+  50% {
+    transform: scale(3, 1);
+  }
+  100% {
+    transform: scale(1, 1) translateX(0);
+  }
+}
+
+</style>
+    
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-toggle-switches-charly-t-wise-bobcat-72</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-toggle-switches-charly-t-wise-bobcat-72", "type": "toggle", "action": "div.switch", "probe": ["div.switch", "div.switch left", "div.switch right", "div.switch switcher"], "timing": {"hover": 900, "press": 900, "release": 800, "press2": 900, "release2": 800, "unhover": 1200}} -->
+<div class="stage">
+<div class="switch">
+    <input type="checkbox">
+    <div class="left"></div>
+    <div class="right"></div>
+    <div class="switcher"></div>
+</div>
+<style>
+/* From Uiverse.io by Charly-T - Tags: switch */
+.switch {
+  --switch-width: 3.5em;
+  --switch-height: calc(var(--switch-width) / 2);
+  --left-ball-color: black;
+  --right-ball-color: white;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  border-radius: calc(var(--switch-height) / 2);
+  background-color: var(--left-ball-color);
+  position: relative;
+  overflow: hidden;
+}
+
+.switch input[type="checkbox"] {
+  width: 100%;
+  position: absolute;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+}
+
+.switch .left {
+  position: absolute;
+  width: calc(var(--switch-width) / 3);
+  height: calc(var(--switch-height) / 1.5);
+  background-color: var(--left-ball-color);
+  border-radius: 50%;
+  left: calc((var(--switch-height) - (var(--switch-height) / 1.5)) / 2);
+  top: calc((var(--switch-height) - (var(--switch-height) / 1.5)) / 2);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.switch .right {
+  position: absolute;
+  width: calc(var(--switch-width) / 3);
+  height: calc(var(--switch-height) / 1.5);
+  background-color: var(--right-ball-color);
+  border-radius: 50%;
+  right: calc((var(--switch-height) - (var(--switch-height) / 1.5)) / 2);
+  top: calc((var(--switch-height) - (var(--switch-height) / 1.5)) / 2);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.switch .switcher {
+  position: absolute;
+  width: calc(100% + var(--switch-width) / 3);
+  height: 100%;
+  background-color: var(--right-ball-color);
+  z-index: 1;
+  left: calc(-50% + var(--switch-width) / (3 * 2));
+  pointer-events: none;
+  transition: left 500ms ease;
+  border-top-left-radius: calc(var(--switch-width) / 3);
+  border-bottom-left-radius: calc(var(--switch-width) / 3);
+}
+
+.switch .switcher:before {
+  position: absolute;
+  content: '';
+  width: calc(var(--switch-width) / 3);
+  height: 100%;
+  background-color: var(--left-ball-color);
+  display: block;
+  border-bottom-right-radius: 50%;
+  border-top-right-radius: 50%;
+  z-index: 2;
+}
+
+.switch .switcher:after {
+  position: absolute;
+  content: '';
+  width: calc(var(--switch-width) / 3);
+  height: 100%;
+  background-color: var(--right-ball-color);
+  display: block;
+  border-bottom-left-radius: 50%;
+  border-top-left-radius: 50%;
+}
+
+.switch input:checked ~ .switcher {
+  left: 100%;
+}
+
+.switch input:checked ~ .switcher:before {
+  display: none;
+}
+</style>
+
+</div>
+</body>
+</html>

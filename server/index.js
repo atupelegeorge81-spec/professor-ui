@@ -17,6 +17,13 @@ const { createApp } = require('./app');
     // A content refresh must not prevent the application itself from starting.
     console.error(`  sample copy sync failed: ${e.message}`);
   }
+  // The live demo catalog (built by the UI live-kit pipeline) is idempotent and
+  // imported in the background so a slow batch never blocks the HTTP listener.
+  // reset=true archives the old sample listings on this first import; rows,
+  // accounts, orders and reviews are archived, never deleted.
+  require('./services/demosImport').importDemos(app, { reset: true })
+    .then((r) => { if (!r.skipped) console.log(`  demo catalog: ${r.created} new, ${r.updated} updated, ${r.archived} archived, ${r.errors.length} errors`); })
+    .catch((e) => console.error(`  demo catalog import failed: ${e.message}`));
   const host = process.env.HOST || (app.config.production ? '0.0.0.0' : '127.0.0.1');
   const port = await app.listen(app.config.port, host);
   console.log(`\n  ${app.config.store.name} is running at ${app.config.appUrl.replace(/:\d+$/, '')}:${port}`);

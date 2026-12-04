@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-buttons-subu19-plastic-skunk-56</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-buttons-subu19-plastic-skunk-56", "type": "button", "action": "div.hamburger", "probe": ["div.hamburger", "div.hamburger checkbox"], "timing": {"hover": 900, "press": 900, "release": 800, "press2": 900, "release2": 800, "unhover": 1200}} -->
+<div class="stage">
+<div class="hamburger">
+  <input class="checkbox" type="checkbox" />
+  <svg fill="none" viewBox="0 0 50 50" height="50" width="50">
+    <path
+      class="lineTop line"
+      stroke-linecap="round"
+      stroke-width="4"
+      stroke="black"
+      d="M6 11L44 11"
+    ></path>
+    <path
+      stroke-linecap="round"
+      stroke-width="4"
+      stroke="black"
+      d="M6 24H43"
+      class="lineMid line"
+    ></path>
+    <path
+      stroke-linecap="round"
+      stroke-width="4"
+      stroke="black"
+      d="M6 37H43"
+      class="lineBottom line"
+    ></path>
+  </svg>
+</div>
+
+<style>
+/* From Uiverse.io by Subu19  - Tags: animation, button, hamburger, click, menu */
+.hamburger {
+  height: 50px;
+  width: 50px;
+  transform: 0.2s;
+  position: relative;
+}
+.hamburger .checkbox {
+  position: absolute;
+  opacity: 0;
+  height: 100%;
+  width: 100%;
+  cursor: pointer;
+}
+.line {
+  transition: 0.5s;
+  stroke-width: 6px;
+  stroke: black;
+}
+.lineTop {
+  stroke-dasharray: 40 40;
+  stroke-dashoffset: 25;
+}
+.lineBottom {
+  stroke-dasharray: 40 40;
+  stroke-dashoffset: 60;
+}
+.lineMid {
+  stroke-dasharray: 40 40;
+}
+.hamburger .checkbox:checked + svg .line {
+  stroke: crimson;
+}
+.hamburger .checkbox:checked + svg .lineTop {
+  stroke-dashoffset: 0;
+  transform-origin: left;
+  transform: rotateZ(45deg) translate(-7px, -5px);
+}
+.hamburger .checkbox:checked + svg .lineMid {
+  stroke-dashoffset: 40;
+}
+.hamburger .checkbox:checked + svg .lineBottom {
+  stroke-dashoffset: 0;
+  transform-origin: left;
+  transform: rotateZ(-45deg) translate(-5px, 5px);
+}
+
+</style>
+    
+</div>
+</body>
+</html>

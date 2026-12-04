@@ -1,8 +1,8 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261128-video2';
-import { api as pageApi } from '../lib/api.js?v=20261128-video2';
-import { $ as page$, params, setBusy, safeNext, cfg } from '../lib/dom.js?v=20261128-video2';
-import { head, demoButton, googleButton, showError, fieldError, emailOk, sidePanel } from '../lib/auth-ui.js?v=20261128-video2';
-import { signUpEmail, firebaseEnabled, firebaseError } from '../lib/firebase-flow.js?v=20261128-video2';
+import { boot as pageBoot } from '../lib/boot.js?v=20261204-demos';
+import { api as pageApi } from '../lib/api.js?v=20261204-demos';
+import { $ as page$, params, setBusy, safeNext, cfg } from '../lib/dom.js?v=20261204-demos';
+import { head, demoButton, googleButton, showError, fieldError, emailOk, sidePanel } from '../lib/auth-ui.js?v=20261204-demos';
+import { signUpEmail, firebaseEnabled, firebaseError } from '../lib/firebase-flow.js?v=20261204-demos';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

@@ -1,11 +1,11 @@
-import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261128-video2';
-import { api as pageApi } from '../lib/api.js?v=20261128-video2';
-import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, catLabel, cfg, bytes, num } from '../lib/dom.js?v=20261128-video2';
-import { icon } from '../lib/icons.js?v=20261128-video2';
-import { previewHTML, fitPreview } from '../lib/preview.js?v=20261128-video2';
-import { swapPanel } from '../lib/motion.js?v=20261128-video2';
-import { assetCard } from '../lib/cards.js?v=20261128-video2';
-import { toast as pageToast, stars, emptyState, errorState } from '../lib/ui.js?v=20261128-video2';
+import { boot as pageBoot, fx as pageFx, getUser } from '../lib/boot.js?v=20261204-demos';
+import { api as pageApi } from '../lib/api.js?v=20261204-demos';
+import { $ as page$, $$ as page$$, esc, on as pageOn, money, date, catLabel, cfg, bytes, num } from '../lib/dom.js?v=20261204-demos';
+import { icon } from '../lib/icons.js?v=20261204-demos';
+import { previewHTML, fitPreview } from '../lib/preview.js?v=20261204-demos';
+import { swapPanel } from '../lib/motion.js?v=20261204-demos';
+import { assetCard } from '../lib/cards.js?v=20261204-demos';
+import { toast as pageToast, stars, emptyState, errorState } from '../lib/ui.js?v=20261204-demos';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);
@@ -69,7 +69,9 @@ function buyBox() {
 function stage() {
   const a = D.asset, d = DEVICES[device];
   const inner = a.previewUrl ? previewHTML(a, { live: true, ratio: d.ratio, w: d.w }) : previewHTML(a, { ratio: d.ratio });
-  return `<div class="stage card-2"><div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="stage-title">${esc(a.title)}</span>
+  const testTag = (a.tags || []).find((t) => /^test:/.test(t));
+  const chip = testTag ? `<span class="pill ${testTag === 'test:pass' ? 'pill-good' : testTag === 'test:failed' ? 'pill-warn' : ''}" title="Live-kit automated test status">${testTag.slice(5).toUpperCase()}</span>` : '';
+  return `<div class="stage card-2"><div class="stage-bar"><div class="dots"><i></i><i></i><i></i></div><span class="stage-title">${esc(a.title)}</span>${chip}
     ${a.previewUrl ? `<div class="seg" role="group" aria-label="Preview size">${Object.keys(DEVICES).map((k) => `<button data-dev="${k}" aria-pressed="${k === device}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div><a class="icon-btn" href="${esc(a.previewUrl)}" target="_blank" rel="noopener" aria-label="Open the preview in a new tab">${icon('external')}</a>` : ''}</div>
     <div class="stage-body"><div class="stage-frame" style="max-width:${d.max}">${inner}</div></div></div>`;
 }

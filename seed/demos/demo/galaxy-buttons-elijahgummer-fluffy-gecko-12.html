@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-buttons-elijahgummer-fluffy-gecko-12</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-buttons-elijahgummer-fluffy-gecko-12", "type": "button", "action": "input.toggle-checkbox", "probe": ["input.toggle-checkbox"]} -->
+<div class="stage">
+<input class="toggle-checkbox" id="toggle-checkbox" type="checkbox" />
+<label class="button" for="toggle-checkbox">
+  <div class="content">
+    <span class="letters">
+      <span style="--i: 1" data-label="C">C</span>
+      <span style="--i: 2" data-label="o">o</span>
+      <span style="--i: 3" data-label="p">p</span>
+      <span style="--i: 4" data-label="y">y</span>
+      <span style="--i: 5" data-label="L">L</span>
+      <span style="--i: 6" data-label="i">i</span>
+      <span style="--i: 7" data-label="n">n</span>
+      <span style="--i: 8" data-label="k">k</span>
+    </span>
+    <div class="icon-container">
+      <svg
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        stroke-width="1.6"
+        fill="none"
+        data-slot="icon"
+        class="icon"
+      >
+        <path
+          class="bm"
+          d="M12.0017 6V4M8.14886 7.40371L6.86328 5.87162M15.864 7.40367L17.1496 5.87158"
+        ></path>
+        <path
+          d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          class="link"
+        ></path>
+      </svg>
+    </div>
+  </div>
+</label>
+
+<style>
+/* From Uiverse.io by elijahgummer  - Tags: simple, animation, link, purple, button, hover, modern, copy */
+.toggle-checkbox{
+  display: none;
+}
+.button{
+  --white: #ffffff;
+  cursor: pointer;
+  background: linear-gradient(to bottom, #6e3bff, #7e51ff);
+  color: #ffffff;
+  border: 1px solid #af93ff;
+  border-radius: 8px;
+  position: relative;
+  font-family: Arial, Helvetica, sans-serif;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  box-shadow:
+    0 8px 10px -4px #503b89,
+    0 0 0 2px#562cce;
+  font-size: 25px;
+}
+
+.icon path.bm{
+  stroke-dasharray: 3;
+  stroke-dashoffset: 3;
+  stroke-width: 1px;
+  transform: translateX(-23px) translateY(16px) scale(2) rotate(-44deg);
+}
+
+.toggle-checkbox:checked + .button .icon path.bm{
+  animation: bump 1s ease forwards;
+}
+.toggle-checkbox:checked + .button .icon{
+  animation: beat 1s ease-in-out forwards;
+}
+
+.letters span:nth-child(5){
+  margin-left: 5px;
+}
+.letters span:nth-child(6){
+  margin-left: 1px;
+}
+
+.button.ph-a .content{
+  box-shadow:
+    inset -1px 12px 8px -5px rgba(71, 0, 137, 0.4),
+    inset 0px -3px 8px 0px #d190ff;
+}
+
+@keyframes bump{
+  20% {
+    stroke-dasharray: 3;
+    stroke-dashoffset: 3;
+  }
+  30% {
+    stroke-dasharray: 5;
+    stroke-dashoffset: 3;
+  }
+  30.1% {
+    stroke-dasharray: 3;
+    stroke-dashoffset: 6;
+  }
+  75% {
+    stroke-dasharray: 3;
+    stroke-dashoffset: 3;
+  }
+  100% {
+    stroke-dasharray: 3;
+    stroke-dashoffset: 3;
+  }
+}
+
+@keyframes beat{
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.icon-container{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 -2px 4px 0 #c6c6c6,
+    0 3px 6px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  z-index: 10;
+}
+
+.icon-container .icon{
+  width: 25px;
+  height: 30px;
+  stroke: #592cd6;
+  margin-top: -2px;
+  z-index: 4;
+  transform: rotate(180deg);
+}
+
+.content{
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  position: relative;
+  height: 100%;
+  width: 100%;
+  padding: 4px;
+  gap: 16px;
+  border-radius: 7px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.content::before{
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: 10;
+  width: 80%;
+  top: 45%;
+  bottom: 35%;
+  opacity: 0.7;
+  margin: auto;
+  background: linear-gradient(to bottom, transparent, var(--purple-400));
+  filter: brightness(1.3) blur(5px);
+}
+
+.letters{
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.letters span{
+  display: block;
+  color: transparent;
+  position: relative;
+  left: 6px;
+}
+
+.letters span{
+  animation: letterShow 1.2s ease backwards calc(var(--i) * 0.03s);
+}
+
+.letters span::before, .letters span::after{
+  content: attr(data-label);
+  position: absolute;
+  color: var(--white);
+  text-shadow: -1px 1px 2px var(--purple-500);
+  left: 0;
+}
+
+.letters span::before{
+  opacity: 0;
+  transform: translateY(-100%);
+}
+
+.button.ph-h .words{
+  opacity: 1;
+}
+
+.button.ph-h .letters span::before{
+  animation: letterShow 0.7s ease calc(var(--i) * 0.03s);
+}
+
+.button.ph-h .letters span::after{
+  opacity: 1;
+  animation: letterHide 0.7s ease calc(var(--i) * 0.03s);
+}
+
+@keyframes letterShow{
+  0% {
+    transform: translateY(50%);
+    opacity: 0;
+    filter: blur(20px);
+  }
+  20% {
+    transform: translateY(70%);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-15%);
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes letterHide{
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-70%);
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+</style>
+    
+</div>
+
+<!-- generated by build.py from components/galaxy-buttons-elijahgummer-fluffy-gecko-12.html -->
+<script>window.__kitConfig={"slug": "galaxy-buttons-elijahgummer-fluffy-gecko-12", "type": "button", "timing": null, "hover": [".button"], "active": [".button"]};</script>
+<script>/* professor-ui-live-kit — shared self-playing player.
+ *
+ * Works on any component converted by build.py:
+ *   - CSS :hover  was rewritten to .ph-h
+ *   - CSS :active was rewritten to .ph-a
+ *   - window.__kitConfig = {slug, type, hover:[selectors], active:[selectors]}
+ *
+ * Choreography + delays mirror the kit's FIRST SAMPLES (button1-live.html /
+ * live.py): cursor glide 1s, aim (0.6w, 0.55h), park (0.82w, 0.82h),
+ * 900 park / 750 approach / 1100 hover / 250 press flash / 650 gap /
+ * 250 press / 650 gap / 300 depart / 1200 unhover  =>  ~6.05s per loop.
+ *
+ * Loop (same timeline for every component):
+ *   rest -> approach -> hover -> press -> release(click)
+ *        -> press2 -> release2(click) -> depart -> unhover -> rest ...
+ *   button:  hover + click          (click fires the component's own handler)
+ *   toggle:  click on, click off    (real el.click() => checked state really changes)
+ *   tooltip: hover and hold         (the two clicks are harmless no-ops)
+ *
+ * Exposes window.__kit = {phase, loop, paused, cursorVisible,
+ *                         setVisible(bool), setSpeed(x)} so tests and the
+ * parent page can observe/control it. The human-facing default speed is 1
+ * (the samples' pacing); the test suite slows the same player's clock
+ * (setSpeed 2.5) so it can record settled states inside each phase — the
+ * choreography and delays are identical, only the clock is slower.
+ * Pauses when the parent posts {kit:'kit-player', action:'pause'|'play'}
+ * or when the document is hidden.
+ */
+(function () {
+  'use strict';
+  var HOVER_CLS = 'ph-h', ACTIVE_CLS = 'ph-a';
+  var cfg = window.__kitConfig || { hover: [], active: [] };
+  var SPEED = 1;
+  var S = { slug: cfg.slug || '', phase: 'boot', loop: 0, paused: false, cursorVisible: true };
+  var resumeGate = null;
+  window.__kit = S;
+
+  /* ---- fake cursor (same look/geometry as the kit samples) ---- */
+  var cur = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  cur.setAttribute('viewBox', '0 0 24 24');
+  cur.setAttribute('aria-hidden', 'true');
+  cur.innerHTML = '<path d="M4 2l16 11h-7l4 8-3.5 1.5-4-8L4 19z" fill="#fff" stroke="#000" stroke-width="1.3"/>';
+  cur.style.cssText = 'position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:44px;' +
+    'transition:transform 1s ease-in-out;will-change:transform';
+  S.setVisible = function (v) { S.cursorVisible = !!v; cur.style.opacity = v ? '1' : '0'; };
+  S.setSpeed = function (v) {
+    v = parseFloat(v);
+    if (isFinite(v)) SPEED = Math.min(8, Math.max(0.25, v));
+  };
+  function park() {
+    cur.style.transform = 'translate(' + Math.round(innerWidth * 0.82) + 'px,' + Math.round(innerHeight * 0.82) + 'px)';
+  }
+  function moveTo(x, y) { cur.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; }
+
+  /* ---- targets derived from the converter's config ---- */
+  function els(sel) {
+    var o = [];
+    try { document.querySelectorAll(sel).forEach(function (el) { o.push(el); }); } catch (e) { /* invalid selector: skip */ }
+    return o;
+  }
+  function collect(kind) {
+    var out = [];
+    (cfg[kind] || []).forEach(function (sel) {
+      els(sel).forEach(function (el) { if (out.indexOf(el) < 0) out.push(el); });
+    });
+    return out;
+  }
+  var hoverEls = collect('hover');
+  var activeEls = collect('active');
+
+  function clickTarget() {
+    var el = document.querySelector('input[type=checkbox],input[type=radio]') ||
+             document.querySelector('button') ||
+             document.querySelector('[role=button]');
+    return el || hoverEls[0] || null;
+  }
+  function rectOf() {
+    var el = hoverEls[0] || clickTarget();
+    return el ? el.getBoundingClientRect() : null;
+  }
+  function setCls(list, cls, on) {
+    list.forEach(function (el) { el.classList[on ? 'add' : 'remove'](cls); });
+  }
+  function mouseEv(el, type, x, y) {
+    try {
+      el.dispatchEvent(new MouseEvent(type, {
+        bubbles: true, cancelable: true, view: window, button: 0,
+        clientX: x, clientY: y
+      }));
+    } catch (e) { /* ignore */ }
+  }
+  function activate(el) { try { el.click(); } catch (e) { /* ignore */ } }
+
+  /* ---- pause plumbing (parent page postMessage / visibility) ---- */
+  function publish() {
+    try {
+      window.parent.postMessage({
+        kit: 'kit-player', type: 'state',
+        slug: S.slug, phase: S.phase, loop: S.loop, paused: S.paused
+      }, '*');
+    } catch (e) { /* ignore */ }
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.kit !== 'kit-player') return;
+    if (d.action === 'pause') { S.paused = true; publish(); }
+    else if (d.action === 'play') {
+      S.paused = false;
+      var f = resumeGate; resumeGate = null;
+      if (f) f();
+      publish();
+    }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { S.paused = true; publish(); }
+    else { S.paused = false; var f = resumeGate; resumeGate = null; if (f) f(); publish(); }
+  });
+
+  function gate() {
+    if (!S.paused) return Promise.resolve();
+    return new Promise(function (r) { resumeGate = r; });
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  /* pausable wait: honours pause within ~40ms; scaled by SPEED */
+  async function wait(ms) {
+    var end = Date.now() + ms * SPEED;
+    while (Date.now() < end) {
+      await sleep(40);
+      if (S.paused) await gate();
+    }
+  }
+
+  /* ---- the shared loop: delays identical to the kit's first samples ----
+     Components whose own CSS transitions are slower than the sample delays may
+     declare per-phase overrides in kit meta ("timing": {phase: ms}) so every
+     state still settles inside its phase. Nothing in the component changes. */
+  var TIM = cfg.timing || {};
+  function dur(phase, def) { return (TIM[phase] != null) ? TIM[phase] : def; }
+  function beginPhase(name) { S.phase = name; publish(); }
+
+  async function run() {
+    var ct = clickTarget();
+    if (!ct && !hoverEls.length) {
+      S.phase = 'idle';
+      console.warn('[kit-player] no hover/active targets or click target found; not playing');
+      return;
+    }
+    for (;;) {
+      beginPhase('rest');
+      park();
+      var r = rectOf();
+      if (!r) { await wait(500); continue; }
+      var tx = r.left + r.width * 0.6;      /* sample aim: 0.6 / 0.55 */
+      var ty = r.top + r.height * 0.55;
+      await wait(dur('rest', 900));
+
+      beginPhase('approach');
+      moveTo(tx, ty);
+      await wait(dur('approach', 750));
+
+      beginPhase('hover');
+      setCls(hoverEls, HOVER_CLS, true);
+      await wait(dur('hover', 1100));
+
+      beginPhase('press');
+      setCls(activeEls, ACTIVE_CLS, true);
+      if (ct) mouseEv(ct, 'mousedown', tx, ty);
+      await wait(dur('press', 250));
+
+      beginPhase('release');
+      setCls(activeEls, ACTIVE_CLS, false);
+      if (ct) { mouseEv(ct, 'mouseup', tx, ty); activate(ct); }
+      await wait(dur('release', 650));
+
+      beginPhase('press2');
+      setCls(activeEls, ACTIVE_CLS, true);
+      if (ct) mouseEv(ct, 'mousedown', tx, ty);
+      await wait(dur('press2', 250));
+
+      beginPhase('release2');
+      setCls(activeEls, ACTIVE_CLS, false);
+      if (ct) { mouseEv(ct, 'mouseup', tx, ty); activate(ct); }
+      await wait(dur('release2', 650));
+
+      beginPhase('depart');
+      park();
+      await wait(dur('depart', 300));
+
+      beginPhase('unhover');
+      setCls(hoverEls, HOVER_CLS, false);
+      await wait(dur('unhover', 1200));
+
+      S.loop++;
+      publish();
+    }
+  }
+
+  function start() {
+    document.body.appendChild(cur);
+    park();
+    run();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();</script>
+</body>
+</html>

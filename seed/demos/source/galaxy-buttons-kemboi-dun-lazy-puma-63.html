@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-buttons-kemboi-dun-lazy-puma-63</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-buttons-kemboi-dun-lazy-puma-63", "type": "button", "action": "button.button", "probe": ["button.button"], "timing": {"hover": 900, "press": 900, "release": 800, "press2": 900, "release2": 800, "unhover": 1200}} -->
+<div class="stage">
+    <button class="button">
+       Hover Button
+    </button>
+<style>
+/* From Uiverse.io by Kemboi-Dun - Tags: button */
+.button {
+  text-decoration: none;
+  padding: 14px 24px;
+  color: #121212;
+  border: 1px solid #181818;
+  overflow: hidden;
+  position: relative;
+  transition: color .5s .25s;
+  border-radius: 2px;
+  background: transparent;
+}
+
+.button::before,
+.button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background-color: #181818;
+  z-index: -1;
+  transform: scaleX(0);
+  transition: transform .5s cubic-bezier(.785, .135, .15, .86);
+}
+
+.button::before {
+  left: 0;
+  transform-origin: left;
+}
+
+.button::after {
+  right: 0;
+  transform-origin: right;
+}
+
+.button:hover::before,
+.button:hover::after {
+  transform: scaleX(1);
+}
+
+.button:hover {
+  color: #f8f8f8;
+  transition-delay: .5s;
+}
+</style>
+
+</div>
+</body>
+</html>

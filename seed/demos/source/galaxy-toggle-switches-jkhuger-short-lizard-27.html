@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-toggle-switches-jkhuger-short-lizard-27</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-toggle-switches-jkhuger-short-lizard-27", "type": "toggle", "action": "input", "probe": ["input"], "timing": {"hover": 900, "press": 900, "release": 800, "press2": 900, "release2": 800, "unhover": 1200}} -->
+<div class="stage">
+<input id="toggle_checkbox" type="checkbox">
+<label for="toggle_checkbox"></label>
+<style>
+/* From Uiverse.io by JkHuger - Tags: switch */
+#toggle_checkbox {
+  display: none;
+}
+
+label {
+  position: absolute;
+  top: 50%;
+  right: 0px;
+  left: 0;
+  display: block;
+  width: 70px;
+  height: 35px;
+  margin: 0 auto;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+label:before {
+  top: 4px;
+  left: 4px;
+  width: 27px;
+  height: 27px;
+  border: 2px solid red;
+}
+
+label:after {
+  top: 0;
+  right: 0;
+  width: 70px;
+  height: 35px;
+  border: 2px solid #143240;
+}
+
+label:before,
+label:after {
+  content: "";
+  position: absolute;
+  border-radius: 50px;
+  box-sizing: border-box;
+  transition: 0.5s ease top, 0.5s ease left, 0.5s ease right, 0.5s ease width,
+    0.5s ease height, 0.5s ease border-color;
+}
+
+#toggle_checkbox:checked + label:before {
+  top: 0;
+  left: 0;
+  width: 70px;
+  height: 35px;
+  border-color: #143240;
+  border: 2px solid #143240
+}
+
+#toggle_checkbox:checked + label:after {
+  top: 4px;
+  right: 4px;
+  width: 27px;
+  height: 27px;
+  border-color: red;
+  border: 2px solid red;
+}
+
+</style>
+
+</div>
+</body>
+</html>

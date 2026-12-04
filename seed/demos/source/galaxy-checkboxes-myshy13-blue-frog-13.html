@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-checkboxes-myshy13-blue-frog-13</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-checkboxes-myshy13-blue-frog-13", "type": "checkbox", "action": "label.container", "probe": ["label.container"], "timing": {"hover": 900, "press": 900, "release": 800, "press2": 900, "release2": 800, "unhover": 1200}} -->
+<div class="stage">
+<label class="container">
+  <input type="checkbox" checked="checked" />
+  <div class="checkmark"></div>
+</label>
+
+<style>
+/* From Uiverse.io by myshy13  - Tags: checkbox */
+.container input {
+  opacity: 0;
+  cursor: pointer;
+  display: none;
+}
+
+.container {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  font-size: 20px;
+  user-select: none;
+}
+
+.checkmark {
+  transition: 0.5s ease;
+  border-radius: 0.2em;
+}
+
+.checkmark {
+  position: relative;
+  top: 0;
+  left: 0;
+  height: 1.3em;
+  width: 1.3em;
+  background-color: #ccc;
+}
+.container input:checked ~ .checkmark {
+  background-color: #b30000;
+  box-shadow: #ff2929 0px 0px 1em;
+  outline: rgb(139, 0, 0) 3px solid;
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.container input:checked ~ .checkmark::after {
+  display: block;
+}
+
+.container .checkmark::after {
+  left: 0.45em;
+  top: 0.25em;
+  width: 0.25em;
+  height: 0.5em;
+  border: solid white;
+  border-width: 0 0.15em 0.15em 0;
+  transform: rotate(45deg);
+}
+
+</style>
+    
+</div>
+</body>
+</html>

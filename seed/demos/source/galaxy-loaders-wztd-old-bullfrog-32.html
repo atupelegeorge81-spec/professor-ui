@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-loaders-wztd-old-bullfrog-32</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-loaders-wztd-old-bullfrog-32", "type": "loader", "action": "div.loader", "probe": ["div.loader"]} -->
+<div class="stage">
+
+<div class="loader"><svg xmlns="http://www.w3.org/2000/svg" version="1.1"><defs><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"></feGaussianBlur><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo"></feColorMatrix><feBlend in="SourceGraphic" in2="goo"></feBlend></filter></defs></svg></div>
+
+<style>
+/* From Uiverse.io by wztd - Source: wztd - Tags: effect loader */
+.loader {
+  position: relative;
+  width: 1.5em;
+  aspect-ratio: 1/2;
+  filter: url(#goo);
+}
+
+#goo {
+  display: none
+}
+
+.loader:before, .loader:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  aspect-ratio: 1/1;
+  animation: 1.5s ease-out infinite loader;
+  border-radius: 50%;
+}
+
+.loader:before {
+  background: linear-gradient(rgb(255, 206, 58), rgb(66, 181, 73))
+}
+
+.loader:after {
+  animation-delay: 0.75s;
+  background: linear-gradient(to top, rgb(114, 223, 231), rgb(66, 181, 73))
+}
+
+@keyframes loader {
+  0%, 50%, 100% {
+    transform: translateY(0)
+  }
+
+  25% {
+    transform: translateY(70%)
+  }
+
+  75% {
+    transform: translateY(-70%)
+  }
+}
+</style>
+
+</div>
+</body>
+</html>

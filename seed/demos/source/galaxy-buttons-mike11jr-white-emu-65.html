@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-buttons-mike11jr-white-emu-65</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-buttons-mike11jr-white-emu-65", "type": "button", "action": "button.btn", "probe": ["button.btn"], "timing": {"hover": 800, "press": 800, "release": 800, "press2": 800, "release2": 800, "unhover": 1200}} -->
+<div class="stage">
+<button class="btn"> Hover Me!
+</button>
+<style>
+/* From Uiverse.io by Mike11jr - Tags: button */
+.btn {
+ padding: 0.9em 1.9em;
+ font-size: 16px;
+ border: none;
+ background: #6285f8;
+ color: white;
+ cursor: pointer;
+ position: relative;
+ z-index: 1;
+}
+
+.btn:hover {
+ color: rgb(255, 255, 255);
+}
+
+.btn::before,.btn::after {
+ content: "";
+ position: absolute;
+ top: 0%;
+ left: 0%;
+ width: 100%;
+ height: 100%;
+ background: rgba(128, 128, 128, 0.096);
+ backdrop-filter: blur(10px);
+ z-index: -1;
+ transition: all 0.4s;
+}
+
+.btn::after {
+ z-index: -2;
+ transition: all 0.4s;
+}
+
+.btn:hover::before {
+ background: rgb(0, 0, 0, 0.315);
+ border-radius: 10px;
+}
+
+.btn:hover::after {
+ background: linear-gradient(to right, #cb6ce6, #38b6ff);
+ border-radius: 10px;
+ transform: scale(1.07, 1.2) rotateX(180deg);
+}
+</style>
+
+</div>
+</body>
+</html>

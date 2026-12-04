@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-loaders-jkhuger-dangerous-dolphin-42</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-loaders-jkhuger-dangerous-dolphin-42", "type": "loader", "action": "div.rocket", "probe": ["div.rocket", "div.rocket rocket-body", "div.rocket body", "div.rocket fin", "div.rocket fin-left", "div.rocket fin-right", "div.rocket window", "div.rocket exhaust-flame"]} -->
+<div class="stage">
+
+  <div class="rocket">
+    <div class="rocket-body">
+      <div class="body"></div>
+      <div class="fin fin-left"></div>
+      <div class="fin fin-right"></div>
+      <div class="window"></div>
+    </div>
+    <div class="exhaust-flame"></div>
+    <ul class="exhaust-fumes">
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+    </ul>
+    <ul class="star">
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+      <li></li>
+    </ul>
+  </div>
+
+<style>
+/* From Uiverse.io by JkHuger - Tags: loader */
+.rocket{
+  position: absolute;
+  top: 20%;
+  width: 80px;
+  left: calc(50% - 40px);
+}
+
+.rocket .rocket-body{
+  width: 80px;
+  left: calc(50% - 50px);
+  animation: bounce 0.5s infinite;
+}
+
+.rocket .rocket-body .body{
+  background-color: #dadada;
+  height: 180px;
+  left: calc(50% - 50px);
+  border-top-right-radius: 100%;
+  border-top-left-radius: 100%;
+  border-bottom-left-radius: 50%;
+  border-bottom-right-radius: 50%;
+  border-top: 5px solid #f5f5f5;
+}
+
+.rocket .rocket-body:before{
+  content: '';
+  position: absolute;
+  left: calc(50% - 24px);
+  width: 48px;
+  height: 13px;
+  background-color: #554842;
+  bottom: -13px;
+  border-bottom-right-radius: 60%;
+  border-bottom-left-radius: 60%;
+}
+
+.rocket .window{
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+  background-color: #a75248;
+  left: calc(50% - 25px);
+  top: 40px;
+  border: 5px solid #b4b2b2;
+}
+
+.rocket .fin{
+  position: absolute;
+  z-index: -100;
+  height: 55px;
+  width: 50px;
+  background-color: #a75248;
+}
+
+.rocket .fin-left{
+  left: -30px;
+  top: calc(100% - 55px);
+  border-top-left-radius: 80%;
+  border-bottom-left-radius: 20%;
+}
+
+.rocket .fin-right{
+  right: -30px;
+  top: calc(100% - 55px);
+  border-top-right-radius: 80%;
+  border-bottom-right-radius: 20%;
+}
+
+.rocket .exhaust-flame{
+  position: absolute;
+  top: 90%;
+  width: 28px;
+  background: linear-gradient(to bottom, transparent 10%, #f5f5f5 100%);
+  height: 150px;
+  left: calc(50% - 14px);
+  animation: exhaust 0.2s infinite;
+}
+
+.rocket .exhaust-fumes li{
+  width: 60px;
+  height: 60px;
+  background-color: #f5f5f5;
+  list-style: none;
+  position: absolute;
+  border-radius: 100%;
+}
+
+.rocket .exhaust-fumes li:first-child{
+  width: 200px;
+  height: 200px;
+  bottom: -300px;
+  animation: fumes 5s infinite;
+}
+
+.rocket .exhaust-fumes li:nth-child(2){
+  width: 150px;
+  height: 150px;
+  left: -120px;
+  top: 260px;
+  animation: fumes 3.2s infinite;
+}
+
+.rocket .exhaust-fumes li:nth-child(3){
+  width: 120px;
+  height: 120px;
+  left: -40px;
+  top: 330px;
+  animation: fumes 3s 1s infinite;
+}
+
+.rocket .exhaust-fumes li:nth-child(4){
+  width: 100px;
+  height: 100px;
+  left: -170px;
+  animation: fumes 4s 2s infinite;
+  top: 380px;
+}
+
+.rocket .exhaust-fumes li:nth-child(5){
+  width: 130px;
+  height: 130px;
+  left: -120px;
+  top: 350px;
+  animation: fumes 5s infinite;
+}
+
+.rocket .exhaust-fumes li:nth-child(6){
+  width: 200px;
+  height: 200px;
+  left: -60px;
+  top: 280px;
+  animation: fumes2 10s infinite;
+}
+
+.rocket .exhaust-fumes li:nth-child(7){
+  width: 100px;
+  height: 100px;
+  left: -100px;
+  top: 320px;
+}
+
+.rocket .exhaust-fumes li:nth-child(8){
+  width: 110px;
+  height: 110px;
+  left: 70px;
+  top: 340px;
+}
+
+.rocket .exhaust-fumes li:nth-child(9){
+  width: 90px;
+  height: 90px;
+  left: 200px;
+  top: 380px;
+  animation: fumes 20s infinite;
+}
+
+.star li{
+  list-style: none;
+  position: absolute;
+}
+
+.star li:before, .star li:after{
+  content: '';
+  position: absolute;
+  background-color: #f5f5f5;
+}
+
+.star li:before{
+  width: 10px;
+  height: 2px;
+  border-radius: 50%;
+}
+
+.star li:after{
+  height: 8px;
+  width: 2px;
+  left: 4px;
+  top: -3px;
+}
+
+.star li:first-child{
+  top: -30px;
+  left: -210px;
+  animation: twinkle 0.4s infinite;
+}
+
+.star li:nth-child(2){
+  top: 0;
+  left: 60px;
+  animation: twinkle 0.5s infinite;
+}
+
+.star li:nth-child(2):before{
+  height: 1px;
+  width: 5px;
+}
+
+.star li:nth-child(2):after{
+  width: 1px;
+  height: 5px;
+  top: -2px;
+  left: 2px;
+}
+
+.star li:nth-child(3){
+  left: 120px;
+  top: 220px;
+  animation: twinkle 1s infinite;
+}
+
+.star li:nth-child(4){
+  left: -100px;
+  top: 200px;
+  animation: twinkle 0.5s ease infinite;
+}
+
+.star li:nth-child(5){
+  left: 170px;
+  top: 100px;
+  animation: twinkle 0.4s ease infinite;
+}
+
+.star li:nth-child(6){
+  top: 87px;
+  left: -79px;
+  animation: twinkle 0.2s infinite;
+}
+
+.star li:nth-child(6):before{
+  height: 1px;
+  width: 5px;
+}
+
+.star li:nth-child(6):after{
+  width: 1px;
+  height: 5px;
+  top: -2px;
+  left: 2px;
+}
+
+@keyframes fumes{
+  50% {
+    transform: scale(1.5);
+    background-color: transparent;
+  }
+
+  51% {
+    transform: scale(0.8);
+  }
+
+  100% {
+    background-color: #f5f5f5;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounce{
+  0% {
+    transform: translate3d(0px, 0px, 0);
+  }
+
+  50% {
+    transform: translate3d(0px, -4px, 0);
+  }
+
+  100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+}
+
+@keyframes exhaust{
+  0% {
+    background: linear-gradient(to bottom, transparent 10%, #f5f5f5 100%);
+  }
+
+  50% {
+    background: linear-gradient(to bottom, transparent 8%, #f5f5f5 100%);
+  }
+
+  75% {
+    background: linear-gradient(to bottom, transparent 12%, #f5f5f5 100%);
+  }
+}
+
+@keyframes fumes2{
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes twinkle{
+  80% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+}
+ 
+</style>
+
+</div>
+
+<!-- generated by build.py from components/galaxy-loaders-jkhuger-dangerous-dolphin-42.html -->
+<script>window.__kitConfig={"slug": "galaxy-loaders-jkhuger-dangerous-dolphin-42", "type": "loader", "timing": null, "hover": [], "active": []};</script>
+<script>/* professor-ui-live-kit — shared self-playing player.
+ *
+ * Works on any component converted by build.py:
+ *   - CSS :hover  was rewritten to .ph-h
+ *   - CSS :active was rewritten to .ph-a
+ *   - window.__kitConfig = {slug, type, hover:[selectors], active:[selectors]}
+ *
+ * Choreography + delays mirror the kit's FIRST SAMPLES (button1-live.html /
+ * live.py): cursor glide 1s, aim (0.6w, 0.55h), park (0.82w, 0.82h),
+ * 900 park / 750 approach / 1100 hover / 250 press flash / 650 gap /
+ * 250 press / 650 gap / 300 depart / 1200 unhover  =>  ~6.05s per loop.
+ *
+ * Loop (same timeline for every component):
+ *   rest -> approach -> hover -> press -> release(click)
+ *        -> press2 -> release2(click) -> depart -> unhover -> rest ...
+ *   button:  hover + click          (click fires the component's own handler)
+ *   toggle:  click on, click off    (real el.click() => checked state really changes)
+ *   tooltip: hover and hold         (the two clicks are harmless no-ops)
+ *
+ * Exposes window.__kit = {phase, loop, paused, cursorVisible,
+ *                         setVisible(bool), setSpeed(x)} so tests and the
+ * parent page can observe/control it. The human-facing default speed is 1
+ * (the samples' pacing); the test suite slows the same player's clock
+ * (setSpeed 2.5) so it can record settled states inside each phase — the
+ * choreography and delays are identical, only the clock is slower.
+ * Pauses when the parent posts {kit:'kit-player', action:'pause'|'play'}
+ * or when the document is hidden.
+ */
+(function () {
+  'use strict';
+  var HOVER_CLS = 'ph-h', ACTIVE_CLS = 'ph-a';
+  var cfg = window.__kitConfig || { hover: [], active: [] };
+  var SPEED = 1;
+  var S = { slug: cfg.slug || '', phase: 'boot', loop: 0, paused: false, cursorVisible: true };
+  var resumeGate = null;
+  window.__kit = S;
+
+  /* ---- fake cursor (same look/geometry as the kit samples) ---- */
+  var cur = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  cur.setAttribute('viewBox', '0 0 24 24');
+  cur.setAttribute('aria-hidden', 'true');
+  cur.innerHTML = '<path d="M4 2l16 11h-7l4 8-3.5 1.5-4-8L4 19z" fill="#fff" stroke="#000" stroke-width="1.3"/>';
+  cur.style.cssText = 'position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:44px;' +
+    'transition:transform 1s ease-in-out;will-change:transform';
+  S.setVisible = function (v) { S.cursorVisible = !!v; cur.style.opacity = v ? '1' : '0'; };
+  S.setSpeed = function (v) {
+    v = parseFloat(v);
+    if (isFinite(v)) SPEED = Math.min(8, Math.max(0.25, v));
+  };
+  function park() {
+    cur.style.transform = 'translate(' + Math.round(innerWidth * 0.82) + 'px,' + Math.round(innerHeight * 0.82) + 'px)';
+  }
+  function moveTo(x, y) { cur.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; }
+
+  /* ---- targets derived from the converter's config ---- */
+  function els(sel) {
+    var o = [];
+    try { document.querySelectorAll(sel).forEach(function (el) { o.push(el); }); } catch (e) { /* invalid selector: skip */ }
+    return o;
+  }
+  function collect(kind) {
+    var out = [];
+    (cfg[kind] || []).forEach(function (sel) {
+      els(sel).forEach(function (el) { if (out.indexOf(el) < 0) out.push(el); });
+    });
+    return out;
+  }
+  var hoverEls = collect('hover');
+  var activeEls = collect('active');
+
+  function clickTarget() {
+    var el = document.querySelector('input[type=checkbox],input[type=radio]') ||
+             document.querySelector('button') ||
+             document.querySelector('[role=button]');
+    return el || hoverEls[0] || null;
+  }
+  function rectOf() {
+    var el = hoverEls[0] || clickTarget();
+    return el ? el.getBoundingClientRect() : null;
+  }
+  function setCls(list, cls, on) {
+    list.forEach(function (el) { el.classList[on ? 'add' : 'remove'](cls); });
+  }
+  function mouseEv(el, type, x, y) {
+    try {
+      el.dispatchEvent(new MouseEvent(type, {
+        bubbles: true, cancelable: true, view: window, button: 0,
+        clientX: x, clientY: y
+      }));
+    } catch (e) { /* ignore */ }
+  }
+  function activate(el) { try { el.click(); } catch (e) { /* ignore */ } }
+
+  /* ---- pause plumbing (parent page postMessage / visibility) ---- */
+  function publish() {
+    try {
+      window.parent.postMessage({
+        kit: 'kit-player', type: 'state',
+        slug: S.slug, phase: S.phase, loop: S.loop, paused: S.paused
+      }, '*');
+    } catch (e) { /* ignore */ }
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.kit !== 'kit-player') return;
+    if (d.action === 'pause') { S.paused = true; publish(); }
+    else if (d.action === 'play') {
+      S.paused = false;
+      var f = resumeGate; resumeGate = null;
+      if (f) f();
+      publish();
+    }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { S.paused = true; publish(); }
+    else { S.paused = false; var f = resumeGate; resumeGate = null; if (f) f(); publish(); }
+  });
+
+  function gate() {
+    if (!S.paused) return Promise.resolve();
+    return new Promise(function (r) { resumeGate = r; });
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  /* pausable wait: honours pause within ~40ms; scaled by SPEED */
+  async function wait(ms) {
+    var end = Date.now() + ms * SPEED;
+    while (Date.now() < end) {
+      await sleep(40);
+      if (S.paused) await gate();
+    }
+  }
+
+  /* ---- the shared loop: delays identical to the kit's first samples ----
+     Components whose own CSS transitions are slower than the sample delays may
+     declare per-phase overrides in kit meta ("timing": {phase: ms}) so every
+     state still settles inside its phase. Nothing in the component changes. */
+  var TIM = cfg.timing || {};
+  function dur(phase, def) { return (TIM[phase] != null) ? TIM[phase] : def; }
+  function beginPhase(name) { S.phase = name; publish(); }
+
+  async function run() {
+    var ct = clickTarget();
+    if (!ct && !hoverEls.length) {
+      S.phase = 'idle';
+      console.warn('[kit-player] no hover/active targets or click target found; not playing');
+      return;
+    }
+    for (;;) {
+      beginPhase('rest');
+      park();
+      var r = rectOf();
+      if (!r) { await wait(500); continue; }
+      var tx = r.left + r.width * 0.6;      /* sample aim: 0.6 / 0.55 */
+      var ty = r.top + r.height * 0.55;
+      await wait(dur('rest', 900));
+
+      beginPhase('approach');
+      moveTo(tx, ty);
+      await wait(dur('approach', 750));
+
+      beginPhase('hover');
+      setCls(hoverEls, HOVER_CLS, true);
+      await wait(dur('hover', 1100));
+
+      beginPhase('press');
+      setCls(activeEls, ACTIVE_CLS, true);
+      if (ct) mouseEv(ct, 'mousedown', tx, ty);
+      await wait(dur('press', 250));
+
+      beginPhase('release');
+      setCls(activeEls, ACTIVE_CLS, false);
+      if (ct) { mouseEv(ct, 'mouseup', tx, ty); activate(ct); }
+      await wait(dur('release', 650));
+
+      beginPhase('press2');
+      setCls(activeEls, ACTIVE_CLS, true);
+      if (ct) mouseEv(ct, 'mousedown', tx, ty);
+      await wait(dur('press2', 250));
+
+      beginPhase('release2');
+      setCls(activeEls, ACTIVE_CLS, false);
+      if (ct) { mouseEv(ct, 'mouseup', tx, ty); activate(ct); }
+      await wait(dur('release2', 650));
+
+      beginPhase('depart');
+      park();
+      await wait(dur('depart', 300));
+
+      beginPhase('unhover');
+      setCls(hoverEls, HOVER_CLS, false);
+      await wait(dur('unhover', 1200));
+
+      S.loop++;
+      publish();
+    }
+  }
+
+  function start() {
+    document.body.appendChild(cur);
+    park();
+    run();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();</script>
+</body>
+</html>

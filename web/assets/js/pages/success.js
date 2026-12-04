@@ -1,9 +1,9 @@
-import { boot as pageBoot } from '../lib/boot.js?v=20261128-video2';
-import { api as pageApi } from '../lib/api.js?v=20261128-video2';
-import { $ as page$, esc, money, dateTime, cfg } from '../lib/dom.js?v=20261128-video2';
-import { icon } from '../lib/icons.js?v=20261128-video2';
-import { mascot } from '../lib/mascot.js?v=20261128-video2';
-import { errorState, toast as pageToast } from '../lib/ui.js?v=20261128-video2';
+import { boot as pageBoot } from '../lib/boot.js?v=20261204-demos';
+import { api as pageApi } from '../lib/api.js?v=20261204-demos';
+import { $ as page$, esc, money, dateTime, cfg } from '../lib/dom.js?v=20261204-demos';
+import { icon } from '../lib/icons.js?v=20261204-demos';
+import { mascot } from '../lib/mascot.js?v=20261204-demos';
+import { errorState, toast as pageToast } from '../lib/ui.js?v=20261204-demos';
 
 export function mount(scope) {
   const $ = (selector, root = scope.root) => page$(selector, root);

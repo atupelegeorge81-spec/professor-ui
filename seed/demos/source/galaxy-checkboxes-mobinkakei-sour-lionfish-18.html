@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-checkboxes-mobinkakei-sour-lionfish-18</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-checkboxes-mobinkakei-sour-lionfish-18", "type": "checkbox", "action": "label.checkbox-wrapper", "probe": ["label.checkbox-wrapper", "label.checkbox-wrapper checkmark"], "timing": {"hover": 800, "press": 800, "release": 800, "press2": 800, "release2": 800, "unhover": 1200}} -->
+<div class="stage">
+<label class="checkbox-wrapper">
+<input checked="" type="checkbox" id="check" hidden="">
+<label for="check" class="checkmark"></label>
+</label>
+<style>
+/* From Uiverse.io by mobinkakei - Tags: checkbox */
+.checkmark {
+ display: block;
+ width: 30px;
+ height: 30px;
+ background-color: #ddd;
+ border-radius: 10px;
+ position: relative;
+ transition: background-color 0.4s;
+ overflow: hidden;
+ cursor: pointer;
+}
+
+#check:checked ~ .checkmark {
+ background-color: #08bb68;
+}
+
+.checkmark::after {
+ content: "";
+ position: absolute;
+ width: 5px;
+ height: 10px;
+ border-right: 3px solid #fff;
+ border-bottom: 3px solid #fff;
+ top: 44%;
+ left: 50%;
+ transform: translate(-50%, -50%) rotateZ(40deg) scale(10);
+ opacity: 0;
+ transition: all 0.4s;
+}
+
+#check:checked ~ .checkmark::after {
+ opacity: 1;
+ transform: translate(-50%, -50%) rotateZ(40deg) scale(1);
+}
+</style>
+
+</div>
+</body>
+</html>

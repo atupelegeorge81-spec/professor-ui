@@ -134,8 +134,20 @@
   .asset-grid { display: flex; flex-direction: column; gap: 28px; } .asset-main { display: contents; }
   .asset-head { order: 1; margin-bottom: 0; } #stage-slot { order: 2; } .asset-side { order: 3; } #tabs { order: 4; margin: 12px 0 0 !important; } #tab-body { order: 5; }
   .buy { position: static; } .filelist.cols { grid-template-columns: 1fr; }
+  /* Flex children default to min-content; the scaled live iframe must not force the card past the viewport. */
+  #stage-slot, .asset-head, #tab-body, .asset-side, .buy { min-width: 0; max-width: 100%; }
+  .stage, .stage-frame, .pv { max-width: 100%; }
 }
-@media (max-width: 640px) { .seg button { padding: 7px 10px; } .stage-title { display: none; } .stage-bar .dots { display: none; } .stage-bar { justify-content: space-between; } .price-big { font-size: 34px; } }
+@media (max-width: 640px) {
+  .seg button { padding: 7px 10px; }
+  .stage-title { display: none; }
+  .stage-bar .dots { display: none; }
+  .stage-bar { justify-content: space-between; flex-wrap: wrap; gap: 8px 10px; }
+  .stage-bar .seg { order: 3; width: 100%; justify-content: stretch; }
+  .stage-bar .seg button { flex: 1 1 0; min-width: 0; }
+  .stage-bar .pill { font-size: 12px; }
+  .price-big { font-size: 34px; }
+}
 
 /* ---------- Auth ---------- */
 .auth-main { display: flex; align-items: center; padding-block: clamp(32px, 6vw, 72px); }

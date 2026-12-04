@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-loaders-subaashbala-polite-newt-9</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-loaders-subaashbala-polite-newt-9", "type": "loader", "action": "div.loader", "probe": ["div.loader", "div.loader modelViewPort", "div.loader eva", "div.loader head", "div.loader eyeChamber", "div.loader eye"]} -->
+<div class="stage">
+<div class="loader">
+  <div class="modelViewPort">
+    <div class="eva">
+      <div class="head">
+        <div class="eyeChamber">
+          <div class="eye"></div>
+          <div class="eye"></div>
+        </div>
+      </div>
+      <div class="body">
+        <div class="hand"></div>
+        <div class="hand"></div>
+        <div class="scannerThing"></div>
+        <div class="scannerOrigin"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+/* From Uiverse.io by Subaashbala  - Tags: loader, animated, loading animation, 3d loader */
+.modelViewPort{
+  /* The black circle background around the model*/
+  perspective: 1000px;
+  width: 20rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  overflow: hidden;
+}
+.eva{
+  --EVA-ROTATION-DURATION: 4s;
+  transform-style: preserve-3d;
+  animation: rotateRight var(--EVA-ROTATION-DURATION) linear infinite alternate;
+}
+.head{
+  position: relative;
+  width: 6rem;
+  height: 4rem;
+  border-radius: 48% 53% 45% 55% / 79% 79% 20% 22%;
+  background: linear-gradient(to right, white 45%, gray);
+}
+.eyeChamber{
+  width: 4.5rem;
+  height: 2.75rem;
+  position: relative;
+  left: 50%;
+  top: 55%;
+  border-radius: 45% 53% 45% 48% / 62% 59% 35% 34%;
+  background-color: #0c203c;
+  box-shadow: 0px 0px 2px 2px white, inset 0px 0px 0px 2px black;
+  transform: translate(-50%, -50%);
+  animation: moveRight var(--EVA-ROTATION-DURATION) linear infinite alternate;
+}
+.eye{
+  width: 1.2rem;
+  height: 1.5rem;
+  position: absolute;
+  border-radius: 50%;
+}
+.eye:first-child{
+  left: 12px;
+  top: 50%;
+  background: repeating-linear-gradient(
+    65deg,
+    #9bdaeb 0px,
+    #9bdaeb 1px,
+    white 2px
+  );
+  box-shadow: inset 0px 0px 5px #04b8d5, 0px 0px 15px 1px #0bdaeb;
+  transform: translate(0, -50%) rotate(-65deg);
+}
+.eye:nth-child(2){
+  right: 12px;
+  top: 50%;
+  background: repeating-linear-gradient(
+    -65deg,
+    #9bdaeb 0px,
+    #9bdaeb 1px,
+    white 2px
+  );
+  box-shadow: inset 0px 0px 5px #04b8d5, 0px 0px 15px 1px #0bdaeb;
+  transform: translate(0, -50%) rotate(65deg);
+}
+.body{
+  width: 6rem;
+  height: 8rem;
+  position: relative;
+  margin-block-start: 0.25rem;
+  border-radius: 47% 53% 45% 55% / 12% 9% 90% 88%;
+  background: linear-gradient(to right, white 35%, gray);
+}
+.hand{
+  position: absolute;
+  left: -1.5rem;
+  top: 0.75rem;
+  width: 2rem;
+  height: 5.5rem;
+  border-radius: 40%;
+  background: linear-gradient(to left, white 15%, gray);
+  box-shadow: 5px 0px 5px rgba(0, 0, 0, 0.25);
+  transform: rotateY(55deg) rotateZ(10deg);
+}
+.hand:first-child{
+  animation: compensateRotation var(--EVA-ROTATION-DURATION) linear infinite
+    alternate;
+}
+.hand:nth-child(2){
+  left: 92%;
+  background: linear-gradient(to right, white 15%, gray);
+  transform: rotateY(55deg) rotateZ(-10deg);
+  animation: compensateRotationRight var(--EVA-ROTATION-DURATION) linear
+    infinite alternate;
+}
+.scannerThing{
+  width: 0;
+  height: 0;
+  position: absolute;
+  left: 60%;
+  top: 10%;
+  border-top: 180px solid #9bdaeb;
+  border-left: 250px solid transparent;
+  border-right: 250px solid transparent;
+  transform-origin: top left;
+  mask: linear-gradient(to right, white, transparent 35%);
+  animation: glow 2s cubic-bezier(0.86, 0, 0.07, 1) infinite;
+}
+.scannerOrigin{
+  position: absolute;
+  width: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 60%;
+  top: 10%;
+  background: #9bdaeb;
+  box-shadow: inset 0px 0px 5px rgba(0, 0, 0, 0.5);
+  animation: moveRight var(--EVA-ROTATION-DURATION) linear infinite;
+}
+@keyframes rotateRight{
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(25deg);
+  }
+}
+@keyframes moveRight{
+  from {
+    transform: translate(-50%, -50%);
+  }
+  to {
+    transform: translate(-40%, -50%);
+  }
+}
+@keyframes compensateRotation{
+  from {
+    transform: rotateY(55deg) rotateZ(10deg);
+  }
+  to {
+    transform: rotatey(30deg) rotateZ(10deg);
+  }
+}
+@keyframes compensateRotationRight{
+  from {
+    transform: rotateY(55deg) rotateZ(-10deg);
+  }
+  to {
+    transform: rotateY(70deg) rotateZ(-10deg);
+  }
+}
+@keyframes glow{
+  from {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  45% {
+    transform: rotate(-25deg);
+  }
+  75% {
+    transform: rotate(5deg);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+</style>
+    
+</div>
+
+<!-- generated by build.py from components/galaxy-loaders-subaashbala-polite-newt-9.html -->
+<script>window.__kitConfig={"slug": "galaxy-loaders-subaashbala-polite-newt-9", "type": "loader", "timing": null, "hover": [], "active": []};</script>
+<script>/* professor-ui-live-kit — shared self-playing player.
+ *
+ * Works on any component converted by build.py:
+ *   - CSS :hover  was rewritten to .ph-h
+ *   - CSS :active was rewritten to .ph-a
+ *   - window.__kitConfig = {slug, type, hover:[selectors], active:[selectors]}
+ *
+ * Choreography + delays mirror the kit's FIRST SAMPLES (button1-live.html /
+ * live.py): cursor glide 1s, aim (0.6w, 0.55h), park (0.82w, 0.82h),
+ * 900 park / 750 approach / 1100 hover / 250 press flash / 650 gap /
+ * 250 press / 650 gap / 300 depart / 1200 unhover  =>  ~6.05s per loop.
+ *
+ * Loop (same timeline for every component):
+ *   rest -> approach -> hover -> press -> release(click)
+ *        -> press2 -> release2(click) -> depart -> unhover -> rest ...
+ *   button:  hover + click          (click fires the component's own handler)
+ *   toggle:  click on, click off    (real el.click() => checked state really changes)
+ *   tooltip: hover and hold         (the two clicks are harmless no-ops)
+ *
+ * Exposes window.__kit = {phase, loop, paused, cursorVisible,
+ *                         setVisible(bool), setSpeed(x)} so tests and the
+ * parent page can observe/control it. The human-facing default speed is 1
+ * (the samples' pacing); the test suite slows the same player's clock
+ * (setSpeed 2.5) so it can record settled states inside each phase — the
+ * choreography and delays are identical, only the clock is slower.
+ * Pauses when the parent posts {kit:'kit-player', action:'pause'|'play'}
+ * or when the document is hidden.
+ */
+(function () {
+  'use strict';
+  var HOVER_CLS = 'ph-h', ACTIVE_CLS = 'ph-a';
+  var cfg = window.__kitConfig || { hover: [], active: [] };
+  var SPEED = 1;
+  var S = { slug: cfg.slug || '', phase: 'boot', loop: 0, paused: false, cursorVisible: true };
+  var resumeGate = null;
+  window.__kit = S;
+
+  /* ---- fake cursor (same look/geometry as the kit samples) ---- */
+  var cur = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  cur.setAttribute('viewBox', '0 0 24 24');
+  cur.setAttribute('aria-hidden', 'true');
+  cur.innerHTML = '<path d="M4 2l16 11h-7l4 8-3.5 1.5-4-8L4 19z" fill="#fff" stroke="#000" stroke-width="1.3"/>';
+  cur.style.cssText = 'position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:44px;' +
+    'transition:transform 1s ease-in-out;will-change:transform';
+  S.setVisible = function (v) { S.cursorVisible = !!v; cur.style.opacity = v ? '1' : '0'; };
+  S.setSpeed = function (v) {
+    v = parseFloat(v);
+    if (isFinite(v)) SPEED = Math.min(8, Math.max(0.25, v));
+  };
+  function park() {
+    cur.style.transform = 'translate(' + Math.round(innerWidth * 0.82) + 'px,' + Math.round(innerHeight * 0.82) + 'px)';
+  }
+  function moveTo(x, y) { cur.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; }
+
+  /* ---- targets derived from the converter's config ---- */
+  function els(sel) {
+    var o = [];
+    try { document.querySelectorAll(sel).forEach(function (el) { o.push(el); }); } catch (e) { /* invalid selector: skip */ }
+    return o;
+  }
+  function collect(kind) {
+    var out = [];
+    (cfg[kind] || []).forEach(function (sel) {
+      els(sel).forEach(function (el) { if (out.indexOf(el) < 0) out.push(el); });
+    });
+    return out;
+  }
+  var hoverEls = collect('hover');
+  var activeEls = collect('active');
+
+  function clickTarget() {
+    var el = document.querySelector('input[type=checkbox],input[type=radio]') ||
+             document.querySelector('button') ||
+             document.querySelector('[role=button]');
+    return el || hoverEls[0] || null;
+  }
+  function rectOf() {
+    var el = hoverEls[0] || clickTarget();
+    return el ? el.getBoundingClientRect() : null;
+  }
+  function setCls(list, cls, on) {
+    list.forEach(function (el) { el.classList[on ? 'add' : 'remove'](cls); });
+  }
+  function mouseEv(el, type, x, y) {
+    try {
+      el.dispatchEvent(new MouseEvent(type, {
+        bubbles: true, cancelable: true, view: window, button: 0,
+        clientX: x, clientY: y
+      }));
+    } catch (e) { /* ignore */ }
+  }
+  function activate(el) { try { el.click(); } catch (e) { /* ignore */ } }
+
+  /* ---- pause plumbing (parent page postMessage / visibility) ---- */
+  function publish() {
+    try {
+      window.parent.postMessage({
+        kit: 'kit-player', type: 'state',
+        slug: S.slug, phase: S.phase, loop: S.loop, paused: S.paused
+      }, '*');
+    } catch (e) { /* ignore */ }
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.kit !== 'kit-player') return;
+    if (d.action === 'pause') { S.paused = true; publish(); }
+    else if (d.action === 'play') {
+      S.paused = false;
+      var f = resumeGate; resumeGate = null;
+      if (f) f();
+      publish();
+    }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { S.paused = true; publish(); }
+    else { S.paused = false; var f = resumeGate; resumeGate = null; if (f) f(); publish(); }
+  });
+
+  function gate() {
+    if (!S.paused) return Promise.resolve();
+    return new Promise(function (r) { resumeGate = r; });
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  /* pausable wait: honours pause within ~40ms; scaled by SPEED */
+  async function wait(ms) {
+    var end = Date.now() + ms * SPEED;
+    while (Date.now() < end) {
+      await sleep(40);
+      if (S.paused) await gate();
+    }
+  }
+
+  /* ---- the shared loop: delays identical to the kit's first samples ----
+     Components whose own CSS transitions are slower than the sample delays may
+     declare per-phase overrides in kit meta ("timing": {phase: ms}) so every
+     state still settles inside its phase. Nothing in the component changes. */
+  var TIM = cfg.timing || {};
+  function dur(phase, def) { return (TIM[phase] != null) ? TIM[phase] : def; }
+  function beginPhase(name) { S.phase = name; publish(); }
+
+  async function run() {
+    var ct = clickTarget();
+    if (!ct && !hoverEls.length) {
+      S.phase = 'idle';
+      console.warn('[kit-player] no hover/active targets or click target found; not playing');
+      return;
+    }
+    for (;;) {
+      beginPhase('rest');
+      park();
+      var r = rectOf();
+      if (!r) { await wait(500); continue; }
+      var tx = r.left + r.width * 0.6;      /* sample aim: 0.6 / 0.55 */
+      var ty = r.top + r.height * 0.55;
+      await wait(dur('rest', 900));
+
+      beginPhase('approach');
+      moveTo(tx, ty);
+      await wait(dur('approach', 750));
+
+      beginPhase('hover');
+      setCls(hoverEls, HOVER_CLS, true);
+      await wait(dur('hover', 1100));
+
+      beginPhase('press');
+      setCls(activeEls, ACTIVE_CLS, true);
+      if (ct) mouseEv(ct, 'mousedown', tx, ty);
+      await wait(dur('press', 250));
+
+      beginPhase('release');
+      setCls(activeEls, ACTIVE_CLS, false);
+      if (ct) { mouseEv(ct, 'mouseup', tx, ty); activate(ct); }
+      await wait(dur('release', 650));
+
+      beginPhase('press2');
+      setCls(activeEls, ACTIVE_CLS, true);
+      if (ct) mouseEv(ct, 'mousedown', tx, ty);
+      await wait(dur('press2', 250));
+
+      beginPhase('release2');
+      setCls(activeEls, ACTIVE_CLS, false);
+      if (ct) { mouseEv(ct, 'mouseup', tx, ty); activate(ct); }
+      await wait(dur('release2', 650));
+
+      beginPhase('depart');
+      park();
+      await wait(dur('depart', 300));
+
+      beginPhase('unhover');
+      setCls(hoverEls, HOVER_CLS, false);
+      await wait(dur('unhover', 1200));
+
+      S.loop++;
+      publish();
+    }
+  }
+
+  function start() {
+    document.body.appendChild(cur);
+    park();
+    run();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();</script>
+</body>
+</html>

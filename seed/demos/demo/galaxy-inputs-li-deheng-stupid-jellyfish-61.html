@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-inputs-li-deheng-stupid-jellyfish-61</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-inputs-li-deheng-stupid-jellyfish-61", "type": "input", "action": "div.search-panels", "probe": ["div.search-panels", "div.search-panels search-group", "div.search-panels input", "div.search-panels enter-label", "div.search-panels btn-box", "div.search-panels btn-search"]} -->
+<div class="stage">
+<div class="search-panels">
+	<div class="search-group">
+		<input required="" type="text" name="text" autocomplete="on" class="input">
+		<label class="enter-label">Search</label>
+		<div class="btn-box">
+			<button class="btn-search">
+				<svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 512 512"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"></path><circle id="svg-circle" cx="208" cy="208" r="144"></circle></svg>
+			</button>
+		</div>
+		<div class="btn-box-x">
+			<button class="btn-cleare">
+				<svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" id="cleare-line"></path></svg>
+			</button>
+		</div>
+	</div>
+</div>
+<style>
+/* From Uiverse.io by Li-Deheng - Tags: animation, button, input, rounded, animated, click effect, input effect , hover button */
+.search-panels{
+  --default-color: #9e9e9e;
+  --color-text: #ccc;
+  --color-active: #1a73e8;
+  --color-active-input: #f5f5f5;
+  --transition: 150ms cubic-bezier(0.4,0,0.2,1);
+  --width-input: 200px;
+}
+
+.search-group{
+  position: relative;
+}
+
+.input{
+  width: var(--width-input);
+  border: solid 1.5px var(--default-color);
+  border-radius: 80px;
+  background: none;
+  padding: 1rem;
+  padding-right: 3rem;
+  font-size: 1rem;
+  color: var(--color-active-input);
+  transition: border var(--transition);
+}
+
+.enter-label{
+  position: absolute;
+  left: 15px;
+  color: var(--default-color);
+  pointer-events: none;
+  transform: translateY(1rem);
+  transition: var(--transition);
+}
+
+.enter-label{
+  color: var(--default-color);
+  pointer-events: none;
+}
+
+.input:focus, input:valid{
+  outline: none;
+  border: 1.5px solid var(--color-active);
+}
+
+.input:focus ~ label, input:valid ~ label{
+  transform: translateY(-50%) scale(0.8);
+  background-color: var(--color-active);
+  border-radius: 20px;
+  padding: .2em .6em;
+  color: var(--color-text);
+}
+
+.btn-box{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: -1em;
+  right: 80%;
+  border-radius: 100%;
+  transition: 300ms cubic-bezier(0.4,0,0.2,1);
+  transition-delay: 100ms;
+  opacity: 0;
+}
+
+.input:focus ~ .btn-box, input:valid ~ .btn-box{
+  right: 10%;
+  opacity: 1;
+  transition-delay: 0s;
+  transition: var(--transition);
+}
+
+.input:not(:focus) ~ .btn-box, input:not(:valid) ~ .btn-box{
+  transition-property: right, opacity;
+  transition-delay: 300ms;
+}
+
+.input:focus ~ .btn-box.ph-h, input:valid ~ .btn-box.ph-h{
+  transform: scale(1.2);
+}
+
+.input:focus ~ .btn-box.ph-h.ph-a, input:valid ~ .btn-box.ph-h.ph-a{
+  transform: scale(1);
+}
+
+.btn-search{
+  position: relative;
+  cursor: pointer;
+  background-color: var(--color-active);
+  width: 2em;
+  height: 2em;
+  top: 2.5px;
+  border: none;
+  border-radius: 100%;
+  padding: 0;
+  transition: var(--transition);
+}
+
+.btn-search.ph-a{
+  transform: scale(1);
+}
+
+.btn-search svg{
+  position: absolute;
+  top: 25%;
+  left: 25%;
+  fill: var(--color-text);
+  width: 12px;
+  height: 12px;
+}
+
+#svg-circle{
+  fill: var(--color-text);
+  transition: var(--transition);
+}
+
+.input:focus ~ .btn-box.ph-h #svg-circle, input:valid ~ .btn-box.ph-h #svg-circle{
+  fill: transparent;
+}
+
+.btn-box-x{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 1em;
+  right: 7%;
+  opacity: 0;
+  transform: rotate(-90deg) scale(.1);
+  transition: var(--transition);
+}
+
+.input:focus ~ .btn-box-x, input:valid ~ .btn-box-x{
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.btn-cleare{
+  position: relative;
+  cursor: pointer;
+  background-color: transparent;
+  width: 2em;
+  height: 2em;
+  border: none;
+  border-radius: 100%;
+  padding: 0;
+  transition: var(--transition);
+}
+
+.btn-cleare svg{
+  width: 15px;
+  height: 15px;
+}
+
+#cleare-line{
+  fill: var(--default-color);
+}
+
+.btn-box-x.ph-h #cleare-line{
+  fill: var(--color-active);
+}
+</style>
+
+</div>
+
+<!-- generated by build.py from components/galaxy-inputs-li-deheng-stupid-jellyfish-61.html -->
+<script>window.__kitConfig={"slug": "galaxy-inputs-li-deheng-stupid-jellyfish-61", "type": "input", "timing": null, "hover": [".btn-box", ".btn-box-x"], "active": [".btn-box", ".btn-search"]};</script>
+<script>/* professor-ui-live-kit — shared self-playing player.
+ *
+ * Works on any component converted by build.py:
+ *   - CSS :hover  was rewritten to .ph-h
+ *   - CSS :active was rewritten to .ph-a
+ *   - window.__kitConfig = {slug, type, hover:[selectors], active:[selectors]}
+ *
+ * Choreography + delays mirror the kit's FIRST SAMPLES (button1-live.html /
+ * live.py): cursor glide 1s, aim (0.6w, 0.55h), park (0.82w, 0.82h),
+ * 900 park / 750 approach / 1100 hover / 250 press flash / 650 gap /
+ * 250 press / 650 gap / 300 depart / 1200 unhover  =>  ~6.05s per loop.
+ *
+ * Loop (same timeline for every component):
+ *   rest -> approach -> hover -> press -> release(click)
+ *        -> press2 -> release2(click) -> depart -> unhover -> rest ...
+ *   button:  hover + click          (click fires the component's own handler)
+ *   toggle:  click on, click off    (real el.click() => checked state really changes)
+ *   tooltip: hover and hold         (the two clicks are harmless no-ops)
+ *
+ * Exposes window.__kit = {phase, loop, paused, cursorVisible,
+ *                         setVisible(bool), setSpeed(x)} so tests and the
+ * parent page can observe/control it. The human-facing default speed is 1
+ * (the samples' pacing); the test suite slows the same player's clock
+ * (setSpeed 2.5) so it can record settled states inside each phase — the
+ * choreography and delays are identical, only the clock is slower.
+ * Pauses when the parent posts {kit:'kit-player', action:'pause'|'play'}
+ * or when the document is hidden.
+ */
+(function () {
+  'use strict';
+  var HOVER_CLS = 'ph-h', ACTIVE_CLS = 'ph-a';
+  var cfg = window.__kitConfig || { hover: [], active: [] };
+  var SPEED = 1;
+  var S = { slug: cfg.slug || '', phase: 'boot', loop: 0, paused: false, cursorVisible: true };
+  var resumeGate = null;
+  window.__kit = S;
+
+  /* ---- fake cursor (same look/geometry as the kit samples) ---- */
+  var cur = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  cur.setAttribute('viewBox', '0 0 24 24');
+  cur.setAttribute('aria-hidden', 'true');
+  cur.innerHTML = '<path d="M4 2l16 11h-7l4 8-3.5 1.5-4-8L4 19z" fill="#fff" stroke="#000" stroke-width="1.3"/>';
+  cur.style.cssText = 'position:fixed;left:0;top:0;z-index:9999;pointer-events:none;width:44px;' +
+    'transition:transform 1s ease-in-out;will-change:transform';
+  S.setVisible = function (v) { S.cursorVisible = !!v; cur.style.opacity = v ? '1' : '0'; };
+  S.setSpeed = function (v) {
+    v = parseFloat(v);
+    if (isFinite(v)) SPEED = Math.min(8, Math.max(0.25, v));
+  };
+  function park() {
+    cur.style.transform = 'translate(' + Math.round(innerWidth * 0.82) + 'px,' + Math.round(innerHeight * 0.82) + 'px)';
+  }
+  function moveTo(x, y) { cur.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)'; }
+
+  /* ---- targets derived from the converter's config ---- */
+  function els(sel) {
+    var o = [];
+    try { document.querySelectorAll(sel).forEach(function (el) { o.push(el); }); } catch (e) { /* invalid selector: skip */ }
+    return o;
+  }
+  function collect(kind) {
+    var out = [];
+    (cfg[kind] || []).forEach(function (sel) {
+      els(sel).forEach(function (el) { if (out.indexOf(el) < 0) out.push(el); });
+    });
+    return out;
+  }
+  var hoverEls = collect('hover');
+  var activeEls = collect('active');
+
+  function clickTarget() {
+    var el = document.querySelector('input[type=checkbox],input[type=radio]') ||
+             document.querySelector('button') ||
+             document.querySelector('[role=button]');
+    return el || hoverEls[0] || null;
+  }
+  function rectOf() {
+    var el = hoverEls[0] || clickTarget();
+    return el ? el.getBoundingClientRect() : null;
+  }
+  function setCls(list, cls, on) {
+    list.forEach(function (el) { el.classList[on ? 'add' : 'remove'](cls); });
+  }
+  function mouseEv(el, type, x, y) {
+    try {
+      el.dispatchEvent(new MouseEvent(type, {
+        bubbles: true, cancelable: true, view: window, button: 0,
+        clientX: x, clientY: y
+      }));
+    } catch (e) { /* ignore */ }
+  }
+  function activate(el) { try { el.click(); } catch (e) { /* ignore */ } }
+
+  /* ---- pause plumbing (parent page postMessage / visibility) ---- */
+  function publish() {
+    try {
+      window.parent.postMessage({
+        kit: 'kit-player', type: 'state',
+        slug: S.slug, phase: S.phase, loop: S.loop, paused: S.paused
+      }, '*');
+    } catch (e) { /* ignore */ }
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.kit !== 'kit-player') return;
+    if (d.action === 'pause') { S.paused = true; publish(); }
+    else if (d.action === 'play') {
+      S.paused = false;
+      var f = resumeGate; resumeGate = null;
+      if (f) f();
+      publish();
+    }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { S.paused = true; publish(); }
+    else { S.paused = false; var f = resumeGate; resumeGate = null; if (f) f(); publish(); }
+  });
+
+  function gate() {
+    if (!S.paused) return Promise.resolve();
+    return new Promise(function (r) { resumeGate = r; });
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  /* pausable wait: honours pause within ~40ms; scaled by SPEED */
+  async function wait(ms) {
+    var end = Date.now() + ms * SPEED;
+    while (Date.now() < end) {
+      await sleep(40);
+      if (S.paused) await gate();
+    }
+  }
+
+  /* ---- the shared loop: delays identical to the kit's first samples ----
+     Components whose own CSS transitions are slower than the sample delays may
+     declare per-phase overrides in kit meta ("timing": {phase: ms}) so every
+     state still settles inside its phase. Nothing in the component changes. */
+  var TIM = cfg.timing || {};
+  function dur(phase, def) { return (TIM[phase] != null) ? TIM[phase] : def; }
+  function beginPhase(name) { S.phase = name; publish(); }
+
+  async function run() {
+    var ct = clickTarget();
+    if (!ct && !hoverEls.length) {
+      S.phase = 'idle';
+      console.warn('[kit-player] no hover/active targets or click target found; not playing');
+      return;
+    }
+    for (;;) {
+      beginPhase('rest');
+      park();
+      var r = rectOf();
+      if (!r) { await wait(500); continue; }
+      var tx = r.left + r.width * 0.6;      /* sample aim: 0.6 / 0.55 */
+      var ty = r.top + r.height * 0.55;
+      await wait(dur('rest', 900));
+
+      beginPhase('approach');
+      moveTo(tx, ty);
+      await wait(dur('approach', 750));
+
+      beginPhase('hover');
+      setCls(hoverEls, HOVER_CLS, true);
+      await wait(dur('hover', 1100));
+
+      beginPhase('press');
+      setCls(activeEls, ACTIVE_CLS, true);
+      if (ct) mouseEv(ct, 'mousedown', tx, ty);
+      await wait(dur('press', 250));
+
+      beginPhase('release');
+      setCls(activeEls, ACTIVE_CLS, false);
+      if (ct) { mouseEv(ct, 'mouseup', tx, ty); activate(ct); }
+      await wait(dur('release', 650));
+
+      beginPhase('press2');
+      setCls(activeEls, ACTIVE_CLS, true);
+      if (ct) mouseEv(ct, 'mousedown', tx, ty);
+      await wait(dur('press2', 250));
+
+      beginPhase('release2');
+      setCls(activeEls, ACTIVE_CLS, false);
+      if (ct) { mouseEv(ct, 'mouseup', tx, ty); activate(ct); }
+      await wait(dur('release2', 650));
+
+      beginPhase('depart');
+      park();
+      await wait(dur('depart', 300));
+
+      beginPhase('unhover');
+      setCls(hoverEls, HOVER_CLS, false);
+      await wait(dur('unhover', 1200));
+
+      S.loop++;
+      publish();
+    }
+  }
+
+  function start() {
+    document.body.appendChild(cur);
+    park();
+    run();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();</script>
+</body>
+</html>

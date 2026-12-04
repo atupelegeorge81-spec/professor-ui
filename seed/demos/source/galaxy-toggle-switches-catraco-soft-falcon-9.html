@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-toggle-switches-catraco-soft-falcon-9</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-toggle-switches-catraco-soft-falcon-9", "type": "toggle", "action": "label.switch", "probe": ["label.switch", "label.switch checkbox", "label.switch slider"], "timing": {"hover": 800, "press": 800, "release": 800, "press2": 800, "release2": 800, "unhover": 1200}} -->
+<div class="stage">
+<label class="switch">
+  <input class="checkbox" type="checkbox">
+  <span class="slider"></span>
+</label>
+<style>
+/* From Uiverse.io by catraco - Tags: simple, small, switcher */
+/* Switch - Container */
+.switch {
+  --primary: #50F080;
+  --secondary: #F05050;
+  --dark: #505050;
+  --light: #D0D0D0;
+  background-color: var(--dark);
+  position: relative;
+  display: inline-block;
+  border-radius: 1rem;
+  cursor: pointer;
+  width: 50px;
+  height: 25px;
+}
+
+/* Hide default HTML checkbox */
+.checkbox {
+  opacity: 0
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 50%;
+  height: 100%;
+  transition: .4s;
+  border-radius: 100%;
+  transform: translateY(-50%);
+  border: 4px solid var(--dark);
+  background-color: var(--secondary);
+}
+
+.checkbox:checked + .slider {
+  background-color: var(--primary);
+  transform: translate(100%, -50%);
+}
+</style>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-loaders-escannord-ugly-octopus-60</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-loaders-escannord-ugly-octopus-60", "type": "loader", "action": "div.loader", "probe": ["div.loader", "div.loader load"]} -->
+<div class="stage">
+<div class="loader">
+  <span style="--i:1px" class="load"></span>
+  <span style="--i:2px" class="load"></span>
+  <span style="--i:3px" class="load"></span>
+  <span style="--i:4px" class="load"></span>
+  <span style="--i:5px" class="load"></span>
+  <span style="--i:6px" class="load"></span>
+  <span style="--i:7px" class="load"></span>
+  <span style="--i:8px" class="load"></span>
+  <span style="--i:9px" class="load"></span>
+  <span style="--i:10px" class="load"></span>
+</div>
+
+<style>
+/* From Uiverse.io by escannord  - Tags: animation, loader, spinner */
+.loader {
+  position: relative;
+}
+.load {
+  display: inline-block;
+  height: calc(var(--i) * 15);
+  width: calc(var(--i) * 15);
+  background-color: transparent;
+  position: absolute;
+  border: 5px rgb(47, 0, 255) solid;
+  border-top: none;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: turn 2s infinite linear;
+}
+
+.load:nth-child(odd) {
+  animation: turn 2s infinite linear reverse;
+}
+
+@keyframes turn {
+  100% {
+    transform: translate(-50%, -50%) rotateZ(360deg);
+  }
+}
+
+</style>
+    
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>galaxy-loaders-g4b413l-brave-wasp-99</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:
+    radial-gradient(1200px 700px at 50% 40%, #16182b 0%, #0b0d16 60%, #07080f 100%);}
+  body{display:grid;place-items:center;overflow:hidden}
+  .stage{display:grid;place-items:center}
+</style>
+</head>
+<body>
+<!-- kit {"slug": "galaxy-loaders-g4b413l-brave-wasp-99", "type": "loader", "action": "div.line-wobble", "probe": ["div.line-wobble"]} -->
+<div class="stage">
+
+<div class="line-wobble"></div>
+<style>
+/* From Uiverse.io by G4b413l - Tags: loader */
+.line-wobble {
+ --uib-size: 80px;
+ --uib-speed: 1.55s;
+ --uib-color: black;
+ --uib-line-weight: 5px;
+ position: relative;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ height: var(--uib-line-weight);
+ width: var(--uib-size);
+ border-radius: calc(var(--uib-line-weight) / 2);
+ overflow: hidden;
+ transform: translate3d(0, 0, 0);
+}
+
+.line-wobble::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ height: 100%;
+ width: 100%;
+ background-color: var(--uib-color);
+ opacity: 0.1;
+}
+
+.line-wobble::after {
+ content: '';
+ height: 100%;
+ width: 100%;
+ border-radius: calc(var(--uib-line-weight) / 2);
+ animation: wobble var(--uib-speed) ease-in-out infinite;
+ transform: translateX(-90%);
+ background-color: var(--uib-color);
+}
+
+@keyframes wobble {
+ 0%,
+  100% {
+  transform: translateX(-90%);
+ }
+
+ 50% {
+  transform: translateX(90%);
+ }
+}
+
+</style>
+
+</div>
+</body>
+</html>
